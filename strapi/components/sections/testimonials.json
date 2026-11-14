@@ -1,0 +1,50 @@
+{
+  "collectionName": "components_sections_testimonialss",
+  "info": {
+    "displayName": "Testimonials",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "badgeLabel": {
+      "type": "string",
+      "required": true
+    },
+    "badgeRating": {
+      "type": "integer"
+    },
+    "headlinePlain1": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent1": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePlain2": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent2": {
+      "type": "string",
+      "required": true
+    },
+    "bottomCtaPre": {
+      "type": "string"
+    },
+    "bottomCtaHighlight": {
+      "type": "string"
+    },
+    "bottomCtaPost": {
+      "type": "string"
+    },
+    "isPlaceholderContent": {
+      "type": "boolean",
+      "default": true
+    },
+    "items": {
+      "type": "json",
+      "comment": "Leave isPlaceholderContent true until these are approved customer quotes"
+    }
+  }
+}

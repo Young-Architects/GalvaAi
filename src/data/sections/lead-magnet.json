@@ -1,0 +1,31 @@
+{
+  "eyebrow": "FREE GUIDE",
+  "headline": {
+    "plain1": "The",
+    "accent": "Hidden Cost",
+    "plain2": "of Electroplating Knowledge Loss"
+  },
+  "subheadline": "Every plating shop runs on expertise that was never written down. This guide sets out where that knowledge actually sits, what it costs you the day it leaves, and the practical steps shops are taking to capture it before it does.",
+  "insideLabel": "Inside You'll Learn",
+  "bullets": [
+    "The 7 defects most often misdiagnosed on the line",
+    "Where undocumented process knowledge really lives",
+    "A simple way to capture a plater's reasoning, not just their settings",
+    "How to shorten the ramp-up for a new operator",
+    "What to standardise first when you run more than one line"
+  ],
+  "ctaButton": "Download Free Guide",
+  "ctaNote": "No spam. Practical notes only.",
+  "pdfUrl": "/downloads/galva-ai-electroplating-knowledge-guide.pdf",
+  "downloadFilename": "GALVA-AI-Electroplating-Knowledge-Guide.pdf",
+  "bookMeta": {
+    "pages": "11 pages",
+    "format": "PDF",
+    "level": "Plating & Finishing"
+  },
+  "chartBars": [35, 55, 40, 70, 50, 85, 60],
+  "floatingTags": [
+    { "text": "Written by an EFZ plater", "dotColor": "green" },
+    { "text": "11 min read", "dotColor": "amber" }
+  ]
+}

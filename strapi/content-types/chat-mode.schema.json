@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "chat_modes",
+  "info": {
+    "singularName": "chat-mode",
+    "pluralName": "chat-modes",
+    "displayName": "Chat Mode",
+    "description": "Chat GALVA AI / Chat Expert tiles."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "comingSoon": {
+      "type": "boolean",
+      "default": false
+    },
+    "comingSoonLabel": {
+      "type": "string",
+      "default": "Coming soon"
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

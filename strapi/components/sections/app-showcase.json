@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_app_showcases",
+  "info": {
+    "displayName": "App Showcase",
+    "icon": "mobile"
+  },
+  "attributes": {
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site settings",
+    "description": "Brand identity and contact details. Origins and API keys stay in environment variables, not here."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "required": true
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "logoLight": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "logoDark": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "brandMark": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "contact": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.contact"
+    },
+    "legalEntityName": {
+      "type": "string"
+    },
+    "legalLocality": {
+      "type": "string"
+    },
+    "legalRegion": {
+      "type": "string"
+    },
+    "legalCountry": {
+      "type": "string"
+    },
+    "founded": {
+      "type": "string"
+    },
+    "founderName": {
+      "type": "string"
+    },
+    "founderRole": {
+      "type": "string"
+    }
+  }
+}

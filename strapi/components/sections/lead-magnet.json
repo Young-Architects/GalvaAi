@@ -1,0 +1,64 @@
+{
+  "collectionName": "components_sections_lead_magnets",
+  "info": {
+    "displayName": "Lead magnet",
+    "icon": "book"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePlain1": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePlain2": {
+      "type": "string",
+      "required": true
+    },
+    "subheadline": {
+      "type": "text",
+      "required": true
+    },
+    "insideLabel": {
+      "type": "string"
+    },
+    "bullets": {
+      "type": "json"
+    },
+    "ctaButton": {
+      "type": "string",
+      "required": true
+    },
+    "ctaNote": {
+      "type": "string"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "pages": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "floatingTags": {
+      "type": "json"
+    }
+  }
+}

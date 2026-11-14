@@ -1,0 +1,41 @@
+{
+  "_note": "SCRIPTED DEMO, NOT A LIVE MODEL. The hero dock replays these exchanges so a visitor can see the shape of a real electroplating answer without the marketing site making inference calls — and so nothing on this page is a model output nobody reviewed. The dock labels itself 'Demo' in the header for exactly that reason. Every answer here should be checked by a qualified plater before it ships; replace the set freely, the component renders whatever is listed.",
+  "header": {
+    "title": "GALVA.AI",
+    "subtitle": "The Electroplating Assistant",
+    "badge": "Demo",
+    "status": "Grounded in the GALVA library"
+  },
+  "placeholder": "Ask about a bath, a defect, a process…",
+  "ctaLabel": "Open the real assistant",
+  "ctaHref": "/go/app",
+  "turns": [
+    {
+      "id": "pitting",
+      "question": "Why am I getting pitting on bright nickel?",
+      "answer": [
+        "Pitting in a bright nickel bath almost always comes down to gas or particles clinging to the part. Start with the three cheapest checks: hydrogen clinging from poor agitation, suspended solids from a tired filter, and organic contamination from drag-in or breakdown of the brightener.",
+        "Run the bath through a 1–5 µm filter, raise the air or eductor agitation at the cathode face, and carbon-treat if a Hull cell panel shows the haze climbing with current density."
+      ],
+      "citations": ["Nickel baths · defects", "Hull cell interpretation"]
+    },
+    {
+      "id": "dosing",
+      "question": "How much nickel carbonate to raise 1,200 L by 5 g/L Ni?",
+      "answer": [
+        "You need 6,000 g of nickel metal (1,200 L × 5 g/L). Nickel carbonate is roughly 46% nickel by weight, so that is about 13.0 kg of NiCO₃.",
+        "Add it slurried, in portions, with the bath warm and circulating — and expect the pH to climb, so plan the sulphuric acid correction in the same shift."
+      ],
+      "citations": ["Bath make-up maths", "Nickel chemistry · §4.2"]
+    },
+    {
+      "id": "training",
+      "question": "Explain throwing power to a first-year apprentice.",
+      "answer": [
+        "Throwing power is how evenly a bath coats a part that is not flat. Current always prefers the nearest, sharpest route, so edges and corners get thick while recesses and bore walls get thin.",
+        "A bath with good throwing power fights that. Higher conductivity, lower metal concentration and the right additives all help — as does moving the part or adding a thief to steal current away from the edges."
+      ],
+      "citations": ["Fundamentals · current distribution"]
+    }
+  ]
+}

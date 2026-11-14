@@ -1,0 +1,83 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_pages",
+  "info": {
+    "singularName": "contact-page",
+    "pluralName": "contact-pages",
+    "displayName": "Contact page",
+    "description": "Copy for /contact-sales, /book-a-demo and /contact-us. The form endpoint and booking URL are environment configuration, not content."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "enumeration",
+      "enum": [
+        "contact-sales",
+        "book-a-demo",
+        "book-a-demo-thank-you",
+        "contact-us"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "headingLead": {
+      "type": "string"
+    },
+    "headingAccent": {
+      "type": "string"
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "checklists": {
+      "type": "json",
+      "comment": "Named lists: what you will learn, who it is for, what the session covers"
+    },
+    "steps": {
+      "type": "json"
+    },
+    "reassurance": {
+      "type": "json"
+    },
+    "formHeading": {
+      "type": "string"
+    },
+    "formDescription": {
+      "type": "text"
+    },
+    "formSubject": {
+      "type": "string"
+    },
+    "formSubmitLabel": {
+      "type": "string"
+    },
+    "meetingDuration": {
+      "type": "string"
+    },
+    "meetingFormat": {
+      "type": "string"
+    },
+    "meetingHost": {
+      "type": "string"
+    },
+    "privacyNote": {
+      "type": "text"
+    },
+    "alternatives": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
+    }
+  }
+}

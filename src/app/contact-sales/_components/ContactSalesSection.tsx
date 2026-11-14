@@ -1,0 +1,188 @@
+"use client";
+
+/**
+ * ContactSalesSection — the full /contact-sales layout.
+ *
+ * Two-column grid on lg+ (intro left, form card right) that stacks to a single
+ * column on mobile/tablet with the intro first, so the form always has
+ * context.
+ *
+ * Copy lives in ../_data/content.ts; the form is the site's native
+ * `ContactForm` (see that component for why this is not an embedded widget).
+ */
+
+import Link from "next/link";
+import { motion, type Variants } from "framer-motion";
+import {
+  ArrowRight,
+  CalendarDays,
+  CheckCircle2,
+  Mail,
+  Phone,
+  type LucideIcon,
+} from "lucide-react";
+import ContactForm from "@/components/ui/ContactForm";
+import {
+  salesAlternatives,
+  salesIntro,
+  type SalesAlternativeIconKey,
+} from "../_data/content";
+
+const ALTERNATIVE_ICON_MAP: Record<SalesAlternativeIconKey, LucideIcon> = {
+  calendar: CalendarDays,
+  mail: Mail,
+  phone: Phone,
+};
+
+const CONTAINER_VARIANTS: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const ITEM_VARIANTS: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Section                                                             */
+/* ------------------------------------------------------------------ */
+
+export default function ContactSalesSection() {
+  return (
+    <section
+      aria-labelledby="contact-sales-heading"
+      className="relative overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(155deg,#F5F1FF 0%,#FAFAFF 45%,#EEE2FF 100%)",
+      }}
+    >
+      {/* Ambient background glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 55% at 12% 30%, rgba(126,54,232,0.09) 0%, transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 90% 70%, rgba(119,170,255,0.09) 0%, transparent 70%)",
+          }}
+        />
+      </div>
+
+      <motion.div
+        variants={CONTAINER_VARIANTS}
+        initial="hidden"
+        animate="visible"
+        className="relative mx-auto max-w-7xl px-6 pb-16 pt-28 sm:pb-20 sm:pt-32 lg:px-8"
+      >
+        {/* items-start so the two columns top-align — the form is much taller
+            than the intro, and centring it leaves the heading floating. */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_minmax(0,560px)] lg:items-start lg:gap-14">
+          {/* ── Intro column ── */}
+          <div className="max-w-xl lg:sticky lg:top-28">
+            <motion.span
+              variants={ITEM_VARIANTS}
+              className="inline-flex items-center rounded-full border border-galva-200/70 bg-white/70 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.22em] text-galva-500 shadow-sm backdrop-blur-sm"
+            >
+              {salesIntro.eyebrow}
+            </motion.span>
+
+            <motion.h1
+              id="contact-sales-heading"
+              variants={ITEM_VARIANTS}
+              className="mt-5 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl"
+            >
+              {salesIntro.heading.lead}
+              <span className="bg-grad-tri bg-clip-text text-transparent">
+                {salesIntro.heading.accent}
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={ITEM_VARIANTS}
+              className="mt-5 text-pretty text-sm leading-relaxed text-slate-500 sm:text-[15px]"
+            >
+              {salesIntro.description}
+            </motion.p>
+
+            {/* What to expect */}
+            <motion.div
+              variants={ITEM_VARIANTS}
+              className="mt-10 rounded-2xl border border-galva-100/80 bg-white/60 p-5 backdrop-blur-sm sm:p-6"
+            >
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.18em] text-galva-500">
+                {salesIntro.expectations.heading}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {salesIntro.expectations.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-600"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-galva-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            {/* Alternative routes */}
+            <motion.div
+              variants={ITEM_VARIANTS}
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"
+            >
+              {salesAlternatives.map((alt) => {
+                const Icon = ALTERNATIVE_ICON_MAP[alt.iconKey];
+                const inner = (
+                  <>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-galva-100 bg-white/80 text-galva-500 shadow-sm transition-colors duration-200 group-hover:border-galva-200 group-hover:text-peri-600">
+                      <Icon className="h-3.5 w-3.5" />
+                    </span>
+                    {alt.label}
+                    <ArrowRight className="h-3.5 w-3.5 -translate-x-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                  </>
+                );
+                const linkClass =
+                  "group inline-flex items-center gap-2 text-[13px] font-semibold text-galva-600 transition-colors duration-200 hover:text-peri-600";
+                return alt.href.startsWith("/") ? (
+                  <Link key={alt.href} href={alt.href} className={linkClass}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <a key={alt.href} href={alt.href} className={linkClass}>
+                    {inner}
+                  </a>
+                );
+              })}
+            </motion.div>
+          </div>
+
+          {/* ── Form column ── */}
+          <motion.div
+            variants={ITEM_VARIANTS}
+            className="mx-auto w-full max-w-[600px] lg:mx-0 lg:max-w-none"
+          >
+            <ContactForm
+              subject={salesIntro.formSubject}
+              submitLabel={salesIntro.formSubmitLabel}
+            />
+          </motion.div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

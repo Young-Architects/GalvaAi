@@ -1,0 +1,78 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home page",
+    "description": "Every band of the marketing home page, in render order."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.hero"
+    },
+    "assistantDemoHeader": {
+      "type": "json"
+    },
+    "assistantDemoTurns": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.assistant-turn"
+    },
+    "problem": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.problem"
+    },
+    "solution": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.solution"
+    },
+    "benefits": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.benefits"
+    },
+    "productTour": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.product-tour"
+    },
+    "howItWorks": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.how-it-works"
+    },
+    "leadMagnet": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.lead-magnet"
+    },
+    "testimonials": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.testimonials"
+    },
+    "whyGalva": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.why-galva"
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.faq"
+    }
+  }
+}

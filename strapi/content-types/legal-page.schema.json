@@ -1,0 +1,75 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legal_pages",
+  "info": {
+    "singularName": "legal-page",
+    "pluralName": "legal-pages",
+    "displayName": "Legal page",
+    "description": "One of the six /legal/* documents. The blocks inside each section use the LegalBlock union in src/app/legal/_data/types.ts."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "lastUpdated": {
+      "type": "date",
+      "required": true
+    },
+    "reviewed": {
+      "type": "boolean",
+      "default": false
+    },
+    "intro": {
+      "type": "json"
+    },
+    "sections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.legal-section"
+    },
+    "contactHeading": {
+      "type": "string"
+    },
+    "contactIntro": {
+      "type": "text",
+      "required": true
+    },
+    "contactAttribution": {
+      "type": "string",
+      "required": true
+    },
+    "contactEmail": {
+      "type": "string",
+      "required": true
+    },
+    "contactAddress": {
+      "type": "json"
+    },
+    "contactPageHref": {
+      "type": "string"
+    },
+    "contactPageLabel": {
+      "type": "string"
+    },
+    "contactOutro": {
+      "type": "text"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

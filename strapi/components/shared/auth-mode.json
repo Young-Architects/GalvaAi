@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_auth_modes",
+  "info": {
+    "displayName": "Auth Mode",
+    "icon": "user"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "submitLabel": {
+      "type": "string",
+      "required": true
+    },
+    "switchPrompt": {
+      "type": "string",
+      "required": true
+    },
+    "switchLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

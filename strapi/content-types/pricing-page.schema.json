@@ -1,0 +1,94 @@
+{
+  "kind": "singleType",
+  "collectionName": "pricing_pages",
+  "info": {
+    "singularName": "pricing-page",
+    "pluralName": "pricing-pages",
+    "displayName": "Pricing page",
+    "description": "Plans, the positioning block, the FAQ and the closing banner. These prices are published to customers - treat them as the most sensitive content in the CMS."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "plansBadge": {
+      "type": "string"
+    },
+    "plansHeadingLead": {
+      "type": "string"
+    },
+    "plansHeadingAccent": {
+      "type": "string"
+    },
+    "plansSubheading": {
+      "type": "text"
+    },
+    "plans": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.plan"
+    },
+    "currencyNote": {
+      "type": "string"
+    },
+    "heroEyebrow": {
+      "type": "string"
+    },
+    "heroHeadingLead": {
+      "type": "string"
+    },
+    "heroHeadingAccent": {
+      "type": "string"
+    },
+    "heroSubheading": {
+      "type": "text"
+    },
+    "heroHelper": {
+      "type": "string"
+    },
+    "heroCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "heroReassurance": {
+      "type": "json"
+    },
+    "faqBadge": {
+      "type": "string"
+    },
+    "faqHeadingLead": {
+      "type": "string"
+    },
+    "faqHeadingAccent": {
+      "type": "string"
+    },
+    "faqSubheading": {
+      "type": "text"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq-item"
+    },
+    "finalHeadingLine1": {
+      "type": "string"
+    },
+    "finalHeadingAccent": {
+      "type": "string"
+    },
+    "finalSubheading": {
+      "type": "string"
+    },
+    "finalCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

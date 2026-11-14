@@ -1,0 +1,990 @@
+/* =============================================================================
+ * globals.css — the single source of truth for global CSS in this app.
+ *
+ * Contents, in order:
+ *   1. Tailwind v4 import + the GALVA brand palette as design tokens.
+ *   2. Base resets (scroll behavior, anchor offsets, selection color,
+ *      tap-highlight, box-sizing).
+ *   3. Navbar underline hover effect.
+ *   4. Component-scoped custom CSS — each block is labelled with the component
+ *      that owns it: SolutionSection / BenefitsSection / LeadMagnetSection /
+ *      TestimonialsSection / WhyGalva (prefixed `gb-`) /
+ *      job-shops SelfAssessmentSection (prefixed `sa-`) /
+ *      job-shops ChecklistIntroSection (prefixed `ck-`) /
+ *      job-shops BridgeSection (prefixed `br-`) /
+ *      job-shops IntroducingGalvaSection (prefixed `ig-`) /
+ *      job-shops ChecklistContentsSection (prefixed `cc-`) /
+ *      job-shops ChooseNextStepSection (prefixed `cn-`) /
+ *      job-shops FinalCtaSection (prefixed `fc-`).
+ *   5. Long-form article typography (scoped under `.article-content`, plus the
+ *      `.article-table-scroll` / `.article-embed` wrappers used by
+ *      ResourceContent).
+ *
+ * Conventions:
+ *   - This file is the ONLY place for class definitions and @keyframes.
+ *   - Inline `style={{}}` in components is reserved for runtime-computed values.
+ *   - Every animation here has a `prefers-reduced-motion: reduce` opt-out.
+ * ========================================================================== */
+@import "tailwindcss";
+
+/* =============================================================================
+ * THE GALVA PALETTE
+ *
+ * Every colour on this site derives from the three hues the GALVA.AI product
+ * uses — the blurred-blob backdrop and the signature CTA gradient:
+ *
+ *     #C39FFF  violet      #A19FFF  periwinkle      #77AAFF  blue
+ *
+ * plus the product's dark surface (#180526) and its dark-mode accent (#00FFC2).
+ *
+ * Those three brand hues are pastels. They are perfect as large washes, glows
+ * and gradient fills, and unusable as text or as a white-text button fill —
+ * #77AAFF carries white at about 2.4:1. So each hue is extended into a full
+ * tint/shade ramp: the brand hue keeps its slot at `-300`, lighter tints go
+ * above it for backgrounds and rings, darker shades below it for type, icons
+ * and anything that has to carry white.
+ *
+ * Rule of thumb:
+ *   50–200   backgrounds, rings, hover fills
+ *   300      the literal brand hue — glows, gradient fills, decorative strokes
+ *   400–500  icons on light surfaces, gradient mid-stops
+ *   600–700  body-weight text, button fills, anything carrying white
+ *   900–950  dark surfaces (the product's own near-black purple)
+ * ========================================================================== */
+@theme {
+  /* ── Violet — the primary brand hue (#C39FFF) ───────────────────────────── */
+  --color-galva-50: #f8f3ff;
+  --color-galva-100: #f0e6ff;
+  --color-galva-200: #e2d0ff;
+  --color-galva-300: #c39fff;
+  --color-galva-400: #ab7cf7;
+  --color-galva-500: #9459ec;
+  --color-galva-600: #7e36e8;
+  --color-galva-700: #6425be;
+  --color-galva-800: #4a1a8c;
+  --color-galva-900: #2e0f5a;
+  --color-galva-950: #180526;
+
+  /* ── Periwinkle — the gradient's middle hue (#A19FFF) ───────────────────── */
+  --color-peri-50: #f4f4ff;
+  --color-peri-100: #e9e9ff;
+  --color-peri-200: #d4d3ff;
+  --color-peri-300: #a19fff;
+  --color-peri-400: #837fff;
+  --color-peri-500: #6b66f5;
+  --color-peri-600: #574fe0;
+  --color-peri-700: #443bb8;
+  --color-peri-800: #332c8a;
+  --color-peri-900: #211c5c;
+
+  /* ── Blue — the gradient's cool end (#77AAFF) ───────────────────────────── */
+  --color-bolt-50: #eff5ff;
+  --color-bolt-100: #dce9ff;
+  --color-bolt-200: #bfd8ff;
+  --color-bolt-300: #77aaff;
+  --color-bolt-400: #4e8cf7;
+  --color-bolt-500: #2e6fe6;
+  --color-bolt-600: #1e55bc;
+  --color-bolt-700: #1a4387;
+  --color-bolt-800: #15325f;
+  --color-bolt-900: #0f2140;
+
+  /* ── Mint — the product's dark-mode accent (#00FFC2). Used sparingly, for
+   *    "resolved / verified / in control" states. ─────────────────────────── */
+  --color-mint-300: #5affd8;
+  --color-mint-400: #00ffc2;
+  --color-mint-500: #00d9a5;
+  --color-mint-600: #00a37d;
+  --color-mint-700: #047857;
+
+  /* ── Page canvases ──────────────────────────────────────────────────────── */
+  --color-canvas-50: #f9f8ff;
+  --color-canvas-100: #f3f2fe;
+  --color-canvas-200: #ebeafb;
+  --color-canvas-300: #e3e2f7;
+  --color-ink: #1d1038;
+
+  /* =============================================================================
+   * TYPOGRAPHY — Poppins, site-wide.
+   *
+   * The font itself is loaded once in src/app/layout.tsx via `next/font/google`,
+   * which self-hosts it and exposes it as `--font-poppins` on <html>.
+   *
+   * Overriding Tailwind's `--font-sans` here is what makes it apply to
+   * EVERYTHING: Tailwind's preflight sets the document font from this variable,
+   * so every element inherits Poppins without touching a single component, and
+   * the `font-sans` utility resolves to it too.
+   * ========================================================================== */
+  --font-sans:
+    var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* =============================================================================
+ * BRAND GRADIENTS
+ *
+ * Declared as plain custom properties (not @theme colours) because a gradient
+ * is a background-image, not a colour. Components reference them directly, or
+ * through the `bg-galva-*` utilities below.
+ *
+ *   --grad-brand   the product's own CTA gradient, pastel violet → blue.
+ *                  Decorative fills, glows, large washes. Never white text.
+ *   --grad-deep    the same identity shifted down the ramps until white text
+ *                  clears 4.5:1. Every primary button and gradient headline.
+ *   --grad-tri     three-stop version for wide headline sweeps.
+ * ========================================================================== */
+:root {
+  --grad-brand: linear-gradient(90deg, #c39fff 0%, #a19fff 50%, #77aaff 100%);
+  --grad-deep: linear-gradient(135deg, #7e36e8 0%, #574fe0 52%, #2e6fe6 100%);
+  --grad-tri: linear-gradient(90deg, #6425be 0%, #574fe0 55%, #1e55bc 100%);
+  --grad-dark-surface: linear-gradient(
+    180deg,
+    #1b0a2e 0%,
+    #120620 60%,
+    #0a0318 100%
+  );
+}
+
+@utility bg-grad-brand {
+  background-image: var(--grad-brand);
+}
+@utility bg-grad-deep {
+  background-image: var(--grad-deep);
+}
+@utility bg-grad-tri {
+  background-image: var(--grad-tri);
+}
+
+/* Belt-and-braces: set the family on the document root explicitly as well, so
+   the site does not depend on Tailwind's preflight internals staying the same
+   across minor versions. `inherit` on form controls is the part browsers get
+   wrong by default — without it buttons/inputs fall back to the OS UI font. */
+html {
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Smooth scrolling is driven by the JS engine in src/lib/scroll.ts so it can
+   track lazy-loaded sections whose height is still settling. A CSS
+   `scroll-behavior: smooth` here would fight that engine (it turns every
+   per-frame scrollTo into its own animation), so we keep native scrolling
+   instant and let the engine own the smoothness. */
+html {
+  scroll-behavior: auto;
+}
+
+/* Offset anchor scroll targets so they land below the fixed navbar — matches
+   NAVBAR_OFFSET in src/lib/scroll.ts. Used as a fallback for any native jump. */
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  background: #0a0318;
+  color: white;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #7e36e8;
+  color: white;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Nav underline hover animation */
+.nav-underline-item {
+  position: relative;
+}
+.nav-underline-item::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #1e55bc 0%, #574fe0 60%, #a19fff 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-underline-item:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-cta:focus-visible {
+  outline: 2px solid rgba(126, 54, 232, 0.5);
+  outline-offset: 3px;
+}
+
+/* ─── Custom Scrollbar — SolutionSection diagram ─────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(126, 54, 232, 0.2);
+  border-radius: 20px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(126, 54, 232, 0.4);
+}
+
+/* ─── BenefitsSection — hide scrollbar in mobile card carousel content ────── */
+.carousel-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Above-the-fold entrances: CSS, not JavaScript ───────────────────── 
+ *
+ * The hero's reveal was originally a Framer Motion mount animation, which
+ * meant every element on the first screen sat at `opacity: 0` until React
+ * had hydrated. On a throttled phone that pushed Largest Contentful Paint
+ * to 4.4s against a 1.4s First Contentful Paint: the paint was waiting on
+ * 3.9s of JavaScript it did not need.
+ *
+ * These keyframes are the same motion (same easing curve, same 28px rise,
+ * same stagger) expressed in CSS, so the browser runs it from first paint
+ * and never touches the main thread. Set the stagger per element with
+ * `style={{ "--gv-delay": "0.12s" }}`.
+ *
+ * `animation-fill-mode: backwards` supplies the opening frame during the
+ * delay and then releases the element, so the base rule can leave the
+ * element fully visible: if the animation never runs (print,
+ * reduced motion, an engine without support) the content is simply there.
+ */
+@keyframes gvRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gvRiseSm {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gvRiseFar {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The hero's right-hand column arrives from the side, not from below. */
+@keyframes gvDrift {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gvFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.gv-rise {
+  animation: gvRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+}
+.gv-rise-sm {
+  animation: gvRiseSm 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+}
+.gv-rise-far {
+  animation: gvRiseFar 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+}
+.gv-drift {
+  animation: gvDrift 0.78s cubic-bezier(0.21, 0.47, 0.32, 0.98)
+    var(--gv-delay, 0s) backwards;
+}
+.gv-fade {
+  animation: gvFade 0.8s ease var(--gv-delay, 0s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-rise,
+  .gv-rise-sm,
+  .gv-rise-far,
+  .gv-drift,
+  .gv-fade {
+    animation: none;
+  }
+}
+
+/* ─── Below-the-fold bands: skip the work until they are approached ───── 
+ *
+ * The home page is ten full-viewport bands, most carrying blurred gradient
+ * washes and backdrop filters. Styling and laying all of them out during
+ * load cost 2.4s of main-thread time on a throttled phone, for pixels
+ * nobody had scrolled to yet.
+ *
+ * `content-visibility: auto` lets the engine skip rendering a band until it
+ * nears the viewport. `contain-intrinsic-size: auto <estimate>` is what
+ * makes that safe: the `auto` keyword tells the browser to remember each
+ * band's real measured height once it has been rendered, so scrolling back
+ * never re-guesses and shifts the page. The estimate is used only before a
+ * band has been seen at all.
+ *
+ * Deliberately not applied to the hero (it is the first paint) or to any
+ * band holding a scroll target: a skipped subtree does accept
+ * `scrollIntoView`, but it resolves against the estimate, not the real
+ * height, so the landing position can be out by a few hundred pixels.
+ */
+@supports (content-visibility: auto) {
+  .gv-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1100px;
+  }
+}
+
+/* ─── LeadMagnetSection — slow background drift animation ────────────────── */
+@keyframes lm-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.lm-bg-drift {
+  animation: lm-drift 30s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-bg-drift {
+    animation: none;
+  }
+}
+
+/* ─── TestimonialsSection — infinite marquee rows ────────────────────────── */
+@keyframes galvaMarqueeLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes galvaMarqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+.galva-marquee-left {
+  animation: galvaMarqueeLeft linear infinite;
+}
+.galva-marquee-right {
+  animation: galvaMarqueeRight linear infinite;
+}
+.galva-marquee-left,
+.galva-marquee-right {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .galva-marquee-left,
+  .galva-marquee-right {
+    animation: none !important;
+  }
+}
+
+/* ─── AssistantDock — message list scrollbar ─────────────────────────────── */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(126, 54, 232, 0.18);
+  border-radius: 20px;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(126, 54, 232, 0.35);
+}
+
+/* ─── Typing indicator — the assistant dock's "thinking" dots ───────────── */
+@keyframes galvaTypingDot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.galva-typing-dot {
+  animation: galvaTypingDot 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .galva-typing-dot {
+    animation: none;
+  }
+}
+
+/* ─── WhyGalva — border beam, shimmer, orbs, carousel, skeleton ──────────── */
+@keyframes gbRotateNew {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gb-beam-new {
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 255deg,
+    rgba(100, 37, 190, 0.06) 263deg,
+    rgba(126, 54, 232, 0.95) 277deg,
+    #a19fff 290deg,
+    #77aaff 303deg,
+    rgba(191, 216, 255, 0.55) 314deg,
+    transparent 324deg
+  );
+  animation: gbRotateNew 5.5s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes gbShimmer {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(230%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+.gb-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.gb-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: gbShimmer 3.2s ease-in-out 0.8s infinite;
+}
+
+@keyframes gbOrb1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(45px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-22px, 20px) scale(0.97);
+  }
+}
+@keyframes gbOrb2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(-38px, 26px) scale(1.04);
+  }
+  80% {
+    transform: translate(20px, -18px) scale(0.98);
+  }
+}
+.gb-orb-1 {
+  animation: gbOrb1 16s ease-in-out infinite;
+}
+.gb-orb-2 {
+  animation: gbOrb2 12s ease-in-out infinite;
+}
+
+@keyframes gbStarSpin {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(18deg) scale(1.18);
+  }
+}
+.gb-star {
+  animation: gbStarSpin 3s ease-in-out infinite;
+}
+
+.gb-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes gbSwipeHint {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+}
+.gb-swipe-hint {
+  animation: gbSwipeHint 1.4s ease-in-out infinite;
+}
+
+.gb-nav-btn {
+  transition:
+    opacity 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+}
+.gb-nav-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.gb-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gb-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes gbSkelSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.gb-skel {
+  background-image: linear-gradient(
+    90deg,
+    #eeeaf6 25%,
+    #f6f1ff 37%,
+    #eeeaf6 63%
+  );
+  background-size: 400% 100%;
+  animation: gbSkelSweep 1.5s ease-in-out infinite;
+}
+
+.gb-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-beam-new,
+  .gb-shimmer::after,
+  .gb-orb-1,
+  .gb-orb-2,
+  .gb-star,
+  .gb-swipe-hint,
+  .gb-skel {
+    animation: none;
+  }
+}
+
+/* ─── SelfAssessmentSection (job shops) — animated conic border beam ───────
+   Spins a --sa-bb-angle custom property so a conic-gradient ring appears to
+   rotate around the card border. The spin duration is passed per-instance via
+   an inline `animation-duration`; colors are runtime props on the element. */
+@property --sa-bb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes saBorderBeamSpin {
+  from {
+    --sa-bb-angle: 0deg;
+  }
+  to {
+    --sa-bb-angle: 360deg;
+  }
+}
+.sa-border-beam {
+  animation-name: saBorderBeamSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-border-beam {
+    animation: none;
+  }
+}
+
+/* ─── ChecklistIntroSection (job shops) — SVG stroke-path border beam ──────
+   Travels a dashed segment around a rounded <rect> stroke (uniform speed on any
+   aspect ratio). The keyframe is identical for every instance, so it's shared
+   here; per-card spin duration is passed via an inline `animation-duration`. */
+@keyframes ckBorderBeamTravel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.ck-border-beam {
+  animation-name: ckBorderBeamTravel;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-border-beam {
+    animation: none;
+  }
+}
+
+/* ─── BridgeSection (job shops) — infinite marquee (mobile/tablet) ─────────
+   The "same challenges" row auto-scrolls one full copy left, then loops. The
+   track renders the cards twice, so translating by -50% (minus the gap) yields
+   a seamless wrap. Pauses on hover/touch. */
+@keyframes brMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+.br-marquee {
+  width: max-content;
+  animation: brMarquee 25s linear infinite;
+}
+.br-marquee:hover,
+.br-marquee:active {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-marquee {
+    animation: none;
+  }
+}
+
+/* ─── IntroducingGalvaSection (job shops) — hide scrollbar ────────────────
+   The mobile capability carousel scrolls programmatically; the native
+   scrollbar is hidden so only the cards + progress bars read as the control. */
+.ig-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.ig-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── ChecklistContentsSection (job shops) — masked dot-grid backdrop ──────
+   A faint violet dot grid faded out toward the edges with a radial mask, so it
+   only reads near the top-center behind the heading. Static (no animation). */
+.cc-dot-grid {
+  background-image: radial-gradient(circle, #d4c2ff 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    black 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    black 40%,
+    transparent 100%
+  );
+}
+
+/* ─── ChooseNextStepSection (job shops) — backdrops + shimmer text ─────────
+   `cn-dot-grid`      : violet dot grid masked toward centre, behind the header.
+   `cn-dot-grid-dark` : faint white dot grid inside the dark trust capsule.
+   `cn-shimmer-text`  : 200% gradient sizing so ShimmerText can drift its
+                        background-position (animation itself is in the JSX). */
+.cn-dot-grid {
+  background-image: radial-gradient(circle, #d4c2ff 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    black 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    black 30%,
+    transparent 100%
+  );
+}
+.cn-dot-grid-dark {
+  background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.cn-shimmer-text {
+  background-size: 200% auto;
+}
+
+/* ─── FinalCtaSection (job shops) — shimmer text sizing ───────────────────
+   200% gradient sizing so ShimmerText can drift its background-position (the
+   animation itself is driven by Framer Motion in the JSX). */
+.fc-shimmer-text {
+  background-size: 200% auto;
+}
+
+/* ─── Long-form article typography (ResourceContent renderer) ─────────────
+   Styles for the block array rendered from the resource libraries (blogs, case
+   studies, whitepapers). Scoped under .article-content so it never leaks into
+   the rest of the site. */
+
+.article-content {
+  --article-text: #1f2230;
+  --article-muted: #585b6d;
+  --article-border: #e6e4ef;
+  --article-accent: #6425be;
+  --article-code-bg: #180526;
+  --article-code-text: #e6ddf5;
+
+  color: var(--article-text);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* CMS content is untrusted layout-wise: an author can attach fixed inline
+   widths to any block (style="width:498px" on figures, images, …). Clamp
+   everything to the column so no post can ever cause horizontal overflow on
+   small screens — desktop rendering is unaffected. */
+.article-content,
+.article-content * {
+  max-width: 100%;
+}
+
+.article-content > * + * {
+  margin-top: 1.25em;
+}
+
+/* Headings ---------------------------------------------------------- */
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  line-height: 1.3;
+  font-weight: 700;
+  scroll-margin-top: 6rem; /* anchor links land below a sticky navbar */
+}
+
+.article-content h2 {
+  font-size: 1.75rem;
+  margin-top: 2.25em;
+}
+.article-content h3 {
+  font-size: 1.375rem;
+  margin-top: 2em;
+}
+.article-content h4 {
+  font-size: 1.125rem;
+  margin-top: 1.75em;
+}
+
+/* Inline ------------------------------------------------------------ */
+.article-content a {
+  color: var(--article-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-content a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.article-content mark {
+  background: #f3e8ff;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+.article-content p code,
+.article-content li code {
+  background: rgba(24, 5, 38, 0.07);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+/* Lists -------------------------------------------------------------- */
+.article-content ul,
+.article-content ol {
+  padding-left: 1.5rem;
+}
+
+.article-content ul {
+  list-style: disc;
+}
+.article-content ol {
+  list-style: decimal;
+}
+
+.article-content li + li {
+  margin-top: 0.4em;
+}
+
+/* Quote --------------------------------------------------------------- */
+.article-content blockquote {
+  border-left: 4px solid var(--article-accent);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  color: var(--article-muted);
+  font-style: italic;
+}
+
+.article-content blockquote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.875rem;
+}
+
+/* Media --------------------------------------------------------------- */
+.article-content figure {
+  margin: 2rem 0;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.article-content figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--article-muted);
+  text-align: center;
+}
+
+.article-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 2rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.article-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Code blocks ---------------------------------------------------------- */
+.article-content pre {
+  background: var(--article-code-bg);
+  color: var(--article-code-text);
+  padding: 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.article-content pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Tables ---------------------------------------------------------------- */
+.article-table-scroll {
+  overflow-x: auto;
+  margin: 2rem 0;
+}
+
+.article-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid var(--article-border);
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+
+.article-content th {
+  background: #f7f5fc;
+  font-weight: 600;
+}
+
+/* Separator --------------------------------------------------------------- */
+.article-content hr {
+  border: 0;
+  border-top: 1px solid var(--article-border);
+  margin: 3rem 0;
+}

@@ -1,0 +1,124 @@
+{
+  "sectionLabel": "The Problem",
+  "headline": {
+    "line1": "A First-Class Surface Shouldn't",
+    "line2": "Depend on",
+    "accent": "Who's On Shift."
+  },
+  "description": "Producing a first-class surface takes precision and deep specialist knowledge.",
+  "escalation": [
+    "Fewer qualified platers",
+    "More rework",
+    "Longer training",
+    "More guesswork",
+    "More scrap"
+  ],
+  "closingLine": "Eventually a shop's expertise lives in two or three heads — and walks out of the door with them.",
+  "resultLead": "The Result?",
+  "chaosPoint": { "icon": "⚠️", "label": "BREAK POINT" },
+  "causes": [
+    {
+      "id": "c1",
+      "icon": "🧪",
+      "title": "Defective Coating",
+      "sub": "Pitting, burning and haze found at inspection, not at the tank",
+      "tag": "Rework Loop",
+      "tagColor": "bg-amber-100 text-amber-600 border-amber-200"
+    },
+    {
+      "id": "c2",
+      "icon": "🧮",
+      "title": "Chemical Equations",
+      "sub": "Bath maths worked by hand, or skipped entirely",
+      "tag": null,
+      "tagColor": ""
+    },
+    {
+      "id": "c3",
+      "icon": "🔎",
+      "title": "Finding Experts",
+      "sub": "The one person who knows is on holiday",
+      "tag": "Single Point of Failure",
+      "tagColor": "bg-peri-100 text-peri-600 border-peri-200"
+    },
+    {
+      "id": "c4",
+      "icon": "👷",
+      "title": "Lack of Skilled Personnel",
+      "sub": "Training and supervision lands on your best platers",
+      "tag": null,
+      "tagColor": ""
+    }
+  ],
+  "effects": [
+    {
+      "id": "e1",
+      "icon": "🔁",
+      "title": "Strip-back and rework",
+      "badge": "COSTLY",
+      "badgeStyle": "bg-slate-100 text-slate-600 border-slate-300",
+      "iconBg": "bg-slate-50",
+      "accentColor": "border-l-slate-400"
+    },
+    {
+      "id": "e2",
+      "icon": "📦",
+      "title": "Scrap and rejected lots",
+      "badge": "CRITICAL",
+      "badgeStyle": "bg-red-100 text-red-700 border-red-300",
+      "iconBg": "bg-red-50",
+      "accentColor": "border-l-red-400"
+    },
+    {
+      "id": "e3",
+      "icon": "⚖️",
+      "title": "Bath drifts out of spec",
+      "badge": "HIGH RISK",
+      "badgeStyle": "bg-rose-100 text-rose-700 border-rose-300",
+      "iconBg": "bg-rose-50",
+      "accentColor": "border-l-rose-400"
+    },
+    {
+      "id": "e4",
+      "icon": "😤",
+      "title": "Specialists stretched thin",
+      "badge": "BURNOUT",
+      "badgeStyle": "bg-orange-100 text-orange-700 border-orange-300",
+      "iconBg": "bg-orange-50",
+      "accentColor": "border-l-orange-400"
+    },
+    {
+      "id": "e5",
+      "icon": "🚪",
+      "title": "Know-how walks out the door",
+      "badge": "DANGER",
+      "badgeStyle": "bg-rose-100 text-rose-700 border-rose-300",
+      "iconBg": "bg-rose-50",
+      "accentColor": "border-l-rose-500"
+    }
+  ],
+  "_statsNote": "Qualitative on purpose. The pattern these describe is real and recognisable to any plating shop; an invented percentage next to it would not be, and would be the first thing a prospect checked.",
+  "stats": [
+    {
+      "value": "Shift-dependent",
+      "label": "quality varies with who is on",
+      "color": "text-rose-600"
+    },
+    {
+      "value": "Tribal",
+      "label": "knowledge sits in a few heads",
+      "color": "text-amber-600"
+    },
+    {
+      "value": "Slow",
+      "label": "diagnosis waits for an expert",
+      "color": "text-peri-600"
+    }
+  ],
+  "bottomCta": {
+    "heading": "The longer expertise stays locked in a few heads, the more one absence costs you.",
+    "subtext": "Every unexplained reject compounds. Make the knowledge available before it leaves.",
+    "buttonLabel": "Put GALVA.AI On Your Line",
+    "buttonHref": "/book-a-demo"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_legal_sections",
+  "info": {
+    "displayName": "Legal section",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "required": true,
+      "comment": "Slug used as the heading DOM id, so sections stay linkable"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "blocks": {
+      "type": "json",
+      "comment": "LegalBlock[] - see src/app/legal/_data/types.ts"
+    }
+  }
+}

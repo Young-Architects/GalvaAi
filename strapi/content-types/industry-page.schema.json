@@ -1,0 +1,131 @@
+{
+  "kind": "collectionType",
+  "collectionName": "industry_pages",
+  "info": {
+    "singularName": "industry-page",
+    "pluralName": "industry-pages",
+    "displayName": "Industry page",
+    "description": "A /solutions/<slug> landing page. Every block below the hero is optional; the shared template skips what is absent."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "required": true
+    },
+    "navLabel": {
+      "type": "string",
+      "required": true
+    },
+    "audience": {
+      "type": "string",
+      "required": true
+    },
+    "capabilities": {
+      "type": "json"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "heroEyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "heroHeadlinePre": {
+      "type": "string",
+      "required": true
+    },
+    "heroHeadlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "heroDescription": {
+      "type": "text",
+      "required": true
+    },
+    "heroTrustPoints": {
+      "type": "json"
+    },
+    "heroCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "heroSecondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "problem": {
+      "type": "json"
+    },
+    "solution": {
+      "type": "json"
+    },
+    "assessment": {
+      "type": "json"
+    },
+    "comingSoonTitle": {
+      "type": "string"
+    },
+    "comingSoonMessage": {
+      "type": "text"
+    },
+    "benefitsHeading": {
+      "type": "string",
+      "required": true
+    },
+    "benefits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icon-card"
+    },
+    "faqBadge": {
+      "type": "string"
+    },
+    "faqHeadingLead": {
+      "type": "string"
+    },
+    "faqHeadingAccent": {
+      "type": "string"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq-item"
+    },
+    "finalCtaHeading": {
+      "type": "string",
+      "required": true
+    },
+    "finalCtaSubheading": {
+      "type": "string"
+    },
+    "finalCtaBody": {
+      "type": "text"
+    },
+    "finalCtaHighlights": {
+      "type": "json"
+    },
+    "finalCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "finalSecondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "finalCtaNote": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

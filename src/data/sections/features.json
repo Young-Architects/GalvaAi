@@ -1,0 +1,240 @@
+{
+  "featuresVideo": {
+    "badge": "Interactive Product Tour",
+    "headline": "Your plating knowledge, on tap.",
+    "headlineParts": {
+      "pre": "Your plating knowledge,",
+      "accent": "on tap."
+    },
+    "subheading": "Everything you need to diagnose a defect, calculate a dose, and bring the next person up to speed.",
+    "browserMockupUrl": "galva.ai/chat",
+    "_videoNote": "Self-hosted rather than embedded from a video platform. The file already ships in public/Video, and a third-party player would pull roughly a megabyte of script and set its cookies on first paint — which would also make the site's own cookie policy wrong. The poster frame is shown until the visitor presses play, so the 12 MB file is never fetched unless they ask for it.",
+    "video": {
+      "src": "/Video/LandingPageVideo.mp4",
+      "poster": "/assets/LandingPage-App.png",
+      "posterAlt": "The GALVA.AI assistant answering an electroplating question",
+      "title": "GALVA.AI product tour",
+      "description": "A short walkthrough of the GALVA.AI electroplating assistant.",
+      "uploadDate": "2026-11-14"
+    },
+    "livePreviewLabel": "Open the assistant",
+    "livePreviewHref": "/go/app",
+    "floatingBadges": [
+      {
+        "id": "badge-diagnosis",
+        "iconKey": "search-check",
+        "title": "Defect Diagnosis",
+        "subtitle": "Describe pitting, burning or haze — get probable cause.",
+        "color": "violet",
+        "desktopClass": "hidden xl:flex -top-6 right-4 2xl:-right-6",
+        "factor": { "x": -8, "y": -8 },
+        "delay": 0.1
+      },
+      {
+        "id": "badge-chemistry",
+        "iconKey": "atom",
+        "title": "Bath Chemistry",
+        "subtitle": "Dosing, make-up and stoichiometry, worked through.",
+        "color": "emerald",
+        "desktopClass": "hidden xl:flex top-1/2 -translate-y-1/2 -right-6 2xl:-right-12",
+        "factor": { "x": 10, "y": 5 },
+        "delay": 0.2
+      },
+      {
+        "id": "badge-library",
+        "iconKey": "library",
+        "title": "Verified Library",
+        "subtitle": "Answers grounded in our own plating corpus.",
+        "color": "blue",
+        "desktopClass": "hidden xl:flex -bottom-6 left-4 2xl:-left-6",
+        "factor": { "x": -6, "y": 10 },
+        "delay": 0.3
+      },
+      {
+        "id": "badge-training",
+        "iconKey": "graduation-cap",
+        "title": "Workforce Training",
+        "subtitle": "Explain the fundamentals at the right level.",
+        "color": "amber",
+        "desktopClass": "hidden xl:flex top-1/2 -translate-y-1/2 -left-6 2xl:-left-12",
+        "factor": { "x": -10, "y": -5 },
+        "delay": 0.4
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-library",
+        "value": "Verified",
+        "label": "Knowledge Base",
+        "sub": "Our own curated electroplating library, continuously updated"
+      },
+      {
+        "id": "stat-voice",
+        "value": "Voice",
+        "label": "& Text Chat",
+        "sub": "Hands-free answers at the tank line, on Personal Pro"
+      },
+      {
+        "id": "stat-apps",
+        "value": "Mobile",
+        "label": "Apps Coming",
+        "sub": "iOS and Android, so the assistant travels with the shift"
+      }
+    ]
+  },
+  "industrySection": {
+    "badge": "Built for Surface Finishing",
+    "headline": "Designed for the way plating shops actually run.",
+    "headlineParts": {
+      "pre": "Designed for the way ",
+      "accent": "plating shops actually run."
+    },
+    "subheading": "Whether you run a job shop, a captive line inside a bigger plant, or a training workshop, GALVA.AI adapts to the processes you already operate.",
+    "featurePills": [
+      "Defect diagnosis",
+      "Bath calculations",
+      "Cited sources",
+      "Operator training"
+    ],
+    "comingSoon": {
+      "label": "…and more",
+      "subtitle": "GALVA.AI adapts to any finishing process"
+    },
+    "interactionHints": {
+      "mobile": "Tap any sector — details appear below",
+      "desktopMain": "Click a sector",
+      "desktopSub": "— the panel on the right updates instantly"
+    },
+    "_statsNote": "Descriptive rather than numeric. Each pair states what the assistant does for that sector; none of them claims an audited result.",
+    "industries": [
+      {
+        "id": "job-shops",
+        "iconKey": "flask-conical",
+        "label": "Electroplating Job Shops",
+        "tagline": "Every bath, every shift, one assistant",
+        "description": "Mixed work, short runs and a different alloy every day. GALVA.AI holds the process knowledge for all of it, so a new job does not mean a new expert.",
+        "stats": [
+          { "value": "Spec", "label": "held across shifts" },
+          { "value": "Minutes", "label": "to a probable cause" }
+        ],
+        "color": "violet",
+        "accentFrom": "#7e36e8",
+        "accentTo": "#ab7cf7",
+        "glowColor": "rgba(126,54,232,0.18)",
+        "badge": "Most Popular"
+      },
+      {
+        "id": "automotive",
+        "iconKey": "wrench",
+        "label": "Automotive & Fasteners",
+        "tagline": "High volume, zero tolerance for drift",
+        "description": "Zinc-nickel, passivates and topcoats under constant PPAP scrutiny. Catch a drifting bath before it becomes a containment.",
+        "stats": [
+          { "value": "Early", "label": "drift caught at the tank" },
+          { "value": "Traceable", "label": "answers cite a source" }
+        ],
+        "color": "amber",
+        "accentFrom": "#d97706",
+        "accentTo": "#fbbf24",
+        "glowColor": "rgba(217,119,6,0.15)",
+        "badge": null
+      },
+      {
+        "id": "aerospace",
+        "iconKey": "hard-hat",
+        "label": "Aerospace & Defence",
+        "tagline": "Qualified processes, documented reasoning",
+        "description": "Anodising, cadmium replacement and hard chrome where the process spec is the product. Get the reasoning in writing, not from memory.",
+        "stats": [
+          { "value": "Written", "label": "reasoning, every time" },
+          { "value": "Consistent", "label": "answers across operators" }
+        ],
+        "color": "indigo",
+        "accentFrom": "#574fe0",
+        "accentTo": "#a19fff",
+        "glowColor": "rgba(87,79,224,0.16)",
+        "badge": null
+      },
+      {
+        "id": "electronics",
+        "iconKey": "cpu",
+        "label": "Electronics & Connectors",
+        "tagline": "Thin golds, tight tolerances",
+        "description": "Selective gold, palladium-nickel and immersion finishes where microns and porosity decide whether the part passes.",
+        "stats": [
+          { "value": "Micron", "label": "level questions answered" },
+          { "value": "Fast", "label": "porosity troubleshooting" }
+        ],
+        "color": "blue",
+        "accentFrom": "#1e55bc",
+        "accentTo": "#77aaff",
+        "glowColor": "rgba(30,85,188,0.15)",
+        "badge": null
+      },
+      {
+        "id": "medical",
+        "iconKey": "heart-pulse",
+        "label": "Medical Device Coating",
+        "tagline": "Biocompatible finishes, validated",
+        "description": "Passivation, electropolishing and anodising on implants and instruments, where a validated process cannot be improvised.",
+        "stats": [
+          { "value": "Validated", "label": "process thinking" },
+          { "value": "Documented", "label": "rationale for change" }
+        ],
+        "color": "teal",
+        "accentFrom": "#00a37d",
+        "accentTo": "#5affd8",
+        "glowColor": "rgba(0,163,125,0.15)",
+        "badge": null
+      },
+      {
+        "id": "galvanizing",
+        "iconKey": "thermometer",
+        "label": "Hot-Dip & Zinc Galvanizing",
+        "tagline": "Kettle chemistry and coating weight",
+        "description": "Flux control, dross, ash and silicon-reactive steels. Understand why a coating came out rough before the next load goes in.",
+        "stats": [
+          { "value": "Cause", "label": "found before the next load" },
+          { "value": "Clear", "label": "explanations for the crew" }
+        ],
+        "color": "rose",
+        "accentFrom": "#be2a6a",
+        "accentTo": "#f472b6",
+        "glowColor": "rgba(190,42,106,0.14)",
+        "badge": null
+      },
+      {
+        "id": "anodising",
+        "iconKey": "droplets",
+        "label": "Anodising & Conversion",
+        "tagline": "Sealing, dyeing and pretreatment",
+        "description": "Type II and III anodise, chromate-free conversion and the pretreatment steps that quietly decide the outcome.",
+        "stats": [
+          { "value": "Pretreat", "label": "problems traced upstream" },
+          { "value": "Repeatable", "label": "colour and sealing" }
+        ],
+        "color": "fuchsia",
+        "accentFrom": "#9459ec",
+        "accentTo": "#c39fff",
+        "glowColor": "rgba(148,89,236,0.14)",
+        "badge": null
+      },
+      {
+        "id": "training",
+        "iconKey": "graduation-cap",
+        "label": "Training & Apprenticeships",
+        "tagline": "A modern platform for the fundamentals",
+        "description": "Colleges, in-house academies and apprenticeship programmes that need the basics taught consistently, at the learner's level.",
+        "stats": [
+          { "value": "Level", "label": "matched to the learner" },
+          { "value": "Always", "label": "available to revise" }
+        ],
+        "color": "emerald",
+        "accentFrom": "#047857",
+        "accentTo": "#00d9a5",
+        "glowColor": "rgba(4,120,87,0.15)",
+        "badge": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_card_grids",
+  "info": {
+    "displayName": "Card Grid",
+    "icon": "grid"
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.card"
+    }
+  }
+}

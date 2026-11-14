@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_shared_nav_actions",
+  "info": {
+    "displayName": "Nav Actions",
+    "icon": "cursor"
+  },
+  "attributes": {
+    "loginLabel": {
+      "type": "string",
+      "required": true
+    },
+    "loginHref": {
+      "type": "string",
+      "required": true
+    },
+    "signupLabel": {
+      "type": "string",
+      "required": true
+    },
+    "signupHref": {
+      "type": "string",
+      "required": true
+    },
+    "profileHref": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

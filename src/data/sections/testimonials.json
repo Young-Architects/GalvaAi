@@ -1,0 +1,118 @@
+{
+  "_note": "PLACEHOLDER CONTENT — REPLACE BEFORE LAUNCH. These quotes are illustrative copy written to size the layout and show the tone a real plating-shop quote would take. They are not statements by real people or companies, and publishing them as genuine testimonials would misrepresent them. Swap each entry for an approved quote with the customer's written permission, or delete this section from src/app/page.tsx until you have some. The marquee renders whatever is listed here and splits the set evenly across its two rows.",
+  "section": {
+    "badge": {
+      "label": "Customer Stories",
+      "rating": 5
+    },
+    "headline": {
+      "plain1": "Shops Don't Need",
+      "accent1": "More Software.",
+      "plain2": "They Need the",
+      "accent2": "Expert On Hand."
+    },
+    "bottomCta": {
+      "pre": "Built with",
+      "highlight": "platers, not just developers",
+      "post": "— from the shop floor up"
+    }
+  },
+  "testimonials": [
+    {
+      "id": "1",
+      "quote": "We had haze coming off the bright nickel line and no one on shift who could say why. Two questions in and we were carbon-treating the right tank instead of guessing at the brightener.",
+      "author": "Shift Supervisor",
+      "role": "Plating Line Lead",
+      "company": "Illustrative example",
+      "companyType": "Job shop · placeholder quote",
+      "avatar": "SS",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "Same shift", "label": "Cause identified" }
+    },
+    {
+      "id": "2",
+      "quote": "The part I did not expect was the maths. Make-up additions used to be a calculator and a scrap of paper. Now the working is on screen and the apprentice can follow how we got there.",
+      "author": "Process Engineer",
+      "role": "Surface Finishing",
+      "company": "Illustrative example",
+      "companyType": "Captive line · placeholder quote",
+      "avatar": "PE",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "Shown", "label": "Working, not just answers" }
+    },
+    {
+      "id": "3",
+      "quote": "Our most experienced plater was spending half his week answering the same four questions. He is back on the difficult work, and the answers are better written than his were.",
+      "author": "Operations Manager",
+      "role": "Plant Operations",
+      "company": "Illustrative example",
+      "companyType": "Multi-line plant · placeholder quote",
+      "avatar": "OM",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": null
+    },
+    {
+      "id": "4",
+      "quote": "What sold it was that it knows the difference between a plating question and a general chemistry question. It does not wander off into something that sounds right but would wreck a bath.",
+      "author": "Technical Manager",
+      "role": "Quality & Process",
+      "company": "Illustrative example",
+      "companyType": "Automotive supplier · placeholder quote",
+      "avatar": "TM",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "In scope", "label": "Stays on plating" }
+    },
+    {
+      "id": "5",
+      "quote": "New starters get a straight explanation at their level, at eleven at night, without pulling anyone off the line. That alone changed how fast we can bring someone on.",
+      "author": "Training Coordinator",
+      "role": "Apprenticeships",
+      "company": "Illustrative example",
+      "companyType": "Training provider · placeholder quote",
+      "avatar": "TC",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "Weeks", "label": "Not years, to useful" }
+    },
+    {
+      "id": "6",
+      "quote": "Being able to ask it out loud matters more than it sounds. With wet gloves on at the tank, typing is not happening — speaking is.",
+      "author": "Line Operator",
+      "role": "Zinc & Passivate",
+      "company": "Illustrative example",
+      "companyType": "Job shop · placeholder quote",
+      "avatar": "LO",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": null
+    },
+    {
+      "id": "7",
+      "quote": "Every answer points at where it came from. That is the difference between something I will put in front of an auditor and something I will not.",
+      "author": "Quality Lead",
+      "role": "Compliance",
+      "company": "Illustrative example",
+      "companyType": "Aerospace finishing · placeholder quote",
+      "avatar": "QL",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "Cited", "label": "Traceable sources" }
+    },
+    {
+      "id": "8",
+      "quote": "We run three lines across two sites and they had quietly drifted into three different ways of doing the same thing. This gave us one answer to point everyone at.",
+      "author": "Group Operations",
+      "role": "Multi-site Finishing",
+      "company": "Illustrative example",
+      "companyType": "Two sites · placeholder quote",
+      "avatar": "GO",
+      "avatarImage": null,
+      "rating": 5,
+      "metric": { "value": "One", "label": "Standard across sites" }
+    }
+  ]
+}

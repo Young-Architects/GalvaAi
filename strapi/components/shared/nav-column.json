@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_nav_columns",
+  "info": {
+    "displayName": "Nav column",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "badge": "Your shop deserves better than tribal knowledge.",
+  "heading": { "lead": "Why Plating Shops", "highlight": "Choose GALVA.AI" },
+  "subheading": "Electroplating expertise that is available to everyone, instead of locked in the few heads that happen to be on shift.",
+  "columns": {
+    "aspect": "Capability",
+    "before": { "label": "Without GALVA.AI", "caption": "The guesswork way" },
+    "after": {
+      "label": "GALVA.AI",
+      "caption": "Expertise on tap",
+      "tag": "Recommended"
+    }
+  },
+  "_metricsNote": "Each metric is a short descriptive claim about what changes, not an audited figure. Replace with measured numbers once you have them — and only then.",
+  "comparisons": [
+    {
+      "id": "diagnosis",
+      "aspect": "Diagnose Coating Defects",
+      "before": "Trial and error at the tank",
+      "after": "Probable cause and correction",
+      "icon": "SearchCheck",
+      "detail": "Describe pitting, burning, haze or poor adhesion in plain language and get the likely cause plus the correction to try first — fast error detection improves both surface quality and the durability of the coating.",
+      "metric": "Minutes",
+      "metricLabel": "to a cause"
+    },
+    {
+      "id": "chemistry",
+      "aspect": "Work Through Bath Chemistry",
+      "before": "Calculator and a scrap of paper",
+      "after": "Equations solved, working shown",
+      "icon": "Atom",
+      "detail": "GALVA.AI solves complicated chemical equations efficiently — make-up additions, dosing and stoichiometry — and shows the working, so the person following it learns something rather than just copying a number.",
+      "metric": "Shown",
+      "metricLabel": "not just answered"
+    },
+    {
+      "id": "expertise",
+      "aspect": "Reach Expert Knowledge",
+      "before": "Wait for the one specialist",
+      "after": "Answers on every shift",
+      "icon": "Library",
+      "detail": "Hard-to-find expert knowledge becomes accessible to every employee, which relieves the bottleneck around your most experienced platers and strengthens the whole industry's bench.",
+      "metric": "24/7",
+      "metricLabel": "availability"
+    },
+    {
+      "id": "training",
+      "aspect": "Train and Upskill People",
+      "before": "Shadowing, whenever there's time",
+      "after": "A modern learning platform",
+      "icon": "GraduationCap",
+      "detail": "GALVA.AI teaches the basics of electroplating technology at the level the learner needs, improving the quality of training for employees and trainees and counteracting the shortage of qualified workers.",
+      "metric": "Weeks",
+      "metricLabel": "to useful"
+    },
+    {
+      "id": "quality",
+      "aspect": "Trust the Answer",
+      "before": "Whatever the internet said",
+      "after": "A verified, cited library",
+      "icon": "ShieldCheck",
+      "detail": "Answers are grounded in our own extensive library of verified electroplating content, continuously updated — which is what separates a usable answer from a confident-sounding one.",
+      "metric": "Cited",
+      "metricLabel": "every answer"
+    },
+    {
+      "id": "consistency",
+      "aspect": "Standardise Across Lines",
+      "before": "Three lines, three methods",
+      "after": "One answer to point at",
+      "icon": "Gauge",
+      "detail": "Give every line, shift and site the same reasoning for the same problem, so process knowledge stops drifting apart the moment a shop grows past one team.",
+      "metric": "One",
+      "metricLabel": "standard"
+    }
+  ],
+  "cta": {
+    "heading": "Every Surface Tells a Story.",
+    "subheading": "Make Sure Yours Says Precision.",
+    "body": "In an era where quality and efficiency are decisive, integrating AI into electroplating is a groundbreaking step toward long-term success.",
+    "highlights": [
+      "Diagnose faster",
+      "Calculate with confidence",
+      "Train your people",
+      "Keep the knowledge in-house"
+    ],
+    "prompt": "Ready to put an expert on every shift?",
+    "button": "Book a Free Demo",
+    "buttonHref": "/book-a-demo",
+    "secondaryButton": {
+      "label": "Download the Free Electroplating Guide",
+      "href": "/downloads/galva-ai-electroplating-knowledge-guide.pdf"
+    },
+    "trustPoints": ["No obligation", "No setup project"],
+    "note": "Just a smarter way to keep plating expertise on the floor."
+  }
+}

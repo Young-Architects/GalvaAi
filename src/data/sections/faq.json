@@ -1,0 +1,67 @@
+{
+  "badge": "FAQ",
+  "headline": {
+    "plain": "Frequently Asked",
+    "accent": "Questions"
+  },
+  "subheading": "Everything you need to know about GALVA.AI — straight answers, no jargon.",
+  "_comment": "IMPORTANT: FaqSection.tsx renders this list AND generates the FAQPage JSON-LD from it, from this one array. That is deliberate — Google requires FAQ markup to match the answer text visible on the page, and deriving both from one source makes a mismatch impossible. Never hand-write a parallel FAQ block in structured data. Adding an entry here adds it to both the page and the markup; editing an answer edits both.",
+  "faqs": [
+    {
+      "id": "what-is-it",
+      "question": "What exactly is GALVA.AI?",
+      "answer": "GALVA.AI is a highly specialised AI chat with its own database, customised to the requirements of electroplating technology. You describe a problem in plain language — a coating defect, a bath calculation, a process question — and it answers from a curated library of verified electroplating content."
+    },
+    {
+      "id": "vs-chatgpt",
+      "question": "How is this different from using a general AI chatbot?",
+      "answer": "A general assistant will answer a plating question with whatever it absorbed from the open internet, confidently and without a source. GALVA.AI is restricted to our own extensive library of verified electroplating content, which is what makes its answers usable on a real line rather than merely plausible."
+    },
+    {
+      "id": "accuracy",
+      "question": "Can I trust the answers enough to act on them?",
+      "answer": "Answers are grounded in our verified library and point at where they came from, so you can check the reasoning rather than taking it on faith. It is a specialist assistant, not a substitute for your own process authority: treat its output the way you would a knowledgeable colleague's advice — as an informed starting point you verify before changing a qualified process."
+    },
+    {
+      "id": "which-processes",
+      "question": "Which processes and baths does it cover?",
+      "answer": "The library spans electroplating and surface finishing broadly — zinc and zinc alloys, nickel, chrome, copper, precious metals, anodising and the pretreatment steps around them. If you work in a niche area, bring a few of your hardest real questions to the demo; that is the fastest way to see where the coverage sits for your work."
+    },
+    {
+      "id": "training-staff",
+      "question": "Can it help train new employees and apprentices?",
+      "answer": "Yes — that is one of the main reasons shops adopt it. GALVA.AI imparts knowledge and skills in electroplating at the level the learner needs, improving the quality of training and giving employees and trainees a modern platform they can use at any hour without pulling an experienced plater off the line."
+    },
+    {
+      "id": "voice",
+      "question": "Can operators use it hands-free at the tank line?",
+      "answer": "Yes. The Personal Pro plan enables voice chat, which is what makes the assistant practical on the floor — with wet gloves on, speaking a question is realistic and typing one is not."
+    },
+    {
+      "id": "pricing",
+      "question": "How much does GALVA.AI cost?",
+      "answer": "There is a Personal plan, a Personal Pro plan that adds voice chat, and a Corporate plan for teams and multi-site operations. Personal and Personal Pro are billed monthly or yearly; Corporate is scoped to your organisation. See the pricing page for the current figures."
+    },
+    {
+      "id": "apps",
+      "question": "Is there a mobile app?",
+      "answer": "Apps for Android and Apple are on the way, so the assistant travels with the shift rather than living on a desktop. Until then GALVA.AI runs in the browser on any device, including a phone or tablet at the line."
+    },
+    {
+      "id": "data",
+      "question": "What happens to the questions we ask?",
+      "answer": "Your conversations are used to provide the service to you. We do not sell them, and we do not publish your process details. The Privacy Policy sets out exactly what is stored, for how long, and how to have it removed."
+    },
+    {
+      "id": "getting-started",
+      "question": "How long does it take to get started?",
+      "answer": "There is nothing to install, integrate or migrate. Create an account, open the chat and ask. For a team rollout, a demo plus a short briefing is usually the whole onboarding."
+    }
+  ],
+  "support": {
+    "heading": "Still have questions?",
+    "subtext": "Talk to the electroplater who built it — no bots, no runaround.",
+    "buttonLabel": "Contact Us",
+    "buttonHref": "/contact-sales"
+  }
+}

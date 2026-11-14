@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_shared_billing_options",
+  "info": {
+    "displayName": "Billing Option",
+    "icon": "priceTag"
+  },
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "audience": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "string",
+      "required": true
+    },
+    "period": {
+      "type": "string",
+      "required": true
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.plan-feature"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true
+    },
+    "popular": {
+      "type": "boolean",
+      "default": false
+    },
+    "badgeLabel": {
+      "type": "string"
+    }
+  }
+}

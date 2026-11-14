@@ -1,0 +1,77 @@
+{
+  "badge": {
+    "text": "AI Assistant for Electroplating & Surface Finishing",
+    "tag": "New"
+  },
+  "headline": "Put Electroplating Expertise On Every Shift.",
+  "headlineParts": {
+    "pre": "Put Electroplating",
+    "accent": "Expertise",
+    "post": "On Every Shift."
+  },
+  "description": "GALVA.AI is a highly specialised AI chat with its own database, built for the requirements of electroplating technology. Diagnose coating defects, work through bath chemistry, and give every operator the answers that used to live with one specialist.",
+  "highlightText": "A wide base of electroplating knowledge — comprehensive, easy to understand, and available to everyone.",
+  "subDescription": "Built by a qualified electroplater (EFZ) after a decade on the shop floor, so the answers read like they came from someone who has actually run the line.",
+  "trustPills": [
+    { "iconKey": "shield-check", "label": "Verified library" },
+    { "iconKey": "zap", "label": "Answers in seconds" },
+    { "iconKey": "eye", "label": "Cited sources" }
+  ],
+  "ctas": {
+    "primary": { "label": "Book a Free Demo", "href": "/book-a-demo" },
+    "secondary": {
+      "label": "Download the Free Electroplating Guide",
+      "href": "/downloads/galva-ai-electroplating-knowledge-guide.pdf"
+    }
+  },
+  "_statsNote": "Deliberately product facts, not customer-outcome percentages. Nothing here claims a measured result the business cannot evidence; swap in real figures once they are audited.",
+  "stats": [
+    { "value": 24, "suffix": "/7", "label": "Available on shift" },
+    { "value": 10, "suffix": "+ yrs", "label": "Plating experience behind it" },
+    { "value": 0, "suffix": " guesswork", "label": "Answers cite the library" }
+  ],
+  "featureCards": [
+    {
+      "iconKey": "search-check",
+      "gradientColor": "from-galva-500/10 to-galva-300/10",
+      "iconColor": "text-galva-600",
+      "borderHover": "hover:border-galva-400/25",
+      "title": "Faster Coating Defect Diagnosis"
+    },
+    {
+      "iconKey": "atom",
+      "gradientColor": "from-peri-500/10 to-peri-300/10",
+      "iconColor": "text-peri-600",
+      "borderHover": "hover:border-peri-400/25",
+      "title": "Bath Chemistry & Equations Solved"
+    },
+    {
+      "iconKey": "library",
+      "gradientColor": "from-bolt-500/10 to-bolt-300/10",
+      "iconColor": "text-bolt-600",
+      "borderHover": "hover:border-bolt-400/25",
+      "title": "Verified Plating Knowledge Base"
+    },
+    {
+      "iconKey": "graduation-cap",
+      "gradientColor": "from-mint-500/10 to-mint-400/10",
+      "iconColor": "text-mint-700",
+      "borderHover": "hover:border-mint-500/25",
+      "title": "Train New Platers in Weeks"
+    },
+    {
+      "iconKey": "gauge",
+      "gradientColor": "from-amber-500/10 to-amber-300/10",
+      "iconColor": "text-amber-600",
+      "borderHover": "hover:border-amber-500/25",
+      "title": "Optimise Process & Cycle Time"
+    }
+  ],
+  "socialProof": {
+    "businessCount": "Zn · Ni · Cr · Cu",
+    "businessText": "— and every bath in between",
+    "rating": 5,
+    "ratingText": "from early shops",
+    "avatarInitials": ["Zn", "Ni", "Cr", "Cu"]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "singleType",
+  "collectionName": "auth_pages",
+  "info": {
+    "singularName": "auth-page",
+    "pluralName": "auth-pages",
+    "displayName": "Auth Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "signIn": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.auth-mode"
+    },
+    "signUp": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.auth-mode"
+    },
+    "fields": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.auth-fields"
+    },
+    "googleLabel": {
+      "type": "string",
+      "required": true
+    },
+    "forgotPasswordLabel": {
+      "type": "string",
+      "required": true
+    },
+    "termsLabel": {
+      "type": "string",
+      "required": true
+    },
+    "backHomeLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

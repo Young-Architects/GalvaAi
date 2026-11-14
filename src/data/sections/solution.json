@@ -1,0 +1,186 @@
+{
+  "badge": "The Solution",
+  "hero": {
+    "headline": {
+      "pre": "Meet",
+      "brand": "GALVA.AI",
+      "sub": "One Assistant for Every Plating Question.",
+      "subAccent": "One Assistant",
+      "subPost": "for Every Plating Question.",
+      "subPostPre": "for",
+      "subPostSuffix": "Every Plating Question."
+    },
+    "description": "GALVA.AI offers a highly specialised AI chat with its own database, customised to the requirements of electroplating technology. Ask in plain language and get the right answer quickly — from defect diagnosis to process optimisation to bringing new people up to speed.",
+    "bullets": [
+      { "text": "No waiting on the one specialist.", "positive": false },
+      { "text": "No bath maths worked out by hand.", "positive": false },
+      { "text": "No know-how locked in a single head.", "positive": false },
+      {
+        "text": "Just electroplating expertise, available to everyone, on every shift.",
+        "positive": true
+      }
+    ],
+    "cta": "See GALVA.AI in Action",
+    "ctaHref": "/book-a-demo"
+  },
+  "nodeDiagram": {
+    "chaosLabel": "From Guesswork",
+    "controlLabel": "To Control",
+    "brandName": "GALVA.AI",
+    "brandTagline": "The Electroplating Assistant",
+    "brandTaglineParts": ["The Electroplating", "Assistant"],
+    "chaosNodes": [
+      { "label": "Defective coating", "icon": "🧪" },
+      { "label": "Bath out of spec", "icon": "⚖️" },
+      { "label": "Expert unavailable", "icon": "🔎" },
+      { "label": "Know-how in one head", "icon": "👤" }
+    ],
+    "controlNodes": [
+      { "label": "Defect diagnosed fast", "icon": "🔬" },
+      { "label": "Dosing calculated", "icon": "⚗️" },
+      { "label": "Answer in seconds", "icon": "⚡" },
+      { "label": "Expertise on every shift", "icon": "👥" }
+    ]
+  },
+  "featuresSection": {
+    "heading": "With GALVA.AI, You Can:",
+    "headingParts": { "pre": "With ", "brand": "GALVA.AI", "post": ", You Can:" },
+    "subheading": "Everything a plating shop needs to ask, calculate and learn — in one place.",
+    "features": [
+      {
+        "iconKey": "search",
+        "title": "Diagnose coating defects",
+        "desc": "Describe what you see and get probable cause plus correction.",
+        "color": "from-galva-500/10 to-galva-600/5",
+        "iconColor": "text-galva-600",
+        "dot": "bg-galva-500",
+        "border": "hover:border-galva-300/60"
+      },
+      {
+        "iconKey": "atom",
+        "title": "Solve chemical equations",
+        "desc": "Stoichiometry, dosing and make-up maths, worked through step by step.",
+        "color": "from-peri-500/10 to-peri-600/5",
+        "iconColor": "text-peri-600",
+        "dot": "bg-peri-500",
+        "border": "hover:border-peri-300/60"
+      },
+      {
+        "iconKey": "gauge",
+        "title": "Optimise your process",
+        "desc": "Current density, throwing power and cycle-time trade-offs explained.",
+        "color": "from-bolt-500/10 to-bolt-600/5",
+        "iconColor": "text-bolt-600",
+        "dot": "bg-bolt-500",
+        "border": "hover:border-bolt-300/60"
+      },
+      {
+        "iconKey": "library",
+        "title": "Search a verified library",
+        "desc": "Answers grounded in our own curated electroplating corpus.",
+        "color": "from-galva-500/10 to-galva-600/5",
+        "iconColor": "text-galva-600",
+        "dot": "bg-galva-500",
+        "border": "hover:border-galva-300/60"
+      },
+      {
+        "iconKey": "graduation",
+        "title": "Train your people",
+        "desc": "Teach the fundamentals at the level the person in front of you needs.",
+        "color": "from-mint-500/10 to-mint-600/5",
+        "iconColor": "text-mint-700",
+        "dot": "bg-mint-500",
+        "border": "hover:border-mint-500/60"
+      },
+      {
+        "iconKey": "shield",
+        "title": "Troubleshoot safely",
+        "desc": "Technical, chemical and physical problems, answered with the caveats intact.",
+        "color": "from-peri-500/10 to-peri-600/5",
+        "iconColor": "text-peri-600",
+        "dot": "bg-peri-500",
+        "border": "hover:border-peri-300/60"
+      },
+      {
+        "iconKey": "mic",
+        "title": "Ask hands-free",
+        "desc": "Voice chat on the Personal Pro plan, for when your gloves are wet.",
+        "color": "from-bolt-500/10 to-bolt-600/5",
+        "iconColor": "text-bolt-600",
+        "dot": "bg-bolt-500",
+        "border": "hover:border-bolt-300/60"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "iconKey": "bolt",
+      "value": 24,
+      "suffix": "/7",
+      "valueText": null,
+      "label": "Expert answers",
+      "sub": "Day, night and weekend shift",
+      "color": "text-galva-600"
+    },
+    {
+      "iconKey": "search",
+      "value": null,
+      "suffix": "",
+      "valueText": "Minutes",
+      "label": "To a probable cause",
+      "sub": "Instead of waiting for the specialist",
+      "color": "text-peri-600"
+    },
+    {
+      "iconKey": "shield",
+      "value": 100,
+      "suffix": "%",
+      "valueText": null,
+      "label": "Library-grounded",
+      "sub": "Our own verified corpus",
+      "color": "text-bolt-600"
+    },
+    {
+      "iconKey": "graduation",
+      "value": null,
+      "suffix": "",
+      "valueText": "Every shift",
+      "label": "Same expertise",
+      "sub": "Not only when the expert is in",
+      "color": "text-galva-600"
+    }
+  ],
+  "dashboardCta": {
+    "headline": "Ready to Stop Guessing at the Tank?",
+    "description": "See how GALVA.AI turns a described symptom into a cause, a correction and a dosing figure.",
+    "buttonLabel": "See GALVA.AI in Action",
+    "buttonHref": "/book-a-demo"
+  },
+  "_dashboardPreviewNote": "An illustrative bath log, shown as a schematic of the kind of record the assistant reasons over. Figures are typical textbook values for a bright nickel bath, not a reading from any customer's line.",
+  "dashboardPreview": {
+    "title": "Bath Log — Line 2",
+    "totalLabel": "Bright nickel · Ni metal",
+    "totalSpending": "74 g/L",
+    "trend": "↑ within spec (70–90 g/L)",
+    "transactions": [
+      {
+        "name": "Boric acid",
+        "amount": "38 g/L",
+        "dept": "Checked",
+        "status": "In spec"
+      },
+      {
+        "name": "Brightener",
+        "amount": "3.1 mL/L",
+        "dept": "Dosed",
+        "status": "In spec"
+      },
+      {
+        "name": "pH",
+        "amount": "4.2",
+        "dept": "Corrected",
+        "status": "In spec"
+      }
+    ]
+  }
+}

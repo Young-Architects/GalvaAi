@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_shared_icon_cards",
+  "info": {
+    "displayName": "Icon card",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "iconKey": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "accentFrom": {
+      "type": "string"
+    },
+    "accentTo": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
+    }
+  }
+}

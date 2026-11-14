@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_sections_benefitss",
+  "info": {
+    "displayName": "Benefits",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "required": true
+    },
+    "headingLine1": {
+      "type": "string",
+      "required": true
+    },
+    "headingLine2": {
+      "type": "string"
+    },
+    "headingAccent": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "json",
+      "comment": "Bento cards: layout normal|wide|tall, accent, metric, bars"
+    },
+    "ticker": {
+      "type": "json"
+    },
+    "ctaEyebrow": {
+      "type": "text"
+    },
+    "ctaBody": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

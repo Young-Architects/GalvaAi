@@ -1,0 +1,55 @@
+{
+  "collectionName": "components_sections_problems",
+  "info": {
+    "displayName": "Problem",
+    "icon": "exclamationTriangle"
+  },
+  "options": {},
+  "attributes": {
+    "sectionLabel": {
+      "type": "string",
+      "required": true
+    },
+    "headlineLine1": {
+      "type": "string",
+      "required": true
+    },
+    "headlineLine2": {
+      "type": "string"
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "closingLine": {
+      "type": "text"
+    },
+    "escalation": {
+      "type": "json"
+    },
+    "causes": {
+      "type": "json"
+    },
+    "effects": {
+      "type": "json"
+    },
+    "stats": {
+      "type": "json"
+    },
+    "bottomCtaHeading": {
+      "type": "text"
+    },
+    "bottomCtaSubtext": {
+      "type": "text"
+    },
+    "bottomCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

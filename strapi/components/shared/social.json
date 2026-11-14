@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_socials",
+  "info": {
+    "displayName": "Social profile",
+    "icon": "twitter"
+  },
+  "options": {},
+  "attributes": {
+    "iconKey": {
+      "type": "enumeration",
+      "enum": [
+        "linkedin",
+        "youtube",
+        "instagram",
+        "facebook"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true,
+      "comment": "Only absolute https:// URLs reach the Organization sameAs structured data"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_shared_plan_features",
+  "info": {
+    "displayName": "Plan Feature",
+    "icon": "check"
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

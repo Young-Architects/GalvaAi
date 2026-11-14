@@ -1,0 +1,75 @@
+{
+  "collectionName": "components_sections_product_tours",
+  "info": {
+    "displayName": "Product tour",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePre": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "browserMockupUrl": {
+      "type": "string"
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "videoPoster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "videoTitle": {
+      "type": "string"
+    },
+    "videoDescription": {
+      "type": "text"
+    },
+    "floatingBadges": {
+      "type": "json"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat"
+    },
+    "sectorsBadge": {
+      "type": "string"
+    },
+    "sectorsHeadlinePre": {
+      "type": "string"
+    },
+    "sectorsHeadlineAccent": {
+      "type": "string"
+    },
+    "sectorsSubheading": {
+      "type": "text"
+    },
+    "sectors": {
+      "type": "json"
+    }
+  }
+}

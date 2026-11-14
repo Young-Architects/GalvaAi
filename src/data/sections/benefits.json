@@ -1,0 +1,113 @@
+{
+  "sectionContent": {
+    "badge": "BENEFITS FOR THE CUSTOMER",
+    "headingLine1": "Deep Expertise.",
+    "headingLine2": "",
+    "headingAccent": "Simple Conversation.",
+    "subheading": "Using GALVA.AI has a direct effect on your efficiency, your surface quality and your competitiveness — because the knowledge stops being a bottleneck.",
+    "cta": {
+      "eyebrow": "The longer expertise stays locked in a few heads, the more one absence costs you.",
+      "body": "Every unexplained reject compounds. Make the knowledge available before it leaves.",
+      "buttonLabel": "Book a free demo",
+      "buttonHref": "/book-a-demo"
+    }
+  },
+  "_metricsNote": "Every metric below is a statement about the product, not a measured customer outcome. Nothing here claims a percentage the business cannot evidence.",
+  "cards": [
+    {
+      "id": "knowledge",
+      "layout": "normal",
+      "accent": "purple",
+      "iconKey": "eye",
+      "title": "Knowledge & Expertise on Demand",
+      "description": "A quick answer to a specific question, or in-depth research for an improvement — around the clock.",
+      "metric": {
+        "value": 24,
+        "suffix": "/7",
+        "label": "expertise available, every shift"
+      }
+    },
+    {
+      "id": "errors",
+      "layout": "normal",
+      "accent": "pink",
+      "iconKey": "chart",
+      "title": "Efficiency & Error Reduction",
+      "description": "Identify and correct faults at an early stage instead of discovering them at final inspection.",
+      "metric": {
+        "value": 0,
+        "suffix": " guesswork",
+        "label": "every answer traced to the library",
+        "rawInitial": "—"
+      }
+    },
+    {
+      "id": "scale",
+      "layout": "tall",
+      "accent": "teal",
+      "iconKey": "building",
+      "title": "Scales With Your Shop",
+      "description": "One operator, a full shift, or every line across several sites — the same assistant, the same answers, no retraining.",
+      "bars": [
+        { "label": "One operator", "tag": "Personal", "targetWidth": 32 },
+        { "label": "A full shift", "tag": "Team", "targetWidth": 64 },
+        { "label": "Every site", "tag": "Corporate", "targetWidth": 95 }
+      ],
+      "metric": {
+        "value": 1,
+        "suffix": "",
+        "label": "assistant for the whole shop"
+      }
+    },
+    {
+      "id": "chemistry",
+      "layout": "wide",
+      "accent": "amber",
+      "iconKey": "receipt",
+      "title": "Defect Diagnosis & Bath Chemistry, Together",
+      "description": "Describe the symptom and get the probable cause, the correction, and the dosing figure in the same conversation — instead of a defect atlas in one hand and a calculator in the other.",
+      "dualMetrics": [
+        { "value": 24, "suffix": "/7", "label": "ask from the tank line" },
+        { "value": 1, "suffix": " place", "label": "defects and chemistry together" }
+      ]
+    },
+    {
+      "id": "savings",
+      "layout": "normal",
+      "accent": "blue",
+      "iconKey": "timer",
+      "title": "Time and Cost Savings",
+      "description": "Results and recommendations from a problem description, so your best people spend less time answering the same questions.",
+      "metric": {
+        "value": 10,
+        "suffix": "+ yrs",
+        "label": "plating experience behind the answers"
+      }
+    },
+    {
+      "id": "current",
+      "layout": "normal",
+      "accent": "green",
+      "iconKey": "shield",
+      "title": "Current & Reliable Knowledge",
+      "description": "Our own extensive library of verified electroplating content, continuously updated — which is what keeps the answers trustworthy.",
+      "metric": {
+        "value": 100,
+        "suffix": "%",
+        "label": "answers from verified sources"
+      }
+    }
+  ],
+  "ticker": [
+    { "color": "#7e36e8", "text": "Verified Plating Library" },
+    { "color": "#574fe0", "text": "Coating Defect Diagnosis" },
+    { "color": "#1e55bc", "text": "Bath Chemistry & Dosing" },
+    { "color": "#00a37d", "text": "Workforce Training Built In" },
+    { "color": "#9459ec", "text": "Process Optimisation" },
+    { "color": "#2e6fe6", "text": "Voice Chat on Personal Pro" },
+    { "color": "#7e36e8", "text": "Latest OpenAI Model" },
+    { "color": "#574fe0", "text": "Answers Cite Their Source" },
+    { "color": "#00a37d", "text": "Apps for iOS & Android Coming" },
+    { "color": "#1e55bc", "text": "Built by an Electroplater EFZ" }
+  ]
+}

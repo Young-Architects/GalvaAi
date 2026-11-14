@@ -1,0 +1,28 @@
+{
+  "kind": "singleType",
+  "collectionName": "subscription_pages",
+  "info": {
+    "singularName": "subscription-page",
+    "pluralName": "subscription-pages",
+    "displayName": "Subscription Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "modalHeading": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

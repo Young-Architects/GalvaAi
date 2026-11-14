@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_shared_before_afters",
+  "info": {
+    "displayName": "Before / after",
+    "icon": "swap"
+  },
+  "options": {},
+  "attributes": {
+    "aspect": {
+      "type": "string",
+      "required": true
+    },
+    "before": {
+      "type": "string",
+      "required": true
+    },
+    "after": {
+      "type": "string",
+      "required": true
+    },
+    "iconKey": {
+      "type": "string",
+      "required": true
+    },
+    "detail": {
+      "type": "text",
+      "required": true
+    },
+    "metric": {
+      "type": "string"
+    },
+    "metricLabel": {
+      "type": "string"
+    }
+  }
+}

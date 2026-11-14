@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_sections_how_it_workss",
+  "info": {
+    "displayName": "How it works",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePre": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "steps": {
+      "type": "json"
+    },
+    "ctaPrompt": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

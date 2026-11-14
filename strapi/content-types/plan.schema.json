@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plans",
+  "info": {
+    "singularName": "plan",
+    "pluralName": "plans",
+    "displayName": "Plan",
+    "description": "Corporate / Personal / Personal Pro tiles."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "comingSoon": {
+      "type": "boolean",
+      "default": false
+    },
+    "externalUrl": {
+      "type": "string"
+    },
+    "billingOptions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.billing-option"
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About page",
+    "description": "The brand entity page. Every factual claim here is also asserted in JSON-LD, so the two must stay in sync."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePre": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePost": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "text",
+      "required": true
+    },
+    "spellingHeading": {
+      "type": "string"
+    },
+    "spellingBody": {
+      "type": "text"
+    },
+    "makerHeading": {
+      "type": "string"
+    },
+    "makerBody": {
+      "type": "text"
+    },
+    "founderHeading": {
+      "type": "string"
+    },
+    "founderBody": {
+      "type": "text"
+    },
+    "founderQuote": {
+      "type": "text"
+    },
+    "founderAttribution": {
+      "type": "string"
+    },
+    "founderPortrait": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "founderSignature": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "builtHeading": {
+      "type": "string"
+    },
+    "builtBody": {
+      "type": "text"
+    },
+    "capabilitiesHeading": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.icon-card"
+    },
+    "limitsHeading": {
+      "type": "string"
+    },
+    "limits": {
+      "type": "json"
+    },
+    "connectHeading": {
+      "type": "string"
+    },
+    "connectBody": {
+      "type": "text"
+    },
+    "ctaHeading": {
+      "type": "string"
+    },
+    "ctaBody": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resources",
+  "info": {
+    "singularName": "resource",
+    "pluralName": "resources",
+    "displayName": "Resource",
+    "description": "Blogs, case studies and whitepapers in one collection. They already share one ResourceItem shape and one set of rendering components, so three collections would be three places to change a field."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "library": {
+      "type": "enumeration",
+      "enum": [
+        "blogs",
+        "case-studies",
+        "whitepapers"
+      ],
+      "default": "blogs"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "content": {
+      "type": "json",
+      "comment": "ContentBlock[] - see src/types/content.ts"
+    },
+    "author": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "json"
+    },
+    "tags": {
+      "type": "json"
+    },
+    "featuredImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "scenarioNote": {
+      "type": "text",
+      "comment": "Visible disclaimer rendered above a case study, so an illustrative scenario never reads as a real customer story"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

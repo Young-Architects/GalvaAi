@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_intro_ctas",
+  "info": {
+    "displayName": "Intro CTA",
+    "icon": "message"
+  },
+  "attributes": {
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true
+    },
+    "ctaHref": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

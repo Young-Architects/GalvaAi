@@ -1,0 +1,184 @@
+{
+  "brand": {
+    "name": "GALVA.AI",
+    "logoSrc": "/Logo/GALVA.AI-logo-white.png",
+    "logoAlt": "GALVA.AI",
+    "subheading": "The Electroplating Assistant — specialised AI for surface finishing, built on a verified plating knowledge base.",
+    "tagline": "Diagnose faster. Train your people. Keep expert knowledge on every shift."
+  },
+  "columns": [
+    {
+      "heading": "Solutions",
+      "links": [
+        {
+          "label": "Electroplating Job Shops",
+          "href": "/solutions/electroplating-job-shops"
+        },
+        {
+          "label": "Surface Finishing Plants",
+          "href": "/solutions/surface-finishing"
+        },
+        {
+          "label": "Training & Apprenticeships",
+          "href": "/solutions/training-academies"
+        }
+      ]
+    },
+    {
+      "heading": "Features",
+      "links": [
+        {
+          "label": "Overview",
+          "href": "/#hero"
+        },
+        {
+          "label": "The Problem",
+          "href": "/#problem"
+        },
+        {
+          "label": "The Solution",
+          "href": "/#solution"
+        },
+        {
+          "label": "Benefits",
+          "href": "/#benefits"
+        },
+        {
+          "label": "Product Tour",
+          "href": "/#features-video"
+        },
+        {
+          "label": "How It Works",
+          "href": "/#how-it-works"
+        },
+        {
+          "label": "Free Guide",
+          "href": "/#lead-magnet"
+        },
+        {
+          "label": "Testimonials",
+          "href": "/#testimonials"
+        },
+        {
+          "label": "Why GALVA.AI",
+          "href": "/#why-galva"
+        },
+        {
+          "label": "FAQ",
+          "href": "/#faq"
+        }
+      ]
+    },
+    {
+      "heading": "Resources",
+      "links": [
+        {
+          "label": "Whitepapers",
+          "href": "/resources/whitepapers"
+        },
+        {
+          "label": "Case Studies",
+          "href": "/resources/case-studies"
+        },
+        {
+          "label": "Blogs",
+          "href": "/resources/blogs"
+        },
+        {
+          "label": "FAQs",
+          "href": "/#faq"
+        }
+      ]
+    },
+    {
+      "heading": "Quick Links",
+      "links": [
+        {
+          "label": "About GALVA.AI",
+          "href": "/about"
+        },
+        {
+          "label": "Industries",
+          "href": "/solutions"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "label": "Contact Us",
+          "href": "/contact-sales"
+        },
+        {
+          "label": "Book a Demo",
+          "href": "/book-a-demo"
+        },
+        {
+          "label": "Open the Assistant",
+          "href": "/go/app"
+        }
+      ]
+    }
+  ],
+  "_socialsNote": "PLACEHOLDER HREFS. The social dock renders whatever is listed here, and lib/site.ts promotes only absolute https:// entries into the Organization's `sameAs` structured data — so these internal paths are deliberately excluded from the entity graph until the real handles are filled in. Replace each href with GALVA.AI's own profile URL (and delete any channel the company does not run); do not point them at an account the company does not control.",
+  "socials": [
+    {
+      "iconKey": "linkedin",
+      "label": "LinkedIn",
+      "href": "/contact-sales"
+    },
+    {
+      "iconKey": "youtube",
+      "label": "YouTube",
+      "href": "/contact-sales"
+    },
+    {
+      "iconKey": "instagram",
+      "label": "Instagram",
+      "href": "/contact-sales"
+    },
+    {
+      "iconKey": "facebook",
+      "label": "Facebook",
+      "href": "/contact-sales"
+    }
+  ],
+  "contact": {
+    "heading": "Contact",
+    "companyName": "GALVA.AI GmbH",
+    "locality": "Gais, Switzerland",
+    "email": "patrick@galva.ai",
+    "phone": "+41 77 521 80 15",
+    "phoneHref": "tel:+41775218015"
+  },
+  "legal": [
+    {
+      "label": "Terms and Conditions",
+      "href": "/legal/terms"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/legal/privacy"
+    },
+    {
+      "label": "Cookie Policy",
+      "href": "/legal/cookies"
+    },
+    {
+      "label": "Acceptable Use Policy",
+      "href": "/legal/acceptable-use"
+    },
+    {
+      "label": "Disclaimer",
+      "href": "/legal/disclaimer"
+    },
+    {
+      "label": "Copyright & Takedown",
+      "href": "/legal/copyright"
+    }
+  ]
+}

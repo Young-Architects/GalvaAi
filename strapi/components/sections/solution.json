@@ -1,0 +1,58 @@
+{
+  "collectionName": "components_sections_solutions",
+  "info": {
+    "displayName": "Solution",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePre": {
+      "type": "string",
+      "required": true
+    },
+    "headlineBrand": {
+      "type": "string",
+      "required": true
+    },
+    "headlineAccent": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePost": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "bullets": {
+      "type": "json"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "chaosNodes": {
+      "type": "json"
+    },
+    "controlNodes": {
+      "type": "json"
+    },
+    "capabilities": {
+      "type": "json"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat"
+    },
+    "dashboardPreview": {
+      "type": "json"
+    }
+  }
+}

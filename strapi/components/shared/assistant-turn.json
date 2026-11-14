@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_assistant_turns",
+  "info": {
+    "displayName": "Assistant demo turn",
+    "icon": "message"
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "text",
+      "required": true
+    },
+    "answer": {
+      "type": "json",
+      "comment": "Array of paragraph strings"
+    },
+    "citations": {
+      "type": "json"
+    }
+  }
+}

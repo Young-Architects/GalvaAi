@@ -1,0 +1,61 @@
+{
+  "collectionName": "components_shared_plans",
+  "info": {
+    "displayName": "Pricing plan",
+    "icon": "priceTag"
+  },
+  "options": {},
+  "attributes": {
+    "planId": {
+      "type": "enumeration",
+      "enum": [
+        "personal",
+        "personal-pro",
+        "corporate"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "tagline": {
+      "type": "text"
+    },
+    "priceAmount": {
+      "type": "string",
+      "comment": "Leave empty for a custom-priced plan"
+    },
+    "pricePeriod": {
+      "type": "string"
+    },
+    "priceCustom": {
+      "type": "boolean",
+      "default": false
+    },
+    "priceNote": {
+      "type": "string"
+    },
+    "inheritsLabel": {
+      "type": "string"
+    },
+    "features": {
+      "type": "json"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true
+    },
+    "ctaHref": {
+      "type": "string",
+      "required": true
+    },
+    "ctaExternal": {
+      "type": "boolean",
+      "default": false
+    },
+    "highlighted": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_reveal_cards",
+  "info": {
+    "displayName": "Reveal Card",
+    "icon": "eye"
+  },
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "revealText": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_nav_links",
+  "info": {
+    "displayName": "Nav link",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "iconKey": {
+      "type": "string",
+      "required": true,
+      "comment": "Maps to a Lucide icon via NAV_ICON_MAP in Navbar.tsx"
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "desc": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

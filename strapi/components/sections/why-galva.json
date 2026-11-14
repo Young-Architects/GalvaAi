@@ -1,0 +1,70 @@
+{
+  "collectionName": "components_sections_why_galvas",
+  "info": {
+    "displayName": "Why GALVA.AI",
+    "icon": "shield"
+  },
+  "options": {},
+  "attributes": {
+    "badge": {
+      "type": "text",
+      "required": true
+    },
+    "headingLead": {
+      "type": "string",
+      "required": true
+    },
+    "headingHighlight": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "beforeLabel": {
+      "type": "string"
+    },
+    "afterLabel": {
+      "type": "string"
+    },
+    "afterTag": {
+      "type": "string"
+    },
+    "comparisons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.before-after"
+    },
+    "ctaHeading": {
+      "type": "string"
+    },
+    "ctaSubheading": {
+      "type": "string"
+    },
+    "ctaBody": {
+      "type": "text"
+    },
+    "ctaHighlights": {
+      "type": "json"
+    },
+    "ctaPrompt": {
+      "type": "string"
+    },
+    "primaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "secondaryCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "ctaTrustPoints": {
+      "type": "json"
+    },
+    "ctaNote": {
+      "type": "string"
+    }
+  }
+}

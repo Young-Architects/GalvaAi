@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_auth_fields",
+  "info": {
+    "displayName": "Auth Fields",
+    "icon": "apps"
+  },
+  "attributes": {
+    "email": {
+      "type": "string",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "required": true
+    },
+    "confirmPassword": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

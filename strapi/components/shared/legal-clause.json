@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_shared_legal_clauses",
+  "info": {
+    "displayName": "Legal Clause",
+    "icon": "file"
+  },
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    }
+  }
+}
