@@ -20,6 +20,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useActiveInView } from "@/hooks/useEnvironment";
 import {
   motion,
   useInView,
@@ -146,36 +147,37 @@ function TableView({ loading }: { loading: boolean }) {
 
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const rafRef = useRef<number | null>(null);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const onScreen = useActiveInView(panelRef, "200px");
+
+  /**
+   * Two things used to be one.
+   *
+   * The rotation and the bar that shows its progress were driven by a single
+   * `requestAnimationFrame` loop calling `setProgress` on every frame — sixty
+   * React renders a second of this entire panel, for the rest of the session,
+   * whether or not the section was anywhere near the viewport.
+   *
+   * They are now each what they actually are: the bar is a CSS animation over
+   * a known duration, and the rotation is one timer that fires at the end of
+   * it. No per-frame state, and nothing runs while the panel is off screen or
+   * the visitor has paused it.
+   */
+  const rotating = playing && !loading && onScreen;
 
   useEffect(() => {
-    if (!playing || loading) return;
-    let start: number | null = null;
-
-    const tick = (t: number) => {
-      if (start === null) start = t;
-      const elapsed = t - start;
-      const pct = Math.min(100, (elapsed / ROTATE_MS) * 100);
-      setProgress(pct);
-      if (elapsed >= ROTATE_MS) {
-        setActive((a) => (a + 1) % comparisons.length);
-        start = t;
-        setProgress(0);
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [playing, loading, comparisons.length]);
+    if (!rotating) return;
+    const id = setTimeout(
+      () => setActive((a) => (a + 1) % comparisons.length),
+      ROTATE_MS,
+    );
+    return () => clearTimeout(id);
+  }, [rotating, active, comparisons.length]);
 
   const selectRow = (i: number) => {
     setActive(i);
     setPlaying(false);
-    setProgress(0);
   };
 
   const togglePlaying = () => setPlaying((p) => !p);
@@ -184,7 +186,7 @@ function TableView({ loading }: { loading: boolean }) {
   const SpotlightIcon = ICONS[activeItem.icon] ?? FlaskConical;
 
   return (
-    <motion.div variants={fade} className="mt-10 hidden md:block">
+    <motion.div ref={panelRef} variants={fade} className="mt-10 hidden md:block">
       <div
         className="relative overflow-hidden rounded-[32px] p-[2px]"
         style={{
@@ -279,13 +281,25 @@ function TableView({ loading }: { loading: boolean }) {
                         className="h-1 flex-1 overflow-hidden rounded-full bg-slate-100"
                       >
                         <span
-                          className="block h-full rounded-full bg-gradient-to-r from-galva-600 to-bolt-500"
-                          style={{
-                            width: `${
-                              i < active ? 100 : i === active ? progress : 0
-                            }%`,
-                            transition: i === active ? "none" : "width .3s ease",
-                          }}
+                          /* The active segment fills itself; the key restarts
+                             that fill each time the spotlight moves. */
+                          key={i === active ? `fill-${active}` : "idle"}
+                          className={`block h-full w-full origin-left rounded-full bg-gradient-to-r from-galva-600 to-bolt-500 ${
+                            i === active ? "gv-carousel-progress" : ""
+                          }`}
+                          style={
+                            i === active
+                              ? {
+                                  animationPlayState: rotating
+                                    ? "running"
+                                    : "paused",
+                                  ["--gv-dur" as string]: `${ROTATE_MS}ms`,
+                                }
+                              : {
+                                  transform: `scaleX(${i < active ? 1 : 0})`,
+                                  transition: "transform .3s ease",
+                                }
+                          }
                         />
                       </button>
                     ))}

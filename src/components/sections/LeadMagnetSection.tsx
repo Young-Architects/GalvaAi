@@ -49,19 +49,20 @@ function Particle({
   size: number;
 }) {
   return (
-    <motion.div
+    <div
       aria-hidden
-      className="absolute rounded-full pointer-events-none hidden md:block"
-      style={{
-        left: x,
-        top: y,
-        width: size,
-        height: size,
-        background: "radial-gradient(circle, rgba(126,54,232,0.4), transparent)",
-      }}
-      initial={{ opacity: 0, scale: 0 }}
-      animate={{ opacity: [0, 0.5, 0], scale: [0, 1, 0], y: [0, -50, -100] }}
-      transition={{ duration: 5, delay, repeat: Infinity, ease: "easeInOut" }}
+      className="gv-float-up absolute rounded-full pointer-events-none hidden md:block"
+      style={
+        {
+          left: x,
+          top: y,
+          width: size,
+          height: size,
+          "--gv-delay": `${delay}s`,
+          background:
+            "radial-gradient(circle, rgba(126,54,232,0.4), transparent)",
+        } as React.CSSProperties
+      }
     />
   );
 }
@@ -85,23 +86,28 @@ function FloatingTag({
   reduceMotion: boolean;
 }) {
   return (
-    <motion.div
-      className={`absolute z-20 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full sm:rounded-[12px] border border-white/70 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[12px] font-semibold text-[#2d2350] pointer-events-none ${className}`}
-      style={{
-        background: "rgba(255,255,255,0.82)",
-        backdropFilter: "blur(10px)",
-        WebkitBackdropFilter: "blur(10px)",
-        boxShadow:
-          "0 8px 24px rgba(29,16,56,0.12), 0 1px 0 rgba(255,255,255,0.9) inset",
-      }}
-      animate={reduceMotion ? {} : { y: [0, floatY, 0] }}
-      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
+    <div
+      className={`absolute z-20 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full sm:rounded-[12px] border border-white/70 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[12px] font-semibold text-[#2d2350] pointer-events-none ${
+        reduceMotion ? "" : "gv-bob-y"
+      } ${className}`}
+      style={
+        {
+          "--gv-bob": `${floatY}px`,
+          "--gv-dur": "4s",
+          animationDelay: `${delay}s`,
+          background: "rgba(255,255,255,0.82)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+          boxShadow:
+            "0 8px 24px rgba(29,16,56,0.12), 0 1px 0 rgba(255,255,255,0.9) inset",
+        } as React.CSSProperties
+      }
     >
       <span
         className={`h-1.5 w-1.5 sm:h-2 sm:w-2 flex-shrink-0 rounded-full ${dotClass}`}
       />
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -424,10 +430,9 @@ function DownloadButton({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <motion.span
-              className="inline-block h-4 w-4 rounded-full border-2 border-white/30 border-t-white"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+            <span
+              className="gv-spin inline-block h-4 w-4 rounded-full border-2 border-white/30 border-t-white"
+              style={{ ["--gv-dur" as string]: "0.8s" }}
             />
             Preparing your guide…
           </motion.span>
@@ -458,20 +463,12 @@ function DownloadButton({
 
       {/* Sheen sweep */}
       {!reduceMotion && (
-        <motion.span
+        <span
           aria-hidden
-          className="pointer-events-none absolute left-0 top-0 h-full w-14 -skew-x-12"
+          className="gv-sheen pointer-events-none absolute left-0 top-0 h-full w-14"
           style={{
             background:
               "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)",
-          }}
-          initial={{ x: "-100%" }}
-          animate={{ x: "320%" }}
-          transition={{
-            duration: 2.2,
-            repeat: Infinity,
-            repeatDelay: 2,
-            ease: "easeInOut",
           }}
         />
       )}

@@ -125,13 +125,9 @@ function StepCard({
           transition={{ delay: 0.45 + index * 0.14, duration: 0.4, ease: EASE }}
           className="absolute -right-[34px] top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-galva-100 bg-white shadow-md md:flex"
         >
-          <motion.span
-            animate={{ x: [0, 3, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="flex"
-          >
+          <span className="gv-bob-x flex">
             <ArrowRight className="h-4 w-4 text-galva-500" />
-          </motion.span>
+          </span>
         </motion.div>
       )}
 
@@ -143,13 +139,9 @@ function StepCard({
           transition={{ delay: 0.45 + index * 0.14, duration: 0.4 }}
           className="absolute -bottom-[34px] left-1/2 z-10 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border border-galva-100 bg-white shadow-md md:hidden"
         >
-          <motion.span
-            animate={{ y: [0, 3, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="flex"
-          >
+          <span className="gv-bob-y flex">
             <ArrowDown className="h-3.5 w-3.5 text-galva-500" />
-          </motion.span>
+          </span>
         </motion.div>
       )}
     </div>

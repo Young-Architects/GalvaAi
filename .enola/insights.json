@@ -1,0 +1,2719 @@
+[
+  {
+    "title": "Cyclic dependency detected (4 modules)",
+    "source": "cycles",
+    "description": "The following modules form a dependency cycle: src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters -\u003e src/content. This can cause initialization issues, make refactoring harder, and indicates tight coupling.",
+    "confidence": 1,
+    "evidence": [
+      {
+        "fact": "src/content",
+        "detail": "module \"src/content\" is part of the cycle",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "detail": "module \"src/content/legal\" is part of the cycle",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "detail": "module \"src/lib/cms\" is part of the cycle",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "detail": "module \"src/lib/cms/adapters\" is part of the cycle",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Introduce an interface to break the cycle",
+      "Extract shared types to a separate package",
+      "Consider merging tightly coupled modules"
+    ]
+  },
+  {
+    "title": "Architecture pattern: nextjs",
+    "source": "layers",
+    "description": "Recognised nextjs from directory names: 72 of 75 typescript modules classified. All 173 imports between ordered layers run inward; none run against the order.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "fact": "src/app",
+        "detail": "module \"src/app\" maps to layer \"pages\"",
+        "fact_id": "aadddce4e25063b1bf107ceacaf1df4e"
+      },
+      {
+        "fact": "src/app/about",
+        "detail": "module \"src/app/about\" maps to layer \"pages\"",
+        "fact_id": "8ee785dc9a789b4dfe885a20ded27b94"
+      },
+      {
+        "fact": "src/app/about/_data",
+        "detail": "module \"src/app/about/_data\" maps to layer \"pages\"",
+        "fact_id": "5b76c5a609dab41f998ba33facc3309b"
+      },
+      {
+        "fact": "src/app/api/revalidate",
+        "detail": "module \"src/app/api/revalidate\" maps to layer \"pages\"",
+        "fact_id": "713f58f14158230c53f06cd2b4b8b1b6"
+      },
+      {
+        "fact": "src/app/auth",
+        "detail": "module \"src/app/auth\" maps to layer \"pages\"",
+        "fact_id": "335fdcbc286a495bc01f4e7462fb40cc"
+      },
+      {
+        "fact": "src/app/book-a-demo",
+        "detail": "module \"src/app/book-a-demo\" maps to layer \"pages\"",
+        "fact_id": "3c4ab75ae2f835c39c1744322b510e50"
+      },
+      {
+        "fact": "src/app/book-a-demo/_components",
+        "detail": "module \"src/app/book-a-demo/_components\" maps to layer \"pages\"",
+        "fact_id": "b4e155029a9829f383fd1c2c0e68eab2"
+      },
+      {
+        "fact": "src/app/book-a-demo/_data",
+        "detail": "module \"src/app/book-a-demo/_data\" maps to layer \"pages\"",
+        "fact_id": "e60090dc07add81571eead147ad628a8"
+      },
+      {
+        "fact": "src/app/book-a-demo/thank-you",
+        "detail": "module \"src/app/book-a-demo/thank-you\" maps to layer \"pages\"",
+        "fact_id": "fab001854a5b93ed831720192d508698"
+      },
+      {
+        "fact": "src/app/book-a-demo/thank-you/_components",
+        "detail": "module \"src/app/book-a-demo/thank-you/_components\" maps to layer \"pages\"",
+        "fact_id": "1825ea46240c3f2aad4e851ffc317819"
+      },
+      {
+        "fact": "src/app/book-a-demo/thank-you/_data",
+        "detail": "module \"src/app/book-a-demo/thank-you/_data\" maps to layer \"pages\"",
+        "fact_id": "6f6137e09587d7040c31732d335747f2"
+      },
+      {
+        "fact": "src/app/chat",
+        "detail": "module \"src/app/chat\" maps to layer \"pages\"",
+        "fact_id": "3339f07534b17d4556899a48226ef233"
+      },
+      {
+        "fact": "src/app/contact-sales",
+        "detail": "module \"src/app/contact-sales\" maps to layer \"pages\"",
+        "fact_id": "cbad885f7ecc5950a4daaa1b68760fee"
+      },
+      {
+        "fact": "src/app/contact-sales/_components",
+        "detail": "module \"src/app/contact-sales/_components\" maps to layer \"pages\"",
+        "fact_id": "5fbd19e336f7fef0b1593ce5bc6b2a6b"
+      },
+      {
+        "fact": "src/app/contact-sales/_data",
+        "detail": "module \"src/app/contact-sales/_data\" maps to layer \"pages\"",
+        "fact_id": "94624ea520cd1590d7490cabece6edca"
+      },
+      {
+        "fact": "src/app/contact-us",
+        "detail": "module \"src/app/contact-us\" maps to layer \"pages\"",
+        "fact_id": "bbfc99ce67de2572cee718e2dd4fbdc9"
+      },
+      {
+        "fact": "src/app/contact-us/_components",
+        "detail": "module \"src/app/contact-us/_components\" maps to layer \"pages\"",
+        "fact_id": "5c13dc6a731e331a016e84b7fb93856e"
+      },
+      {
+        "fact": "src/app/contact-us/_data",
+        "detail": "module \"src/app/contact-us/_data\" maps to layer \"pages\"",
+        "fact_id": "d0e82f15ea1dcd887fb820b3f72a4422"
+      },
+      {
+        "fact": "src/app/dashboard",
+        "detail": "module \"src/app/dashboard\" maps to layer \"pages\"",
+        "fact_id": "1e0d87981488d95e9d4344ff1e1942c1"
+      },
+      {
+        "fact": "src/app/go/[target]",
+        "detail": "module \"src/app/go/[target]\" maps to layer \"pages\"",
+        "fact_id": "5485b3e7adf25d26a0f45cef4845e872"
+      },
+      {
+        "fact": "src/app/legal/_components",
+        "detail": "module \"src/app/legal/_components\" maps to layer \"pages\"",
+        "fact_id": "8f77db2e7ab371ceab433ea606c41a55"
+      },
+      {
+        "fact": "src/app/legal/_data",
+        "detail": "module \"src/app/legal/_data\" maps to layer \"pages\"",
+        "fact_id": "640817133abaf9f9501c44a140f4e408"
+      },
+      {
+        "fact": "src/app/legal/acceptable-use",
+        "detail": "module \"src/app/legal/acceptable-use\" maps to layer \"pages\"",
+        "fact_id": "557d324e9c3e852c8af97b6b4a33a873"
+      },
+      {
+        "fact": "src/app/legal/acceptable-use/_data",
+        "detail": "module \"src/app/legal/acceptable-use/_data\" maps to layer \"pages\"",
+        "fact_id": "3ac4feb4915fe83b8e8a0e4d7995b33d"
+      },
+      {
+        "fact": "src/app/legal/cookies",
+        "detail": "module \"src/app/legal/cookies\" maps to layer \"pages\"",
+        "fact_id": "705e521d1a7096988e54a5bcb874791b"
+      },
+      {
+        "fact": "src/app/legal/cookies/_data",
+        "detail": "module \"src/app/legal/cookies/_data\" maps to layer \"pages\"",
+        "fact_id": "3c4b4c550cf6f557b5bfddd8c48563ee"
+      },
+      {
+        "fact": "src/app/legal/copyright",
+        "detail": "module \"src/app/legal/copyright\" maps to layer \"pages\"",
+        "fact_id": "9d4119812aa6805f88042eca31be356f"
+      },
+      {
+        "fact": "src/app/legal/copyright/_data",
+        "detail": "module \"src/app/legal/copyright/_data\" maps to layer \"pages\"",
+        "fact_id": "a74d7d2c8f60f10c8a3270b91ce91120"
+      },
+      {
+        "fact": "src/app/legal/disclaimer",
+        "detail": "module \"src/app/legal/disclaimer\" maps to layer \"pages\"",
+        "fact_id": "2aef6e0bd12ba65a2b7b8ddd9358698a"
+      },
+      {
+        "fact": "src/app/legal/disclaimer/_data",
+        "detail": "module \"src/app/legal/disclaimer/_data\" maps to layer \"pages\"",
+        "fact_id": "1c9cb383f298358acb46dd8f70bff622"
+      },
+      {
+        "fact": "src/app/legal/privacy",
+        "detail": "module \"src/app/legal/privacy\" maps to layer \"pages\"",
+        "fact_id": "600c67e8ba1d64f9b60ac6c39d424062"
+      },
+      {
+        "fact": "src/app/legal/privacy/_data",
+        "detail": "module \"src/app/legal/privacy/_data\" maps to layer \"pages\"",
+        "fact_id": "14950ef80e90139f444c07d1a53063c4"
+      },
+      {
+        "fact": "src/app/legal/terms",
+        "detail": "module \"src/app/legal/terms\" maps to layer \"pages\"",
+        "fact_id": "f66b281d43a71ad2bb68db4f2c72ce39"
+      },
+      {
+        "fact": "src/app/legal/terms/_data",
+        "detail": "module \"src/app/legal/terms/_data\" maps to layer \"pages\"",
+        "fact_id": "d26669cf5572b70fc11c50d942cc6938"
+      },
+      {
+        "fact": "src/app/pricing",
+        "detail": "module \"src/app/pricing\" maps to layer \"pages\"",
+        "fact_id": "3a4dadc084e5b524dabd5907a22f916c"
+      },
+      {
+        "fact": "src/app/pricing/_components",
+        "detail": "module \"src/app/pricing/_components\" maps to layer \"pages\"",
+        "fact_id": "92fdf4a32a7d10c8aa7aea2942dfc2b6"
+      },
+      {
+        "fact": "src/app/pricing/_data",
+        "detail": "module \"src/app/pricing/_data\" maps to layer \"pages\"",
+        "fact_id": "7fca10645cdf77232be1719237f10063"
+      },
+      {
+        "fact": "src/app/privacypolicy",
+        "detail": "module \"src/app/privacypolicy\" maps to layer \"pages\"",
+        "fact_id": "1ff4094c9c59f5a8ad9104c20903dc8f"
+      },
+      {
+        "fact": "src/app/profile",
+        "detail": "module \"src/app/profile\" maps to layer \"pages\"",
+        "fact_id": "d80409c95ca5b5fc1d35f10d340ac949"
+      },
+      {
+        "fact": "src/app/resources",
+        "detail": "module \"src/app/resources\" maps to layer \"pages\"",
+        "fact_id": "8c5d8f4ab550f4689575cbee3bba8007"
+      },
+      {
+        "fact": "src/app/resources/blogs",
+        "detail": "module \"src/app/resources/blogs\" maps to layer \"pages\"",
+        "fact_id": "97f7a9698143f0f3eb51e41ca94d4f90"
+      },
+      {
+        "fact": "src/app/resources/blogs/[slug]",
+        "detail": "module \"src/app/resources/blogs/[slug]\" maps to layer \"pages\"",
+        "fact_id": "0c2162a2c4735b2a908a71f98a9fd4d5"
+      },
+      {
+        "fact": "src/app/resources/blogs/_data",
+        "detail": "module \"src/app/resources/blogs/_data\" maps to layer \"pages\"",
+        "fact_id": "7d6fb4e0412b755e51336951826165da"
+      },
+      {
+        "fact": "src/app/resources/case-studies",
+        "detail": "module \"src/app/resources/case-studies\" maps to layer \"pages\"",
+        "fact_id": "5d1aa2c6b904bd66ec05f07519251f28"
+      },
+      {
+        "fact": "src/app/resources/case-studies/[slug]",
+        "detail": "module \"src/app/resources/case-studies/[slug]\" maps to layer \"pages\"",
+        "fact_id": "f653041b1acfd9e707caa532728f0735"
+      },
+      {
+        "fact": "src/app/resources/case-studies/_data",
+        "detail": "module \"src/app/resources/case-studies/_data\" maps to layer \"pages\"",
+        "fact_id": "7fa0ce34d7c6ccde758ffb20a96b9f7a"
+      },
+      {
+        "fact": "src/app/resources/faqs",
+        "detail": "module \"src/app/resources/faqs\" maps to layer \"pages\"",
+        "fact_id": "4b21548be09de4e13f1b46ffd5be530c"
+      },
+      {
+        "fact": "src/app/resources/whitepapers",
+        "detail": "module \"src/app/resources/whitepapers\" maps to layer \"pages\"",
+        "fact_id": "d18dc4ca4b51eb91044e7e15d15b210d"
+      },
+      {
+        "fact": "src/app/resources/whitepapers/[slug]",
+        "detail": "module \"src/app/resources/whitepapers/[slug]\" maps to layer \"pages\"",
+        "fact_id": "687faf257e763c76c17fc4f28a47c2f8"
+      },
+      {
+        "fact": "src/app/resources/whitepapers/_data",
+        "detail": "module \"src/app/resources/whitepapers/_data\" maps to layer \"pages\"",
+        "fact_id": "71d2b0a63318cbe9d7aba9c02f92453f"
+      },
+      {
+        "fact": "src/app/solutions",
+        "detail": "module \"src/app/solutions\" maps to layer \"pages\"",
+        "fact_id": "ef846cd4ee79294beb521cf208affb2d"
+      },
+      {
+        "fact": "src/app/solutions/_components",
+        "detail": "module \"src/app/solutions/_components\" maps to layer \"pages\"",
+        "fact_id": "14b4154d2028d4ceee51086149344fc0"
+      },
+      {
+        "fact": "src/app/solutions/_data",
+        "detail": "module \"src/app/solutions/_data\" maps to layer \"pages\"",
+        "fact_id": "fd853828cb12f97190fb1a869d66b1c7"
+      },
+      {
+        "fact": "src/app/solutions/electroplating-job-shops",
+        "detail": "module \"src/app/solutions/electroplating-job-shops\" maps to layer \"pages\"",
+        "fact_id": "ed615358dd102beb24f8641f9a9ef2c0"
+      },
+      {
+        "fact": "src/app/solutions/electroplating-job-shops/_data",
+        "detail": "module \"src/app/solutions/electroplating-job-shops/_data\" maps to layer \"pages\"",
+        "fact_id": "4c0157625eb2abb9cbe2990eefe7e845"
+      },
+      {
+        "fact": "src/app/solutions/surface-finishing",
+        "detail": "module \"src/app/solutions/surface-finishing\" maps to layer \"pages\"",
+        "fact_id": "d6e5e9b4096dc8c2425020faefc1346b"
+      },
+      {
+        "fact": "src/app/solutions/surface-finishing/_data",
+        "detail": "module \"src/app/solutions/surface-finishing/_data\" maps to layer \"pages\"",
+        "fact_id": "8de582489b606e1810790f7c938054be"
+      },
+      {
+        "fact": "src/app/solutions/training-academies",
+        "detail": "module \"src/app/solutions/training-academies\" maps to layer \"pages\"",
+        "fact_id": "794df789ecf2a23c4ebd9cb1c1fb75b8"
+      },
+      {
+        "fact": "src/app/solutions/training-academies/_data",
+        "detail": "module \"src/app/solutions/training-academies/_data\" maps to layer \"pages\"",
+        "fact_id": "5be1f89258919bcfe1519790ac01d567"
+      },
+      {
+        "fact": "src/app/subscription",
+        "detail": "module \"src/app/subscription\" maps to layer \"pages\"",
+        "fact_id": "820afdc8d62ba4a1f39a6d160a8c4903"
+      },
+      {
+        "fact": "src/app/termsncondition",
+        "detail": "module \"src/app/termsncondition\" maps to layer \"pages\"",
+        "fact_id": "ed13d4804027f9cd13b51d1e4b788320"
+      },
+      {
+        "fact": "src/components/layout",
+        "detail": "module \"src/components/layout\" maps to layer \"components\"",
+        "fact_id": "c45a4b3610d3e9a53294c10017beec4a"
+      },
+      {
+        "fact": "src/components/providers",
+        "detail": "module \"src/components/providers\" maps to layer \"components\"",
+        "fact_id": "7e278a6132839d53e378f410b0c155ce"
+      },
+      {
+        "fact": "src/components/resources",
+        "detail": "module \"src/components/resources\" maps to layer \"components\"",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/sections",
+        "detail": "module \"src/components/sections\" maps to layer \"components\"",
+        "fact_id": "9b0de869acdbf0ea88e6882dcec23271"
+      },
+      {
+        "fact": "src/components/ui",
+        "detail": "module \"src/components/ui\" maps to layer \"components\"",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/hooks",
+        "detail": "module \"src/hooks\" maps to layer \"hooks\"",
+        "fact_id": "32ffbcb3878bb976375dc55402c714ce"
+      },
+      {
+        "fact": "src/lib",
+        "detail": "module \"src/lib\" maps to layer \"lib\"",
+        "fact_id": "6b330037b5e972b27c9a3f5618d34686"
+      },
+      {
+        "fact": "src/lib/cms",
+        "detail": "module \"src/lib/cms\" maps to layer \"lib\"",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "detail": "module \"src/lib/cms/adapters\" maps to layer \"lib\"",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      },
+      {
+        "fact": "src/lib/utils",
+        "detail": "module \"src/lib/utils\" maps to layer \"lib\"",
+        "fact_id": "e43cca8941eedcf7453031c1d5589f28"
+      },
+      {
+        "fact": "src/types",
+        "detail": "module \"src/types\" maps to layer \"types\"",
+        "fact_id": "cb86251e4f616ab62c0d6d7ff35ceaff"
+      }
+    ],
+    "suggested_actions": [
+      "Ensure new code follows the detected layer structure",
+      "Review cross-layer dependencies for violations"
+    ],
+    "informational": true,
+    "metrics": {
+      "cohort_languages": [
+        "typescript"
+      ],
+      "imports_against": 0,
+      "imports_inward": 173,
+      "imports_same_level": 147,
+      "layer_examples": {
+        "components": "src/components/layout",
+        "hooks": "src/hooks",
+        "lib": "src/lib",
+        "pages": "src/app",
+        "types": "src/types"
+      },
+      "layer_levels": {
+        "components": 2,
+        "hooks": 1,
+        "lib": 0,
+        "pages": 3,
+        "types": 0
+      },
+      "layers_ordered": [
+        "pages",
+        "components",
+        "hooks",
+        "lib",
+        "types"
+      ],
+      "layers_unordered": null,
+      "modules_classified": 72,
+      "modules_graded": 72,
+      "modules_scanned": 75
+    }
+  },
+  {
+    "title": "Domain findings do not apply to this repository",
+    "source": "domain",
+    "description": "Three of this explainer's four findings read declarations only Rails writes — associations, controller#action handlers, and a model's table — and this repository declares none of them. That is not a clean result on those three; they were not asked. Outbound integrations, the fourth, is language-agnostic and did run.",
+    "confidence": 1,
+    "evidence": [
+      {
+        "detail": "examined: 0 associations, 0 controller handlers, 0 model tables"
+      }
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib.jsonLd (15 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.jsonLd\" is depended upon by 15 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/structured-data.ts",
+        "symbol": "src/lib.jsonLd",
+        "detail": "15 symbols depend on this",
+        "line": 385,
+        "fact_id": "913112e7becda0e8159caa1519ae84fe"
+      },
+      {
+        "symbol": "src/app.Home",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "59bd6710cbab7072193f136124e43571"
+      },
+      {
+        "symbol": "src/app.RootLayout",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "c401708b36538c96d276f05b411b0033"
+      },
+      {
+        "symbol": "src/app/about.AboutPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "4dbf8ca27524c23be2f53710f68a1496"
+      },
+      {
+        "symbol": "src/app/book-a-demo.BookADemoPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "6282f885984850567562010f7432f1dc"
+      },
+      {
+        "symbol": "src/app/contact-sales.ContactSalesPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "014977eee0ca1cc54ca7afed69798739"
+      },
+      {
+        "symbol": "src/app/contact-us.ContactUsPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "660274f90166caf029a4ed4e99bc65d2"
+      },
+      {
+        "symbol": "src/app/legal/_components.LegalDocumentPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "30cb828bef69487fb88c64a81c7a4209"
+      },
+      {
+        "symbol": "src/app/pricing.PricingPage",
+        "detail": "depends on src/lib.jsonLd",
+        "fact_id": "df7e08e7b5d198e8abc0c5ee71e56552"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib.breadcrumbStructuredData (12 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.breadcrumbStructuredData\" is depended upon by 12 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/structured-data.ts",
+        "symbol": "src/lib.breadcrumbStructuredData",
+        "detail": "12 symbols depend on this",
+        "line": 215,
+        "fact_id": "2dd6004bbe5d0e64a00457f434f336c4"
+      },
+      {
+        "symbol": "src/app/about.AboutPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "4dbf8ca27524c23be2f53710f68a1496"
+      },
+      {
+        "symbol": "src/app/book-a-demo.BookADemoPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "6282f885984850567562010f7432f1dc"
+      },
+      {
+        "symbol": "src/app/contact-sales.ContactSalesPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "014977eee0ca1cc54ca7afed69798739"
+      },
+      {
+        "symbol": "src/app/contact-us.ContactUsPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "660274f90166caf029a4ed4e99bc65d2"
+      },
+      {
+        "symbol": "src/app/legal/_components.LegalDocumentPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "30cb828bef69487fb88c64a81c7a4209"
+      },
+      {
+        "symbol": "src/app/pricing.PricingPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "df7e08e7b5d198e8abc0c5ee71e56552"
+      },
+      {
+        "symbol": "src/app/resources.ResourcesPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "328126f455ad374a7cff40638127c462"
+      },
+      {
+        "symbol": "src/app/resources/blogs/[slug].BlogPostPage",
+        "detail": "depends on src/lib.breadcrumbStructuredData",
+        "fact_id": "dd1d3de75ab299413b2a78eb47336376"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib.absoluteUrl (11 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.absoluteUrl\" is depended upon by 11 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/site.ts",
+        "symbol": "src/lib.absoluteUrl",
+        "detail": "11 symbols depend on this",
+        "line": 100,
+        "fact_id": "e7f9f9f73adc29d1accf3d000a7dbcf5"
+      },
+      {
+        "symbol": "src/app.robots",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "ede4d35c71cb7f878eb75c84a9b021f2"
+      },
+      {
+        "symbol": "src/app.sitemap",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "918cb06137796dbe353b61fd3a8386f4"
+      },
+      {
+        "symbol": "src/app/resources/blogs/[slug].generateMetadata",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "a61e808f773de4d2eb3db39f2b8e6609"
+      },
+      {
+        "symbol": "src/app/resources/case-studies/[slug].generateMetadata",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "4a67a158ddb1d1f57f9435567f6ea64f"
+      },
+      {
+        "symbol": "src/app/resources/whitepapers/[slug].generateMetadata",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "c8dae2485c29132d5498e7812395098d"
+      },
+      {
+        "symbol": "src/components/resources.ResourceArticle",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "b3f55e87cf98f79c4ad0eb56169a79a1"
+      },
+      {
+        "symbol": "src/lib.breadcrumbStructuredData",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "2dd6004bbe5d0e64a00457f434f336c4"
+      },
+      {
+        "symbol": "src/lib.pageMetadata",
+        "detail": "depends on src/lib.absoluteUrl",
+        "fact_id": "47b0b4788353224ab8d115d5e29a754b"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib.webPageStructuredData (9 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib.webPageStructuredData\" is depended upon by 9 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/structured-data.ts",
+        "symbol": "src/lib.webPageStructuredData",
+        "detail": "9 symbols depend on this",
+        "line": 283,
+        "fact_id": "8b05dd5e0f26c9da9195cc7c85df4cf3"
+      },
+      {
+        "symbol": "src/app/about.AboutPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "4dbf8ca27524c23be2f53710f68a1496"
+      },
+      {
+        "symbol": "src/app/book-a-demo.BookADemoPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "6282f885984850567562010f7432f1dc"
+      },
+      {
+        "symbol": "src/app/contact-sales.ContactSalesPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "014977eee0ca1cc54ca7afed69798739"
+      },
+      {
+        "symbol": "src/app/contact-us.ContactUsPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "660274f90166caf029a4ed4e99bc65d2"
+      },
+      {
+        "symbol": "src/app/legal/_components.LegalDocumentPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "30cb828bef69487fb88c64a81c7a4209"
+      },
+      {
+        "symbol": "src/app/pricing.PricingPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "df7e08e7b5d198e8abc0c5ee71e56552"
+      },
+      {
+        "symbol": "src/app/resources.ResourcesPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "328126f455ad374a7cff40638127c462"
+      },
+      {
+        "symbol": "src/app/solutions.SolutionsPage",
+        "detail": "depends on src/lib.webPageStructuredData",
+        "fact_id": "905473ccaa1fb438f7dd2ada404ae99f"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "High fan-in symbol: src/lib/utils.cn (8 dependents)",
+    "source": "god-class",
+    "description": "\"src/lib/utils.cn\" is depended upon by 8 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "src/lib/utils/cn.ts",
+        "symbol": "src/lib/utils.cn",
+        "detail": "8 symbols depend on this",
+        "line": 4,
+        "fact_id": "3ba0f5e7b8ce8d43418a5a10038945b9"
+      },
+      {
+        "symbol": "src/components/sections.CardGrid",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "d572dfcf9d6cf81494ffb929bce57ad0"
+      },
+      {
+        "symbol": "src/components/sections.ChatShell",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "0920b1dd87a257c45a045483c5ec3f1f"
+      },
+      {
+        "symbol": "src/components/ui.ChoiceCard",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "320ad916bf76e549021a7a65b564f86b"
+      },
+      {
+        "symbol": "src/components/ui.GlassCard",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "0057d69b4161a201dec1cdb77be16ab3"
+      },
+      {
+        "symbol": "src/components/ui.GradientButton",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "04665128803ed2459a38e564c3c388de"
+      },
+      {
+        "symbol": "src/components/ui.GradientLink",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "b983004de7c132380aa848cfa49c99dc"
+      },
+      {
+        "symbol": "src/components/ui.PricingModal",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "cdb728c3ad3bae9b68c226c14e06aeaf"
+      },
+      {
+        "symbol": "src/components/ui.SectionHeading",
+        "detail": "depends on src/lib/utils.cn",
+        "fact_id": "a43b3357f251d4ccdc53f3b018a124c0"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: README.md (fan-in 5, fan-out 33)",
+    "source": "hotspots",
+    "description": "\"README.md\" is a pinch point: 5 symbols call into it and it calls out to 33 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "README.md",
+        "symbol": "README.md",
+        "detail": "fan-in 5 × fan-out 33 = score 165",
+        "line": 1,
+        "fact_id": "4d2eae03aedce14d71f37c5feadcfe6f"
+      },
+      {
+        "symbol": "strapi/README.md#23-icon-keys-build-one-enum-per-registry-not-one-global-list",
+        "detail": "calls into README.md",
+        "fact_id": "467cf6b0be0365af4be693bfe518539e"
+      },
+      {
+        "symbol": "strapi/README.md#34-migrate-one-module-at-a-time",
+        "detail": "calls into README.md",
+        "fact_id": "34f2a9352cf0a147c3d2b9ae6f9b581e"
+      },
+      {
+        "symbol": "strapi/README.md#acceptance-checklist",
+        "detail": "calls into README.md",
+        "fact_id": "e2c72e3fd4342b18d5f9e4ad584f760a"
+      },
+      {
+        "symbol": "strapi/README.md#before-you-start-delete-the-leftovers",
+        "detail": "calls into README.md",
+        "fact_id": "daabcfa4c3ec9721237adfb2d5066668"
+      },
+      {
+        "symbol": "strapi/README.md#what-the-schemas-do-not-cover-yet",
+        "detail": "calls into README.md",
+        "fact_id": "36e141bb9fc3da1777c133547d2d11f7"
+      },
+      {
+        "symbol": "README.md#adding-a-home-page-band",
+        "detail": "called by README.md",
+        "fact_id": "bfc0a9c6121c230abb95c4dcddd2b2d6"
+      },
+      {
+        "symbol": "README.md#adding-a-route",
+        "detail": "called by README.md",
+        "fact_id": "29f84b49fb3359fe3547132453d8e45d"
+      },
+      {
+        "symbol": "README.md#contents",
+        "detail": "called by README.md",
+        "fact_id": "f9b89be6568a823549b7aee99882ee96"
+      },
+      {
+        "symbol": "README.md#conventions",
+        "detail": "called by README.md",
+        "fact_id": "532a85a1444e8254c5e5e0514ab3bae1"
+      },
+      {
+        "symbol": "README.md#debugging-checklist",
+        "detail": "called by README.md",
+        "fact_id": "604233f2f6e49388464513d946bfaeb2"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: strapi/README.md (fan-in 5, fan-out 30)",
+    "source": "hotspots",
+    "description": "\"strapi/README.md\" is a pinch point: 5 symbols call into it and it calls out to 30 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "strapi/README.md",
+        "symbol": "strapi/README.md",
+        "detail": "fan-in 5 × fan-out 30 = score 150",
+        "line": 1,
+        "fact_id": "354199e957ceea5e20bdd7157e092f8b"
+      },
+      {
+        "symbol": "README.md#environment-variables",
+        "detail": "calls into strapi/README.md",
+        "fact_id": "68bad89ccef44663fb22f9f2d6ad559d"
+      },
+      {
+        "symbol": "README.md#galvaai--marketing-site",
+        "detail": "calls into strapi/README.md",
+        "fact_id": "5d959ce6ec33f0c72ea14ffcac66e8e4"
+      },
+      {
+        "symbol": "README.md#known-gaps",
+        "detail": "calls into strapi/README.md",
+        "fact_id": "04cb77afe5bca3b2180892bc9c313e0d"
+      },
+      {
+        "symbol": "README.md#next",
+        "detail": "calls into strapi/README.md",
+        "fact_id": "6bbbf8797c803c281b0bef051644e263"
+      },
+      {
+        "symbol": "README.md#removing-the-old-product-app-scaffold",
+        "detail": "calls into strapi/README.md",
+        "fact_id": "d635a9270ecf8414d89cc44af64f3172"
+      },
+      {
+        "symbol": "strapi",
+        "detail": "called by strapi/README.md"
+      },
+      {
+        "symbol": "strapi/README.md#11-create-the-project",
+        "detail": "called by strapi/README.md",
+        "fact_id": "c5a5b784215febeb79dbe8ffcc1e8065"
+      },
+      {
+        "symbol": "strapi/README.md#12-copy-the-schemas-in",
+        "detail": "called by strapi/README.md",
+        "fact_id": "1bc59c207ba86c6532751f6af1ccc0e3"
+      },
+      {
+        "symbol": "strapi/README.md#13-restart-and-verify",
+        "detail": "called by strapi/README.md",
+        "fact_id": "4ee8c9573beba2051c8faedb8939d0c5"
+      },
+      {
+        "symbol": "strapi/README.md#21-the-fill-in-sheet-is-the-repo",
+        "detail": "called by strapi/README.md",
+        "fact_id": "0d1384fb2e5ad71eca9b002fd702cbb4"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: src/hooks.useActiveInView (fan-in 7, fan-out 6)",
+    "source": "hotspots",
+    "description": "\"src/hooks.useActiveInView\" is a pinch point: 7 symbols call into it and it calls out to 6 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/hooks/useEnvironment.ts",
+        "symbol": "src/hooks.useActiveInView",
+        "detail": "fan-in 7 × fan-out 6 = score 42",
+        "line": 146,
+        "fact_id": "3027d79630c486c0a48b210c1f0844cf"
+      },
+      {
+        "symbol": "src/components/sections.BenefitsSection",
+        "detail": "calls into src/hooks.useActiveInView",
+        "fact_id": "7161d4ee8470b4458861baa5eee7fcfd"
+      },
+      {
+        "symbol": "src/components/sections.ConnectorLines",
+        "detail": "calls into src/hooks.useActiveInView",
+        "fact_id": "8ea39e32826e88b9928f6e8125db87bc"
+      },
+      {
+        "symbol": "src/components/sections.FeaturesSection",
+        "detail": "calls into src/hooks.useActiveInView",
+        "fact_id": "ce78edcc97262a60f4e1bc25cd52f65b"
+      },
+      {
+        "symbol": "src/components/sections.HeroSection",
+        "detail": "calls into src/hooks.useActiveInView",
+        "fact_id": "b39f7c7264bf0817fd442ecade55e579"
+      },
+      {
+        "symbol": "src/components/sections.MarqueeRow",
+        "detail": "calls into src/hooks.useActiveInView",
+        "fact_id": "71649283ce36fa41f63270fbb986da97"
+      },
+      {
+        "symbol": "src/hooks",
+        "detail": "called by src/hooks.useActiveInView",
+        "fact_id": "32ffbcb3878bb976375dc55402c714ce"
+      },
+      {
+        "symbol": "src/hooks.setActive",
+        "detail": "called by src/hooks.useActiveInView"
+      },
+      {
+        "symbol": "src/hooks.sync",
+        "detail": "called by src/hooks.useActiveInView"
+      },
+      {
+        "symbol": "src/hooks.useEffect",
+        "detail": "called by src/hooks.useActiveInView"
+      },
+      {
+        "symbol": "src/hooks.useRef",
+        "detail": "called by src/hooks.useActiveInView"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: src/lib/utils.cn (fan-in 8, fan-out 3)",
+    "source": "hotspots",
+    "description": "\"src/lib/utils.cn\" is a pinch point: 8 symbols call into it and it calls out to 3 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/lib/utils/cn.ts",
+        "symbol": "src/lib/utils.cn",
+        "detail": "fan-in 8 × fan-out 3 = score 24",
+        "line": 4,
+        "fact_id": "3ba0f5e7b8ce8d43418a5a10038945b9"
+      },
+      {
+        "symbol": "src/components/sections.CardGrid",
+        "detail": "calls into src/lib/utils.cn",
+        "fact_id": "d572dfcf9d6cf81494ffb929bce57ad0"
+      },
+      {
+        "symbol": "src/components/sections.ChatShell",
+        "detail": "calls into src/lib/utils.cn",
+        "fact_id": "0920b1dd87a257c45a045483c5ec3f1f"
+      },
+      {
+        "symbol": "src/components/ui.ChoiceCard",
+        "detail": "calls into src/lib/utils.cn",
+        "fact_id": "320ad916bf76e549021a7a65b564f86b"
+      },
+      {
+        "symbol": "src/components/ui.GlassCard",
+        "detail": "calls into src/lib/utils.cn",
+        "fact_id": "0057d69b4161a201dec1cdb77be16ab3"
+      },
+      {
+        "symbol": "src/components/ui.GradientButton",
+        "detail": "calls into src/lib/utils.cn",
+        "fact_id": "04665128803ed2459a38e564c3c388de"
+      },
+      {
+        "symbol": "src/lib/utils",
+        "detail": "called by src/lib/utils.cn",
+        "fact_id": "e43cca8941eedcf7453031c1d5589f28"
+      },
+      {
+        "symbol": "src/lib/utils.clsx",
+        "detail": "called by src/lib/utils.cn"
+      },
+      {
+        "symbol": "src/lib/utils.twMerge",
+        "detail": "called by src/lib/utils.cn"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app\" has a longest dependency chain of 8 modules: src/app -\u003e src/app/resources/blogs/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app",
+        "fact_id": "aadddce4e25063b1bf107ceacaf1df4e"
+      },
+      {
+        "fact": "src/app/resources/blogs/_data",
+        "fact_id": "7d6fb4e0412b755e51336951826165da"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources\" has a longest dependency chain of 8 modules: src/app/resources -\u003e src/app/resources/blogs/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources",
+        "fact_id": "8c5d8f4ab550f4689575cbee3bba8007"
+      },
+      {
+        "fact": "src/app/resources/blogs/_data",
+        "fact_id": "7d6fb4e0412b755e51336951826165da"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/blogs (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/blogs\" has a longest dependency chain of 8 modules: src/app/resources/blogs -\u003e src/app/resources/blogs/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/blogs",
+        "fact_id": "97f7a9698143f0f3eb51e41ca94d4f90"
+      },
+      {
+        "fact": "src/app/resources/blogs/_data",
+        "fact_id": "7d6fb4e0412b755e51336951826165da"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/blogs/[slug] (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/blogs/[slug]\" has a longest dependency chain of 8 modules: src/app/resources/blogs/[slug] -\u003e src/app/resources/blogs/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/blogs/[slug]",
+        "fact_id": "0c2162a2c4735b2a908a71f98a9fd4d5"
+      },
+      {
+        "fact": "src/app/resources/blogs/_data",
+        "fact_id": "7d6fb4e0412b755e51336951826165da"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/case-studies (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/case-studies\" has a longest dependency chain of 8 modules: src/app/resources/case-studies -\u003e src/app/resources/case-studies/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/case-studies",
+        "fact_id": "5d1aa2c6b904bd66ec05f07519251f28"
+      },
+      {
+        "fact": "src/app/resources/case-studies/_data",
+        "fact_id": "7fa0ce34d7c6ccde758ffb20a96b9f7a"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/case-studies/[slug] (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/case-studies/[slug]\" has a longest dependency chain of 8 modules: src/app/resources/case-studies/[slug] -\u003e src/app/resources/case-studies/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/case-studies/[slug]",
+        "fact_id": "f653041b1acfd9e707caa532728f0735"
+      },
+      {
+        "fact": "src/app/resources/case-studies/_data",
+        "fact_id": "7fa0ce34d7c6ccde758ffb20a96b9f7a"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/whitepapers (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/whitepapers\" has a longest dependency chain of 8 modules: src/app/resources/whitepapers -\u003e src/app/resources/whitepapers/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/whitepapers",
+        "fact_id": "d18dc4ca4b51eb91044e7e15d15b210d"
+      },
+      {
+        "fact": "src/app/resources/whitepapers/_data",
+        "fact_id": "71d2b0a63318cbe9d7aba9c02f92453f"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/resources/whitepapers/[slug] (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/resources/whitepapers/[slug]\" has a longest dependency chain of 8 modules: src/app/resources/whitepapers/[slug] -\u003e src/app/resources/whitepapers/_data -\u003e src/components/resources -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/resources/whitepapers/[slug]",
+        "fact_id": "687faf257e763c76c17fc4f28a47c2f8"
+      },
+      {
+        "fact": "src/app/resources/whitepapers/_data",
+        "fact_id": "71d2b0a63318cbe9d7aba9c02f92453f"
+      },
+      {
+        "fact": "src/components/resources",
+        "fact_id": "98aefd821ba5f788937644c75c9a44b0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/solutions/electroplating-job-shops (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/solutions/electroplating-job-shops\" has a longest dependency chain of 8 modules: src/app/solutions/electroplating-job-shops -\u003e src/app/solutions/electroplating-job-shops/_data -\u003e src/app/solutions/_components -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/solutions/electroplating-job-shops",
+        "fact_id": "ed615358dd102beb24f8641f9a9ef2c0"
+      },
+      {
+        "fact": "src/app/solutions/electroplating-job-shops/_data",
+        "fact_id": "4c0157625eb2abb9cbe2990eefe7e845"
+      },
+      {
+        "fact": "src/app/solutions/_components",
+        "fact_id": "14b4154d2028d4ceee51086149344fc0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: src/app/solutions/surface-finishing (depth 8)",
+    "source": "dependency-depth",
+    "description": "Module \"src/app/solutions/surface-finishing\" has a longest dependency chain of 8 modules: src/app/solutions/surface-finishing -\u003e src/app/solutions/surface-finishing/_data -\u003e src/app/solutions/_components -\u003e src/components/ui -\u003e src/content -\u003e src/content/legal -\u003e src/lib/cms -\u003e src/lib/cms/adapters. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "src/app/solutions/surface-finishing",
+        "fact_id": "d6e5e9b4096dc8c2425020faefc1346b"
+      },
+      {
+        "fact": "src/app/solutions/surface-finishing/_data",
+        "fact_id": "8de582489b606e1810790f7c938054be"
+      },
+      {
+        "fact": "src/app/solutions/_components",
+        "fact_id": "14b4154d2028d4ceee51086149344fc0"
+      },
+      {
+        "fact": "src/components/ui",
+        "fact_id": "34fea6e345aa00632f311fb0f256eff3"
+      },
+      {
+        "fact": "src/content",
+        "fact_id": "246ea4a780c2aa1fc4204e7e12ac8eb8"
+      },
+      {
+        "fact": "src/content/legal",
+        "fact_id": "c3db0f3c4786d47c39af6f0ed74377d2"
+      },
+      {
+        "fact": "src/lib/cms",
+        "fact_id": "afd29c985e14a106dc5dfc69e823806b"
+      },
+      {
+        "fact": "src/lib/cms/adapters",
+        "fact_id": "e1d088e2bc29a3d8d0c3384aced30908"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Large public surface: src/lib/cms exports 41 of 43 symbols (95%)",
+    "source": "exported-surface",
+    "description": "Module \"src/lib/cms\" exports 41 of its 43 symbols (95%). A large, near-fully-exported module hides little of its implementation, so consumers can couple to internals and it is hard to change without breaking them. Worth a visibility review — though a deliberate library API may legitimately export most of its surface.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "symbol": "src/lib/cms.AppShowcaseSection",
+        "detail": "exported",
+        "fact_id": "4d6e31cc319fb8d707c6ad84b13f940d"
+      },
+      {
+        "symbol": "src/lib/cms.AuthPage",
+        "detail": "exported",
+        "fact_id": "26eff27fe53ee30a832b56e234fcd5dc"
+      },
+      {
+        "symbol": "src/lib/cms.BillingOption",
+        "detail": "exported",
+        "fact_id": "bc4e5570902941f01f351d1520b3a4a4"
+      },
+      {
+        "symbol": "src/lib/cms.CardGridSection",
+        "detail": "exported",
+        "fact_id": "5de42982a05eb54ce937cabc5171a203"
+      },
+      {
+        "symbol": "src/lib/cms.ChatMode",
+        "detail": "exported",
+        "fact_id": "a4cad180923509ed943abd4f426ff546"
+      },
+      {
+        "symbol": "src/lib/cms.CmsAdapter",
+        "detail": "exported",
+        "fact_id": "ac4172c8b20ee6e2be06ad220d7ce0a2"
+      },
+      {
+        "symbol": "src/lib/cms.ContentCard",
+        "detail": "exported",
+        "fact_id": "ec950f3b6c699a8dd729a1dd07cd1562"
+      },
+      {
+        "symbol": "src/lib/cms.DashboardPage",
+        "detail": "exported",
+        "fact_id": "5c67c7e3091275e431dd384bf8045b96"
+      }
+    ],
+    "suggested_actions": [
+      "Unexport symbols that are only used within the module",
+      "Define a small, intentional public API and hide the rest",
+      "Split the module if it has several independent public responsibilities"
+    ]
+  },
+  {
+    "title": "Large public surface: src/types exports 22 of 23 symbols (96%)",
+    "source": "exported-surface",
+    "description": "Module \"src/types\" exports 22 of its 23 symbols (96%). A large, near-fully-exported module hides little of its implementation, so consumers can couple to internals and it is hard to change without breaking them. Worth a visibility review — though a deliberate library API may legitimately export most of its surface.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "symbol": "src/types.AssistantTurn",
+        "detail": "exported",
+        "fact_id": "b2e22025215d6855f0ea328527b77895"
+      },
+      {
+        "symbol": "src/types.BlockStyling",
+        "detail": "exported",
+        "fact_id": "68d74c60b373f7cb51126359c6f90abb"
+      },
+      {
+        "symbol": "src/types.CodeBlock",
+        "detail": "exported",
+        "fact_id": "c676ab6b33e589c3a91cb585ea55e037"
+      },
+      {
+        "symbol": "src/types.ContentBlock",
+        "detail": "exported",
+        "fact_id": "7b4d4ce8c0307803ec408fecdc6ff9f3"
+      },
+      {
+        "symbol": "src/types.EmbedBlock",
+        "detail": "exported",
+        "fact_id": "19a794ea3a26e08afcb6102ca963d046"
+      },
+      {
+        "symbol": "src/types.HeadingBlock",
+        "detail": "exported",
+        "fact_id": "1e98f8d89598ce4e7e263f62395411fd"
+      },
+      {
+        "symbol": "src/types.ImageBlock",
+        "detail": "exported",
+        "fact_id": "a295a8eb71e0b61d81b75fbc33e3c6c2"
+      },
+      {
+        "symbol": "src/types.ListBlock",
+        "detail": "exported",
+        "fact_id": "e7a9a2b95402afd199a175351464a5c8"
+      }
+    ],
+    "suggested_actions": [
+      "Unexport symbols that are only used within the module",
+      "Define a small, intentional public API and hide the rest",
+      "Split the module if it has several independent public responsibilities"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/ui.MagneticButton (36)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/ui.MagneticButton\" has a cyclomatic complexity of 36 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/ui/MagneticButton.tsx",
+        "symbol": "src/components/ui.MagneticButton",
+        "detail": "cyclomatic complexity 36 at line 253",
+        "line": 253,
+        "fact_id": "78df8e5582641ce8a80b46413aa8119d"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.HeroSection (34)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.HeroSection\" has a cyclomatic complexity of 34 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/HeroSection.tsx",
+        "symbol": "src/components/sections.HeroSection",
+        "detail": "cyclomatic complexity 34 at line 113",
+        "line": 113,
+        "fact_id": "b39f7c7264bf0817fd442ecade55e579"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/ui.ContactForm (34)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/ui.ContactForm\" has a cyclomatic complexity of 34 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/ui/ContactForm.tsx",
+        "symbol": "src/components/ui.ContactForm",
+        "detail": "cyclomatic complexity 34 at line 206",
+        "line": 206,
+        "fact_id": "b8f37bb4597eb733f49add8433266917"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/layout.Navbar (30)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/layout.Navbar\" has a cyclomatic complexity of 30 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/layout/Navbar.tsx",
+        "symbol": "src/components/layout.Navbar",
+        "detail": "cyclomatic complexity 30 at line 584",
+        "line": 584,
+        "fact_id": "9c00f0a341f7ced9dfb427dd88be965c"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.CardView (26)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.CardView\" has a cyclomatic complexity of 26 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/WhyGalva.tsx",
+        "symbol": "src/components/sections.CardView",
+        "detail": "cyclomatic complexity 26 at line 472",
+        "line": 472,
+        "fact_id": "b278189fcb1066afad204d91cd65e640"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/resources.renderBlock (25)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/resources.renderBlock\" has a cyclomatic complexity of 25 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceContent.tsx",
+        "symbol": "src/components/resources.renderBlock",
+        "detail": "cyclomatic complexity 25 at line 169",
+        "line": 169,
+        "fact_id": "06dec0ec04fda54ae591172a6070d2e4"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/resources.ResourceListing (22)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/resources.ResourceListing\" has a cyclomatic complexity of 22 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceListing.tsx",
+        "symbol": "src/components/resources.ResourceListing",
+        "detail": "cyclomatic complexity 22 at line 66",
+        "line": 66,
+        "fact_id": "0567f33454bb3baded7f90fb31b948cc"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/app/legal/_components.Block (21)",
+    "source": "complexity-outliers",
+    "description": "\"src/app/legal/_components.Block\" has a cyclomatic complexity of 21 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/app/legal/_components/LegalPage.tsx",
+        "symbol": "src/app/legal/_components.Block",
+        "detail": "cyclomatic complexity 21 at line 87",
+        "line": 87,
+        "fact_id": "d164f14c8da332a007dbace4315b5315"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.TableView (21)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.TableView\" has a cyclomatic complexity of 21 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/WhyGalva.tsx",
+        "symbol": "src/components/sections.TableView",
+        "detail": "cyclomatic complexity 21 at line 144",
+        "line": 144,
+        "fact_id": "b2297ed74fb91011b474a30ac6171edf"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.NodeDiagram (19)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.NodeDiagram\" has a cyclomatic complexity of 19 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/SolutionSection.tsx",
+        "symbol": "src/components/sections.NodeDiagram",
+        "detail": "cyclomatic complexity 19 at line 209",
+        "line": 209,
+        "fact_id": "ce288305ac5e35871996bbb03c47586c"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/app/pricing/_components.PricingFaqSection (18)",
+    "source": "complexity-outliers",
+    "description": "\"src/app/pricing/_components.PricingFaqSection\" has a cyclomatic complexity of 18 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/app/pricing/_components/PricingFaqSection.tsx",
+        "symbol": "src/app/pricing/_components.PricingFaqSection",
+        "detail": "cyclomatic complexity 18 at line 40",
+        "line": 40,
+        "fact_id": "f7d2ce25a209f2d00db899670472f214"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/layout.ScrollToHash (18)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/layout.ScrollToHash\" has a cyclomatic complexity of 18 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/layout/ScrollToHash.tsx",
+        "symbol": "src/components/layout.ScrollToHash",
+        "detail": "cyclomatic complexity 18 at line 51",
+        "line": 51,
+        "fact_id": "efba6e3fde7325e32d056e16fb25dbbb"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.ProblemSection (18)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.ProblemSection\" has a cyclomatic complexity of 18 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/ProblemSection.tsx",
+        "symbol": "src/components/sections.ProblemSection",
+        "detail": "cyclomatic complexity 18 at line 238",
+        "line": 238,
+        "fact_id": "52ccb23c25d4541d4c155a978bc927af"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.BentoCard (17)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.BentoCard\" has a cyclomatic complexity of 17 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/BenefitsSection.tsx",
+        "symbol": "src/components/sections.BentoCard",
+        "detail": "cyclomatic complexity 17 at line 466",
+        "line": 466,
+        "fact_id": "dc5e50f3658c1c5ba07471cbb63425e7"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: src/components/sections.IndustryCard (17)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/sections.IndustryCard\" has a cyclomatic complexity of 17 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/sections/FeaturesVideo.tsx",
+        "symbol": "src/components/sections.IndustryCard",
+        "detail": "cyclomatic complexity 17 at line 267",
+        "line": 267,
+        "fact_id": "75eb3a0248e680bade1115db50315987"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "Most depended-upon package: src/lib (Ca=25)",
+    "source": "package-metrics",
+    "description": "\"src/lib\" is depended upon by 25 other packages — a change-risk concentrator. Edits ripple across dependents, so keep its public contract stable.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "fact": "src/lib",
+        "detail": "Ca=25 I=0.04",
+        "fact_id": "6b330037b5e972b27c9a3f5618d34686"
+      }
+    ],
+    "suggested_actions": [
+      "Stabilize the package's public contract; split it if it spans multiple responsibilities"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app.manifest",
+    "source": "dead-code",
+    "description": "function \"src/app.manifest\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/manifest.ts",
+        "symbol": "src/app.manifest",
+        "detail": "function · isolated · src/app/manifest.ts:21",
+        "line": 21,
+        "fact_id": "827bdebb71f5c0b0f152f18e4623452c"
+      },
+      {
+        "symbol": "src/app.manifest",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "827bdebb71f5c0b0f152f18e4623452c"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/go/[target].generateStaticParams",
+    "source": "dead-code",
+    "description": "function \"src/app/go/[target].generateStaticParams\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/go/[target]/route.ts",
+        "symbol": "src/app/go/[target].generateStaticParams",
+        "detail": "function · isolated · src/app/go/[target]/route.ts:34",
+        "line": 34,
+        "fact_id": "71abef45a99c130dc02bb6bf05276661"
+      },
+      {
+        "symbol": "src/app/go/[target].generateStaticParams",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "71abef45a99c130dc02bb6bf05276661"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/blogs.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/blogs.generateMetadata\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/blogs/page.tsx",
+        "symbol": "src/app/resources/blogs.generateMetadata",
+        "detail": "function · isolated · src/app/resources/blogs/page.tsx:25",
+        "line": 25,
+        "fact_id": "10b9de674e6d03e9624975ecbd13fc35"
+      },
+      {
+        "symbol": "src/app/resources/blogs.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "10b9de674e6d03e9624975ecbd13fc35"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/blogs/[slug].generateStaticParams",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/blogs/[slug].generateStaticParams\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/blogs/[slug]/page.tsx",
+        "symbol": "src/app/resources/blogs/[slug].generateStaticParams",
+        "detail": "function · isolated · src/app/resources/blogs/[slug]/page.tsx:23",
+        "line": 23,
+        "fact_id": "48458a441cfe4c2f92e6021cf284f81e"
+      },
+      {
+        "symbol": "src/app/resources/blogs/[slug].generateStaticParams",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "48458a441cfe4c2f92e6021cf284f81e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/case-studies.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/case-studies.generateMetadata\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/case-studies/page.tsx",
+        "symbol": "src/app/resources/case-studies.generateMetadata",
+        "detail": "function · isolated · src/app/resources/case-studies/page.tsx:25",
+        "line": 25,
+        "fact_id": "f37337da4800d6c48d97820c11073eeb"
+      },
+      {
+        "symbol": "src/app/resources/case-studies.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "f37337da4800d6c48d97820c11073eeb"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/case-studies/[slug].generateStaticParams",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/case-studies/[slug].generateStaticParams\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/case-studies/[slug]/page.tsx",
+        "symbol": "src/app/resources/case-studies/[slug].generateStaticParams",
+        "detail": "function · isolated · src/app/resources/case-studies/[slug]/page.tsx:21",
+        "line": 21,
+        "fact_id": "3d972aa82a7585277899c376576f6ff0"
+      },
+      {
+        "symbol": "src/app/resources/case-studies/[slug].generateStaticParams",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "3d972aa82a7585277899c376576f6ff0"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/whitepapers.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/whitepapers.generateMetadata\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/whitepapers/page.tsx",
+        "symbol": "src/app/resources/whitepapers.generateMetadata",
+        "detail": "function · isolated · src/app/resources/whitepapers/page.tsx:32",
+        "line": 32,
+        "fact_id": "dd971e3235d5fc9412104dc390c3c205"
+      },
+      {
+        "symbol": "src/app/resources/whitepapers.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "dd971e3235d5fc9412104dc390c3c205"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/whitepapers/[slug].generateStaticParams",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/whitepapers/[slug].generateStaticParams\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/whitepapers/[slug]/page.tsx",
+        "symbol": "src/app/resources/whitepapers/[slug].generateStaticParams",
+        "detail": "function · isolated · src/app/resources/whitepapers/[slug]/page.tsx:21",
+        "line": 21,
+        "fact_id": "7b3f8030c1256a7f7fde5d63ac5442f7"
+      },
+      {
+        "symbol": "src/app/resources/whitepapers/[slug].generateStaticParams",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "7b3f8030c1256a7f7fde5d63ac5442f7"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app.robots",
+    "source": "dead-code",
+    "description": "function \"src/app.robots\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/robots.ts",
+        "symbol": "src/app.robots",
+        "detail": "function · unreferenced · src/app/robots.ts:16",
+        "line": 16,
+        "fact_id": "ede4d35c71cb7f878eb75c84a9b021f2"
+      },
+      {
+        "symbol": "src/app.robots",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "ede4d35c71cb7f878eb75c84a9b021f2"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app.sitemap",
+    "source": "dead-code",
+    "description": "function \"src/app.sitemap\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/sitemap.ts",
+        "symbol": "src/app.sitemap",
+        "detail": "function · unreferenced · src/app/sitemap.ts:27",
+        "line": 27,
+        "fact_id": "918cb06137796dbe353b61fd3a8386f4"
+      },
+      {
+        "symbol": "src/app.sitemap",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "918cb06137796dbe353b61fd3a8386f4"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/auth.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/auth.generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/auth/page.tsx",
+        "symbol": "src/app/auth.generateMetadata",
+        "detail": "function · unreferenced · src/app/auth/page.tsx:6",
+        "line": 6,
+        "fact_id": "4e5faeb53e80c07f8ce129c2a53bd830"
+      },
+      {
+        "symbol": "src/app/auth.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "4e5faeb53e80c07f8ce129c2a53bd830"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/dashboard.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/dashboard.generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/dashboard/page.tsx",
+        "symbol": "src/app/dashboard.generateMetadata",
+        "detail": "function · unreferenced · src/app/dashboard/page.tsx:7",
+        "line": 7,
+        "fact_id": "6456fffe0ac26f2f3a27ca024350374a"
+      },
+      {
+        "symbol": "src/app/dashboard.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "6456fffe0ac26f2f3a27ca024350374a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/privacypolicy.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/privacypolicy.generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/privacypolicy/page.tsx",
+        "symbol": "src/app/privacypolicy.generateMetadata",
+        "detail": "function · unreferenced · src/app/privacypolicy/page.tsx:6",
+        "line": 6,
+        "fact_id": "31b0c956db87ba2468ffdeb7ec7f8a00"
+      },
+      {
+        "symbol": "src/app/privacypolicy.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "31b0c956db87ba2468ffdeb7ec7f8a00"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/blogs/[slug].generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/blogs/[slug].generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/blogs/[slug]/page.tsx",
+        "symbol": "src/app/resources/blogs/[slug].generateMetadata",
+        "detail": "function · unreferenced · src/app/resources/blogs/[slug]/page.tsx:30",
+        "line": 30,
+        "fact_id": "a61e808f773de4d2eb3db39f2b8e6609"
+      },
+      {
+        "symbol": "src/app/resources/blogs/[slug].generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "a61e808f773de4d2eb3db39f2b8e6609"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/case-studies/[slug].generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/case-studies/[slug].generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/case-studies/[slug]/page.tsx",
+        "symbol": "src/app/resources/case-studies/[slug].generateMetadata",
+        "detail": "function · unreferenced · src/app/resources/case-studies/[slug]/page.tsx:28",
+        "line": 28,
+        "fact_id": "4a67a158ddb1d1f57f9435567f6ea64f"
+      },
+      {
+        "symbol": "src/app/resources/case-studies/[slug].generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "4a67a158ddb1d1f57f9435567f6ea64f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/resources/whitepapers/[slug].generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/resources/whitepapers/[slug].generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/resources/whitepapers/[slug]/page.tsx",
+        "symbol": "src/app/resources/whitepapers/[slug].generateMetadata",
+        "detail": "function · unreferenced · src/app/resources/whitepapers/[slug]/page.tsx:28",
+        "line": 28,
+        "fact_id": "c8dae2485c29132d5498e7812395098d"
+      },
+      {
+        "symbol": "src/app/resources/whitepapers/[slug].generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "c8dae2485c29132d5498e7812395098d"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/subscription.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/subscription.generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/subscription/page.tsx",
+        "symbol": "src/app/subscription.generateMetadata",
+        "detail": "function · unreferenced · src/app/subscription/page.tsx:6",
+        "line": 6,
+        "fact_id": "5792db935ddb8154eb75f902da2adc0b"
+      },
+      {
+        "symbol": "src/app/subscription.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "5792db935ddb8154eb75f902da2adc0b"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function src/app/termsncondition.generateMetadata",
+    "source": "dead-code",
+    "description": "function \"src/app/termsncondition.generateMetadata\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "src/app/termsncondition/page.tsx",
+        "symbol": "src/app/termsncondition.generateMetadata",
+        "detail": "function · unreferenced · src/app/termsncondition/page.tsx:6",
+        "line": 6,
+        "fact_id": "4354f964d39d7283a15ab57941607b0f"
+      },
+      {
+        "symbol": "src/app/termsncondition.generateMetadata",
+        "detail": "exported — may be used outside this snapshot; verify before removal",
+        "fact_id": "4354f964d39d7283a15ab57941607b0f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Additional dead-code candidates: 193 more (see find_orphans)",
+    "source": "dead-code",
+    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 193 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "confidence": 0.4,
+    "evidence": null,
+    "suggested_actions": [
+      "Run find_orphans with confidence=high and visibility=unexported for the safest cleanup set"
+    ]
+  },
+  {
+    "title": "Performance risk (compounded, O(n³)): src/components/resources.ResourceContent",
+    "source": "performance",
+    "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceContent.tsx",
+        "symbol": "src/components/resources.ResourceContent",
+        "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³).",
+        "line": 288,
+        "fact_id": "f8e898cf26da8e2855e6eeea22b68637"
+      },
+      {
+        "symbol": "src/components/resources.ResourceContent",
+        "detail": "src/components/resources.renderBlock (loop_depth=2)",
+        "fact_id": "f8e898cf26da8e2855e6eeea22b68637"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (compounded, O(n³)): src/components/resources.renderListItems",
+    "source": "performance",
+    "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceContent.tsx",
+        "symbol": "src/components/resources.renderListItems",
+        "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n³).",
+        "line": 161,
+        "fact_id": "fc3625acd34d5787534a23b720901c6e"
+      },
+      {
+        "symbol": "src/components/resources.renderListItems",
+        "detail": "src/components/resources.toReactStyle (loop_depth=1)",
+        "fact_id": "fc3625acd34d5787534a23b720901c6e"
+      },
+      {
+        "symbol": "src/components/resources.renderListItems",
+        "detail": "src/components/resources.renderRuns (loop_depth=1)",
+        "fact_id": "fc3625acd34d5787534a23b720901c6e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/app/legal/_components.Block",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/app/legal/_components/LegalPage.tsx",
+        "symbol": "src/app/legal/_components.Block",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 87,
+        "fact_id": "d164f14c8da332a007dbace4315b5315"
+      },
+      {
+        "symbol": "src/app/legal/_components.Block",
+        "detail": "loop_depth=2, loop_count=7, cyclomatic=21",
+        "fact_id": "d164f14c8da332a007dbace4315b5315"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/app/legal/_components.LegalPage",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/app/legal/_components/LegalPage.tsx",
+        "symbol": "src/app/legal/_components.LegalPage",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 255,
+        "fact_id": "a0c03953aaffd3a719fe168f9076158c"
+      },
+      {
+        "symbol": "src/app/legal/_components.LegalPage",
+        "detail": "loop_depth=2, loop_count=4, cyclomatic=7",
+        "fact_id": "a0c03953aaffd3a719fe168f9076158c"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/app/pricing/_components.PricingFaqSection",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/app/pricing/_components/PricingFaqSection.tsx",
+        "symbol": "src/app/pricing/_components.PricingFaqSection",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 40,
+        "fact_id": "f7d2ce25a209f2d00db899670472f214"
+      },
+      {
+        "symbol": "src/app/pricing/_components.PricingFaqSection",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=18",
+        "fact_id": "f7d2ce25a209f2d00db899670472f214"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/app/solutions/_components.SolutionsHub",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/app/solutions/_components/SolutionsHub.tsx",
+        "symbol": "src/app/solutions/_components.SolutionsHub",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 58,
+        "fact_id": "e6c01cda0fafce8ba45474551a19c83e"
+      },
+      {
+        "symbol": "src/app/solutions/_components.SolutionsHub",
+        "detail": "loop_depth=2, loop_count=5, cyclomatic=8",
+        "fact_id": "e6c01cda0fafce8ba45474551a19c83e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/layout.MobileNavItem",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/layout/Navbar.tsx",
+        "symbol": "src/components/layout.MobileNavItem",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 481,
+        "fact_id": "1a1a72085fc2b750908d96ce522e2d5f"
+      },
+      {
+        "symbol": "src/components/layout.MobileNavItem",
+        "detail": "loop_depth=2, loop_count=3, cyclomatic=12",
+        "fact_id": "1a1a72085fc2b750908d96ce522e2d5f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/resources.renderBlock",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceContent.tsx",
+        "symbol": "src/components/resources.renderBlock",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 169,
+        "fact_id": "06dec0ec04fda54ae591172a6070d2e4"
+      },
+      {
+        "symbol": "src/components/resources.renderBlock",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=25",
+        "fact_id": "06dec0ec04fda54ae591172a6070d2e4"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/sections.HeroSection",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/sections/HeroSection.tsx",
+        "symbol": "src/components/sections.HeroSection",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 113,
+        "fact_id": "b39f7c7264bf0817fd442ecade55e579"
+      },
+      {
+        "symbol": "src/components/sections.HeroSection",
+        "detail": "loop_depth=2, loop_count=7, cyclomatic=34",
+        "fact_id": "b39f7c7264bf0817fd442ecade55e579"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/sections.LegalDocument",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/sections/LegalDocument.tsx",
+        "symbol": "src/components/sections.LegalDocument",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 7,
+        "fact_id": "955217877afbac7bbf847bd5859a347a"
+      },
+      {
+        "symbol": "src/components/sections.LegalDocument",
+        "detail": "loop_depth=2, loop_count=3, cyclomatic=11",
+        "fact_id": "955217877afbac7bbf847bd5859a347a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/ui.ContactForm",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/ui/ContactForm.tsx",
+        "symbol": "src/components/ui.ContactForm",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 206,
+        "fact_id": "b8f37bb4597eb733f49add8433266917"
+      },
+      {
+        "symbol": "src/components/ui.ContactForm",
+        "detail": "loop_depth=2, loop_count=3, cyclomatic=34",
+        "fact_id": "b8f37bb4597eb733f49add8433266917"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/components/ui.PricingModal",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/components/ui/PricingModal.tsx",
+        "symbol": "src/components/ui.PricingModal",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 15,
+        "fact_id": "cdb728c3ad3bae9b68c226c14e06aeaf"
+      },
+      {
+        "symbol": "src/components/ui.PricingModal",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=7",
+        "fact_id": "cdb728c3ad3bae9b68c226c14e06aeaf"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib.collectCategories",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/resource-library.ts",
+        "symbol": "src/lib.collectCategories",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 122,
+        "fact_id": "7a0cb4f40916d5cf17de61ab4005f39a"
+      },
+      {
+        "symbol": "src/lib.collectCategories",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=4",
+        "fact_id": "7a0cb4f40916d5cf17de61ab4005f39a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib.filterByCategory",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/resource-library.ts",
+        "symbol": "src/lib.filterByCategory",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 80,
+        "fact_id": "901f9dd6f4ea5b499a305ec497c19788"
+      },
+      {
+        "symbol": "src/lib.filterByCategory",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=3",
+        "fact_id": "901f9dd6f4ea5b499a305ec497c19788"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): src/lib/cms.buildQuery",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "src/lib/cms/client.ts",
+        "symbol": "src/lib/cms.buildQuery",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 43,
+        "fact_id": "4a57b04cde0afac5f55453420af118c9"
+      },
+      {
+        "symbol": "src/lib/cms.buildQuery",
+        "detail": "loop_depth=2, loop_count=2, cyclomatic=10",
+        "fact_id": "4a57b04cde0afac5f55453420af118c9"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (recursion, O(?) — recursive (with loop)): src/lib/cms.buildQuery",
+    "source": "performance",
+    "description": "Recurses and loops in the same body — confirm each level consumes a disjoint subset of the input (a tree / divide-and-conquer traversal) rather than re-scanning the whole input; verify a base case and stack-depth limits. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.5,
+    "evidence": [
+      {
+        "file": "src/lib/cms/client.ts",
+        "symbol": "src/lib/cms.buildQuery",
+        "detail": "Recurses and loops in the same body — confirm each level consumes a disjoint subset of the input (a tree / divide-and-conquer traversal) rather than re-scanning the whole input; verify a base case and stack-depth limits.",
+        "line": 43,
+        "fact_id": "4a57b04cde0afac5f55453420af118c9"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (compounded, O(n²)): src/components/resources.renderRuns",
+    "source": "performance",
+    "description": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²). Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.55,
+    "evidence": [
+      {
+        "file": "src/components/resources/ResourceContent.tsx",
+        "symbol": "src/components/resources.renderRuns",
+        "detail": "Loops here call other looping functions; worst-case nesting compounds across the call graph to about O(n²).",
+        "line": 141,
+        "fact_id": "0e17d550e863001f45badafc56fd77cf"
+      },
+      {
+        "symbol": "src/components/resources.renderRuns",
+        "detail": "src/components/resources.renderRun (loop_depth=1)",
+        "fact_id": "0e17d550e863001f45badafc56fd77cf"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  }
+]

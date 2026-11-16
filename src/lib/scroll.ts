@@ -1,8 +1,9 @@
 // Centralised, layout-shift-aware smooth scrolling for in-page hash navigation.
 //
-// Why this exists: the homepage lazy-loads several below-fold sections behind
-// small placeholders, so a section's final Y position keeps moving while its
-// real content streams in and hydrates. A one-shot `scrollTo({behavior:"smooth"})`
+// Why this exists: the homepage defers several below-fold bands — their client
+// JavaScript is code-split, and `content-visibility` lets the engine hold them
+// at an estimated height until they are approached — so a section's final Y
+// position keeps moving while the page below the fold resolves. A one-shot `scrollTo({behavior:"smooth"})`
 // locks onto a target that is computed against the *collapsed* layout and then
 // gets shoved away — the user lands in the wrong place or the scroll "sticks".
 //
@@ -16,7 +17,8 @@ export const NAVBAR_OFFSET = 90;
 
 const SCROLL_DURATION = 650; // ms
 const ELEMENT_WAIT_TIMEOUT = 3000; // ms — how long to wait for a not-yet-rendered section
-const SETTLE_DURATION = 600; // ms — keep correcting for late layout shifts after arrival
+const SETTLE_DURATION = 600; // ms — quiet period required before giving up
+const SETTLE_CEILING = 3000; // ms — hard cap, however long the page keeps moving
 const SETTLE_THRESHOLD = 2; // px — re-snap only if drift exceeds this
 
 // Monotonic token: incrementing it cancels any in-flight animation, so a second
@@ -143,23 +145,44 @@ function animate(el: HTMLElement, id: string, token: number): void {
   requestAnimationFrame(step);
 }
 
-// After arrival, sections that hydrate above the target can still nudge it.
-// Keep gently re-snapping for a short window unless the user has taken over.
+// After arrival, sections above the target can still change height and push it.
+// Keep gently re-snapping until the page has been still for a while.
+//
+// The window is measured from the last time the document's height *changed*,
+// not from arrival. A fixed window was the bug: below-fold bands are deferred
+// with `content-visibility`, so one can finish rendering — and grow from its
+// estimated height to its real one — a second or more after the scroll ends.
+// A timer started at arrival has already stopped watching by then, which left
+// a deep anchor like `/#faq` sitting about a hundred pixels off target.
+//
+// `SETTLE_CEILING` is the backstop: a page that never stops moving must not
+// keep a scroll handler alive for the rest of the session.
 function runSettle(id: string, token: number): void {
-  const settleStart = performance.now();
+  const start = performance.now();
+  let lastChange = start;
+  let lastHeight = document.documentElement.scrollHeight;
 
   const check = (now: number): void => {
     if (token !== animationToken) return; // superseded by a newer scroll
+
+    const height = document.documentElement.scrollHeight;
+    if (height !== lastHeight) {
+      lastHeight = height;
+      lastChange = now;
+    }
+
     const el = document.getElementById(id);
-    if (!el) {
-      if (now - settleStart < SETTLE_DURATION) requestAnimationFrame(check);
-      return;
+    if (el) {
+      const targetY = targetYFor(el);
+      if (Math.abs(window.scrollY - targetY) > SETTLE_THRESHOLD) {
+        window.scrollTo(0, targetY);
+      }
     }
-    const targetY = targetYFor(el);
-    if (Math.abs(window.scrollY - targetY) > SETTLE_THRESHOLD) {
-      window.scrollTo(0, targetY);
+
+    const quietFor = now - lastChange;
+    if (quietFor < SETTLE_DURATION && now - start < SETTLE_CEILING) {
+      requestAnimationFrame(check);
     }
-    if (now - settleStart < SETTLE_DURATION) requestAnimationFrame(check);
   };
 
   requestAnimationFrame(check);

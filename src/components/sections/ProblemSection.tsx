@@ -20,6 +20,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
 import ScrollBeamDivider from "../ui/ScrollBeamDivider";
+import { useActiveInView } from "@/hooks/useEnvironment";
 import MagneticButton from "@/components/ui/MagneticButton";
 import problemData from "@/data/sections/problem.json";
 
@@ -95,6 +96,19 @@ function ConnectorLines({
 }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [paths, setPaths] = useState<PathDef[]>([]);
+
+  /**
+   * The dashes march along each connector for as long as the diagram is on
+   * screen, and no longer.
+   *
+   * `strokeDashoffset` is the one value here that cannot move to CSS: it is
+   * animated alongside `pathLength`, and `pathLength` is implemented by
+   * writing `stroke-dasharray` and `stroke-dashoffset` itself, so a CSS
+   * animation on the same property would fight the draw-on. Dropping the
+   * repeat when the section is away is the same result by a different route —
+   * the current cycle finishes, and nothing starts another.
+   */
+  const onScreen = useActiveInView(svgWrapRef, "200px");
 
   const buildPaths = useCallback(() => {
     const svg = svgRef.current;
@@ -207,7 +221,7 @@ function ConnectorLines({
             strokeDashoffset: {
               duration: 1.5,
               delay: delay + 0.8,
-              repeat: Infinity,
+              repeat: onScreen ? Infinity : 0,
               ease: "linear",
             },
           }}
@@ -406,14 +420,12 @@ export default function ProblemSection() {
           {/* Filled chip instead of a bare "↓" glyph — a solid arrow reads as a
               direction cue at a glance and keeps its weight at small sizes,
               where a text arrow gets thin and easy to miss. */}
-          <motion.span
+          <span
             aria-hidden
-            animate={{ y: [0, 3, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-            className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-galva-600 to-rose-500 text-white shadow-sm sm:h-7 sm:w-7"
+            className="gv-bob-y flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-galva-600 to-rose-500 text-white shadow-sm sm:h-7 sm:w-7"
           >
             <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={3} />
-          </motion.span>
+          </span>
         </motion.div>
 
         {/* ═══ DIAGRAM CARD ═══ */}
@@ -427,8 +439,9 @@ export default function ProblemSection() {
           {/* Border beam */}
           <div className="absolute inset-0 overflow-hidden rounded-3xl z-0 pointer-events-none">
             <div
-              className="absolute inset-[-100%] animate-[spin_5s_linear_infinite]"
+              className="gv-spin absolute inset-[-100%]"
               style={{
+                ["--gv-dur" as string]: "5s",
                 background:
                   "conic-gradient(from 0deg, transparent 80%, rgba(126,54,232,0.4) 90%, rgba(244,63,94,0.4) 100%)",
               }}
@@ -528,18 +541,16 @@ export default function ProblemSection() {
                         <motion.span
                           key={n}
                           aria-hidden
-                          className="absolute rounded-full bg-rose-400/15"
-                          style={{ inset: -(n + 1) * 10 }}
-                          animate={{
-                            scale: [1, 1 + (n + 1) * 0.18],
-                            opacity: [0.22 - n * 0.06, 0],
-                          }}
-                          transition={{
-                            repeat: Infinity,
-                            duration: 2.6 + n * 0.4,
-                            delay: n * 0.38,
-                            ease: "easeOut",
-                          }}
+                          className="gv-ripple absolute rounded-full bg-rose-400/15"
+                          style={
+                            {
+                              inset: -(n + 1) * 10,
+                              "--gv-scale": 1 + (n + 1) * 0.18,
+                              "--gv-opacity": 0.22 - n * 0.06,
+                              "--gv-dur": `${2.6 + n * 0.4}s`,
+                              "--gv-delay": `${n * 0.38}s`,
+                            } as React.CSSProperties
+                          }
                         />
                       ))}
                       <div
@@ -558,17 +569,9 @@ export default function ProblemSection() {
                               "radial-gradient(circle at 50% 40%, rgba(244,63,94,0.07), transparent 70%)",
                           }}
                         />
-                        <motion.span
-                          animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
-                          transition={{
-                            repeat: Infinity,
-                            duration: 3.8,
-                            ease: "easeInOut",
-                          }}
-                          className="relative z-10 mb-0.5 sm:mb-1 text-[12px] sm:text-[20px]"
-                        >
+                        <span className="gv-wobble relative z-10 mb-0.5 sm:mb-1 text-[12px] sm:text-[20px]">
                           {problemData.chaosPoint.icon}
-                        </motion.span>
+                        </span>
                         <span className="relative z-10 text-[6px] sm:text-[9.5px] font-black tracking-[.08em] sm:tracking-[.2em] text-rose-500">
                           BREAK
                         </span>

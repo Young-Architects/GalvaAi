@@ -24,6 +24,7 @@ import { motion, useInView } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import ScrollBeamDivider from "../ui/ScrollBeamDivider";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useActiveInView, useIsNarrow } from "@/hooks/useEnvironment";
 import solutionData from "@/data/sections/solution.json";
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -543,17 +544,40 @@ function FeaturesSection() {
   const posRef = useRef(0);
   const [isPaused, setIsPaused] = React.useState(false);
 
-  // Auto-scroll: only runs on mobile/tablet (lg breakpoint = 1024px)
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const onScreen = useActiveInView(viewportRef, "200px");
+  const narrow = useIsNarrow();
+
+  /**
+   * Auto-scroll, on narrow viewports only — at `lg` and up the same cards are
+   * a static grid.
+   *
+   * The width test used to live *inside* the frame callback, which meant the
+   * loop itself ran on every device: sixty wake-ups a second on a desktop to
+   * re-check a breakpoint and do nothing. It is a condition for starting the
+   * loop now, not a condition inside it, and the same goes for whether the
+   * carousel is on screen at all.
+   *
+   * `scrollWidth` is read once per start rather than once per frame; it only
+   * changes when the track does, and reading it in the callback forced a
+   * layout on every single frame.
+   */
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !narrow || !onScreen) return;
 
     const SPEED = 0.38; // slow enough to read
+    let half = track.scrollWidth / 2;
+
+    const remeasure = () => {
+      half = track.scrollWidth / 2;
+    };
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(track);
 
     const step = () => {
-      if (!pausedRef.current && window.innerWidth < 1024) {
+      if (!pausedRef.current && half > 0) {
         posRef.current += SPEED;
-        const half = track.scrollWidth / 2;
         if (posRef.current >= half) posRef.current -= half;
         track.style.transform = `translateX(-${posRef.current}px)`;
       }
@@ -562,9 +586,10 @@ function FeaturesSection() {
 
     animRef.current = requestAnimationFrame(step);
     return () => {
+      observer.disconnect();
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
-  }, []);
+  }, [narrow, onScreen]);
 
   const pause = () => {
     pausedRef.current = true;
@@ -603,6 +628,7 @@ function FeaturesSection() {
         </div>
 
         <div
+          ref={viewportRef}
           className="relative overflow-hidden"
           style={{
             maskImage:

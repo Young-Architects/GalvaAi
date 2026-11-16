@@ -20,6 +20,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useActiveInView } from '@/hooks/useEnvironment';
 import {
   Eye,
   Building2,
@@ -666,16 +667,7 @@ function TickerStrip() {
           'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
       }}
     >
-      <motion.div
-        className="flex w-max gap-0"
-        animate={{ x: ['0%', '-50%'] }}
-        transition={{
-          duration: 30,
-          ease: 'linear',
-          repeat: Infinity,
-          repeatType: 'loop',
-        }}
-      >
+      <div className="gv-ticker flex w-max gap-0">
         {items.map((item, i) => (
           <div
             key={i}
@@ -688,7 +680,7 @@ function TickerStrip() {
             {item.text}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -696,25 +688,38 @@ function TickerStrip() {
 /* ============================================================
    MOBILE HORIZONTAL CARD CAROUSEL
 ============================================================ */
-function MobileCardCarousel({ active }: { active: boolean }) {
+const DELAY = 2800;
+
+/**
+ * `onScreen` is deliberately separate from `active`.
+ *
+ * `active` latches: it answers "has this section ever been scrolled to", which
+ * is the right question for a one-shot reveal or a count-up. It is the wrong
+ * question for a carousel, which would otherwise keep advancing a slide every
+ * 2.8s for the rest of the session once the visitor had scrolled past it once.
+ */
+function MobileCardCarousel({
+  active,
+  onScreen,
+}: {
+  active: boolean;
+  onScreen: boolean;
+}) {
   const total = CARDS_DATA.length;
   const [current, setCurrent] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const DELAY = 2800;
+
+  const advancing = onScreen && !userPaused;
 
   const goTo = useCallback(
     (idx: number, fromUser = false) => {
       setCurrent((idx + total) % total);
-      setProgress(0);
       if (fromUser) {
         setUserPaused(true);
         if (pauseTimeoutRef.current) clearTimeout(pauseTimeoutRef.current);
         pauseTimeoutRef.current = setTimeout(() => {
-          setProgress(0);
           setUserPaused(false);
           pauseTimeoutRef.current = null;
         }, 5000);
@@ -730,29 +735,13 @@ function MobileCardCarousel({ active }: { active: boolean }) {
   const goPrev = useCallback(() => goTo(current - 1, true), [current, goTo]);
 
   useEffect(() => {
-    if (userPaused) {
-      if (progressRef.current) clearInterval(progressRef.current);
-      return;
-    }
-    progressRef.current = setInterval(() => {
-      setProgress((p) => {
-        if (p >= 100) return 100;
-        return p + 100 / (DELAY / 28);
-      });
-    }, 28);
-    return () => {
-      if (progressRef.current) clearInterval(progressRef.current);
-    };
-  }, [current, userPaused]);
-
-  useEffect(() => {
     return () => {
       if (pauseTimeoutRef.current) clearTimeout(pauseTimeoutRef.current);
     };
   }, []);
 
   useEffect(() => {
-    if (userPaused) {
+    if (!advancing) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -760,7 +749,7 @@ function MobileCardCarousel({ active }: { active: boolean }) {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [current, userPaused, goNext]);
+  }, [current, advancing, goNext]);
 
   const touchStartX = useRef(0);
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
@@ -803,13 +792,16 @@ function MobileCardCarousel({ active }: { active: boolean }) {
 
       {/* Progress bar */}
       <div className="mt-[14px] h-[3px] rounded-full bg-[rgba(126,54,232,0.12)] overflow-hidden">
-        <motion.div
-          className="h-full rounded-full"
+        {/* `key` restarts the fill on every slide; play-state freezes it when
+            the carousel is paused or off screen. */}
+        <div
+          key={current}
+          className="gv-carousel-progress h-full w-full rounded-full"
           style={{
             background: accent.topLine,
-            width: `${progress}%`,
+            animationPlayState: advancing ? 'running' : 'paused',
+            ['--gv-dur' as string]: `${DELAY}ms`,
           }}
-          transition={{ duration: 0.028, ease: 'linear' }}
         />
       </div>
 
@@ -906,6 +898,7 @@ function MobileCardCarousel({ active }: { active: boolean }) {
 export default function BenefitsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
+  const onScreen = useActiveInView(sectionRef, '200px');
 
   const headerAnim = {
     initial: { opacity: 0, y: 22 },
@@ -1036,7 +1029,7 @@ export default function BenefitsSection() {
 
         {/* ── Horizontal Card Carousel — tablet & mobile only (< lg) ── */}
         <div className="block lg:hidden">
-          <MobileCardCarousel active={isInView} />
+          <MobileCardCarousel active={isInView} onScreen={onScreen} />
         </div>
 
         {/* ── CTA Strip ── */}

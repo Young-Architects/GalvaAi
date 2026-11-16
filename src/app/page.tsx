@@ -20,12 +20,14 @@
  * self-contained and reads its copy from `src/data/sections/<name>.json`.
  */
 import type { Metadata } from "next";
+import type { CSSProperties, ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { pageMetadata } from "@/lib/page-metadata";
 import { videoStructuredData, jsonLd } from "@/lib/structured-data";
 import { absoluteUrl } from "@/lib/site";
 import featuresData from "@/data/sections/features.json";
 import HeroSection from "@/components/sections/HeroSection";
+import AmbientGate from "@/components/layout/AmbientGate";
 
 // Below-fold bands: server-rendered, client JS split into its own chunk.
 const ProblemSection = dynamic(
@@ -123,6 +125,38 @@ const videoSchema = videoStructuredData({
   uploadDate: video.uploadDate,
 });
 
+/**
+ * Wraps one band so the browser can skip rendering it until it is scrolled
+ * near — see `.gv-defer` in `globals.css`.
+ *
+ * `h` and `hLg` are the band's measured height at 390px and at 1440px. They
+ * are what the layout engine uses to size the band *before* it has ever been
+ * rendered, which is the whole scroll height of the page on a cold load and
+ * therefore how accurately a `#section` link lands. They are measurements, so
+ * they go stale: if a band gains or loses a screen of content, re-measure with
+ * `document.getElementById(id).getBoundingClientRect().height` at both widths.
+ * Being out by a couple of hundred pixels costs nothing; being out by a
+ * screenful is visible.
+ */
+function Band({
+  h,
+  hLg,
+  children,
+}: {
+  h: number;
+  hLg: number;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className="gv-defer"
+      style={{ "--gv-h": `${h}px`, "--gv-h-lg": `${hLg}px` } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#0a0318] text-white">
@@ -130,16 +164,37 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(videoSchema) }}
       />
+      <AmbientGate />
       <HeroSection />
-      <ProblemSection />
-      <SolutionSection />
-      <BenefitsSection />
-      <FeaturesVideo />
-      <HowItWorksSection />
-      <LeadMagnetSection />
-      <TestimonialsSection />
-      <WhyGalva />
-      <FaqSection />
+
+      <Band h={1509} hLg={1456}>
+        <ProblemSection />
+      </Band>
+      <Band h={2920} hLg={2032}>
+        <SolutionSection />
+      </Band>
+      <Band h={991} hLg={1371}>
+        <BenefitsSection />
+      </Band>
+      {/* FeaturesVideo renders two sections: the tour and the sector picker. */}
+      <Band h={2931} hLg={2195}>
+        <FeaturesVideo />
+      </Band>
+      <Band h={1351} hLg={878}>
+        <HowItWorksSection />
+      </Band>
+      <Band h={1282} hLg={890}>
+        <LeadMagnetSection />
+      </Band>
+      <Band h={1197} hLg={1187}>
+        <TestimonialsSection />
+      </Band>
+      <Band h={1482} hLg={1610}>
+        <WhyGalva />
+      </Band>
+      <Band h={1597} hLg={1512}>
+        <FaqSection />
+      </Band>
     </main>
   );
 }

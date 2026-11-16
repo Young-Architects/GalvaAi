@@ -1,0 +1,105 @@
+{
+  "snapshot_id": "sha256:2d2d2f7f79e824bf5033c4668ce70f162545bc831d1f20a4a1375f22b36b197f",
+  "format_version": 1,
+  "enola_version": "0.4.21",
+  "extractor_version": "v270",
+  "generated_at": "2026-11-16T15:55:32Z",
+  "duration": "2.3177126s",
+  "repo_path": "C:\\Users\\user\\OneDrive\\Desktop\\galva-ai",
+  "git": {
+    "ref": "main",
+    "commit": "c139c1f748b854fe06a4cd1c4402ef09bfd0cf3d",
+    "dirty": true,
+    "remote": "github.com/dipanapril23/galvaai"
+  },
+  "extractors": [
+    "manifests",
+    "mdintent",
+    "typescript"
+  ],
+  "explainers": [
+    "cycles",
+    "layers",
+    "crossrepo",
+    "coverage",
+    "unused-routes",
+    "domain",
+    "query-loops",
+    "dead-methods",
+    "entry-points",
+    "messaging-coverage",
+    "god-class",
+    "hotspots",
+    "dependency-depth",
+    "exported-surface",
+    "complexity-outliers",
+    "intent",
+    "constraints",
+    "vendored-candidates",
+    "import-closure",
+    "package-metrics",
+    "dead-code",
+    "performance"
+  ],
+  "renderers": [
+    "llm_context"
+  ],
+  "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
+  "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
+  "output_hashes": {
+    "facts.jsonl": "sha256:a90ddb485abadfd51f5e6939fed8d4fe43c8965bbc0b1861a1bd5c40bcd39886",
+    "insights.json": "sha256:de8e2036a4824ddab3a9b26f9c90deb56ac66ee36b55cb3158618d2a7c886be0",
+    "llm_context.md": "sha256:db4cf65541758ed7063493c1653f3bbd64870e3a41aaf3500dae401c6219bf81"
+  },
+  "fact_count": 1591,
+  "insight_count": 75,
+  "quality": {
+    "files_seen": 257,
+    "files_parsed": 170,
+    "files_skipped": 5,
+    "dirs_skipped": 3,
+    "skipped_sample": [
+      ".git/ (glob: **/.git/**)",
+      ".next/ (glob: .next/**)",
+      "node_modules/ (glob: **/node_modules/**)",
+      "public/assets/GALVA.AI-BG.svg (glob: **/public/assets/**)",
+      "public/assets/LandingPage-App.png (glob: **/public/assets/**)",
+      "public/assets/Loader.svg (glob: **/public/assets/**)",
+      "public/assets/Patrik_picture.png (glob: **/public/assets/**)",
+      "public/assets/Signature.png (glob: **/public/assets/**)"
+    ],
+    "parse_errors": 0,
+    "heuristic_insights": 73,
+    "coverage": {
+      "services_total": 0,
+      "coverage_gaps": 0,
+      "unresolved_edges": 0,
+      "extractors_reporting": 1,
+      "extraction_unresolved": 38
+    },
+    "census": {
+      "files_walked": 262,
+      "parsed": 170,
+      "excluded_by_ignore": 5,
+      "excluded_by_kind": 86,
+      "excluded_kinds": {
+        ".css": 1,
+        ".example": 1,
+        ".gitignore": 1,
+        ".json": 70,
+        ".mp4": 1,
+        ".pdf": 1,
+        ".png": 9,
+        ".svg": 1,
+        ".tsbuildinfo": 1
+      },
+      "skipped_with_cause": 1,
+      "top_skip_causes": [
+        {
+          "cause": "claimed by manifests, no facts emitted",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

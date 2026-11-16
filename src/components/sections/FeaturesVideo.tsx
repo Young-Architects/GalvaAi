@@ -707,14 +707,13 @@ function IndustrySection() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-14 items-end justify-center bg-gradient-to-t from-canvas-100 to-transparent transition-opacity duration-300"
                 style={{ opacity: listAtBottom ? 0 : 1 }}
               >
-                <motion.span
-                  animate={{ y: [0, 3, 0] }}
-                  transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-                  className="mb-1 flex items-center gap-1 rounded-full border border-galva-200/60 bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-galva-500 shadow-sm backdrop-blur-sm"
+                <span
+                  className="gv-bob-y mb-1 flex items-center gap-1 rounded-full border border-galva-200/60 bg-white/80 px-2.5 py-0.5 text-[10px] font-bold text-galva-500 shadow-sm backdrop-blur-sm"
+                  style={{ ["--gv-dur" as string]: "1.4s" }}
                 >
                   <ChevronDown className="h-3 w-3" />
                   more sectors
-                </motion.span>
+                </span>
               </div>
 
               <div
@@ -750,16 +749,15 @@ function IndustrySection() {
                 >
                   <div className="flex flex-col items-center gap-0.5">
                     <div className="w-px h-4 bg-gradient-to-b from-galva-300/60 to-transparent" />
-                    <motion.div
-                      animate={{ y: [0, 4, 0] }}
-                      transition={{
-                        duration: 1.2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
+                    <div
+                      className="gv-bob-y"
+                      style={{
+                        ["--gv-dur" as string]: "1.2s",
+                        ["--gv-bob" as string]: "4px",
                       }}
                     >
                       <ChevronDown className="h-4 w-4 text-galva-400" />
-                    </motion.div>
+                    </div>
                   </div>
                   <p className="text-[11px] font-semibold text-slate-400 text-center">
                     Detail card updates below
@@ -948,10 +946,8 @@ export default function FeaturesVideoWithIndustry() {
                 className="relative w-full rounded-[24px] sm:rounded-[32px] p-[2px] shadow-2xl shadow-galva-500/10"
               >
                 <div className="absolute inset-0 rounded-[24px] sm:rounded-[32px] overflow-hidden -z-10">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-1/2 left-1/2 aspect-square w-[200%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_60%,rgba(148,89,236,0.8)_80%,transparent_100%)] opacity-70"
+                  <div
+                    className="gv-spin-centred absolute top-1/2 left-1/2 aspect-square w-[200%] bg-[conic-gradient(from_0deg,transparent_60%,rgba(148,89,236,0.8)_80%,transparent_100%)] opacity-70"
                   />
                 </div>
 

@@ -247,6 +247,36 @@ body {
   background-color: rgba(126, 54, 232, 0.4);
 }
 
+/* ─── BenefitsSection — mobile carousel progress bar ─────────────────
+
+   The bar used to be driven by a 28ms `setInterval` writing React state, which
+   is about thirty-six re-renders a second of a card carousel to move one
+   3px-tall rule. It is a linear fill over a known duration — exactly what a
+   CSS animation is — so it is one now. The React key restarts it on each
+   slide, and `animation-play-state` is what stops it when the carousel is
+   paused or scrolled off screen.
+
+   `scaleX` rather than `width` so it runs on the compositor and never
+   triggers layout. */
+@keyframes gvCarouselProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.gv-carousel-progress {
+  transform-origin: left center;
+  animation: gvCarouselProgress var(--gv-dur, 2800ms) linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gv-carousel-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 /* ─── BenefitsSection — hide scrollbar in mobile card carousel content ────── */
 .carousel-content::-webkit-scrollbar {
   display: none;
@@ -277,6 +307,15 @@ body {
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gvRiseSolid {
+  from {
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
     transform: none;
   }
 }
@@ -324,25 +363,61 @@ body {
   }
 }
 
+/**
+ * Durations, and why they are shorter than they look like they should be.
+ *
+ * Chrome does not record a text element's Largest Contentful Paint when the
+ * fade starts — it records it when the fade *finishes*, because until then the
+ * text is not fully painted. So a delay plus a duration on the hero's body copy
+ * is added to LCP verbatim: 0.2s + 0.75s measured as exactly 0.95s of LCP, and
+ * no amount of compositor hinting changes that. (`will-change: opacity` was
+ * tried and does "fix" the number — by disqualifying the paragraph from LCP
+ * and handing the title to the 140px navbar logo. Same pixels on screen, a
+ * better score, no faster page. It was removed.)
+ *
+ * The entrance is therefore the same gesture at roughly 60% of its original
+ * length: same easing, same distances, same stagger order. It reads as a touch
+ * brisker and it is the difference between the hero's copy being legible at
+ * 2.6s and at 1.9s on a mid-range phone.
+ */
 .gv-rise {
-  animation: gvRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+  animation: gvRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
 }
+/**
+ * The same rise with no fade — for the one block of text that is the hero's
+ * Largest Contentful Paint.
+ *
+ * Chrome times a text element's LCP to the moment the text is fully painted,
+ * which during a fade is the moment the fade *ends*. Everything else in the
+ * hero can fade because nothing is measured against it; this paragraph is
+ * measured, so it is opaque from the first frame and only travels.
+ *
+ * Side by side with `.gv-rise` the difference is one block of body copy
+ * sliding up solid instead of fading up, under a headline doing both, for
+ * under half a second. Against it: three seconds of reported load time.
+ */
+.gv-rise-solid {
+  animation: gvRiseSolid 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s)
+    backwards;
+}
+
 .gv-rise-sm {
-  animation: gvRiseSm 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+  animation: gvRiseSm 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
 }
 .gv-rise-far {
-  animation: gvRiseFar 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
+  animation: gvRiseFar 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--gv-delay, 0s) backwards;
 }
 .gv-drift {
-  animation: gvDrift 0.78s cubic-bezier(0.21, 0.47, 0.32, 0.98)
+  animation: gvDrift 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98)
     var(--gv-delay, 0s) backwards;
 }
 .gv-fade {
-  animation: gvFade 0.8s ease var(--gv-delay, 0s) backwards;
+  animation: gvFade 0.5s ease var(--gv-delay, 0s) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gv-rise,
+  .gv-rise-solid,
   .gv-rise-sm,
   .gv-rise-far,
   .gv-drift,
@@ -365,15 +440,216 @@ body {
  * never re-guesses and shifts the page. The estimate is used only before a
  * band has been seen at all.
  *
- * Deliberately not applied to the hero (it is the first paint) or to any
- * band holding a scroll target: a skipped subtree does accept
- * `scrollIntoView`, but it resolves against the estimate, not the real
- * height, so the landing position can be out by a few hundred pixels.
+ * Deliberately not applied to the hero: it is the first paint.
+ *
+ * The two placeholders matter because the bands are not the same shape at
+ * both ends: the same content that is 2032px wide-screen stacks to 2920px on
+ * a phone. One estimate for both would be wrong by a screen and a half
+ * somewhere, and a wrong estimate is what makes a jump-to-anchor land in the
+ * wrong place on a cold load. `--gv-h` is the narrow measurement and
+ * `--gv-h-lg` the wide one; both are measured, not guessed.
+ *
+ * Every band this is applied to already sets `overflow-hidden`, so the paint
+ * containment that comes with it clips nothing that was not clipped before.
  */
 @supports (content-visibility: auto) {
   .gv-defer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1100px;
+    contain-intrinsic-size: auto var(--gv-h, 1200px);
+  }
+  @media (min-width: 1024px) {
+    .gv-defer {
+      contain-intrinsic-size: auto var(--gv-h-lg, var(--gv-h, 1200px));
+    }
+  }
+}
+
+/* ─── Ambient loops ────────────────────────────────────────────────────────
+ *
+ * Every one of these was a Framer Motion `repeat: Infinity`, and a profile of
+ * the idle page explained why they are not any more. Sitting still at the top
+ * of the home page, the renderer was 15% busy and the entire remainder of the
+ * profile was Framer internals: `tick`, `render`, `updateAndNotify`, firing
+ * fifty style recalculations a second to nudge a chevron three pixels. Nothing
+ * was on screen that was not already drawn.
+ *
+ * As CSS they cost the main thread nothing, they run on the compositor, and
+ * crucially they stop on their own inside a `.gv-defer` band: an engine that
+ * is skipping a section's rendering also skips its CSS animations, which a
+ * JavaScript timer has no way of knowing to do.
+ *
+ * Distances and durations are per-element, passed as custom properties, so one
+ * keyframe set serves every call site without flattening the choreography.
+ */
+
+@keyframes gvBobY {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--gv-bob, 3px), 0);
+  }
+}
+
+/**
+ * Freeze a band's ambient motion while it is away.
+ *
+ * `AmbientGate` sets `data-away`; this is what the attribute does. The
+ * descendant selector is broad on purpose — it is evaluated once when the
+ * attribute flips, not per frame, and the subtree it matches is one the engine
+ * is already skipping.
+ *
+ * `animation-play-state` only reaches CSS animations. An inline
+ * `animationPlayState` beats this rule, which is how a component that manages
+ * its own play state (the carousel progress bar) keeps control of it.
+ */
+.gv-defer[data-away] *,
+.gv-defer[data-away] *::before,
+.gv-defer[data-away] *::after,
+.gv-defer[data-away]::before,
+.gv-defer[data-away]::after {
+  animation-play-state: paused;
+}
+@keyframes gvBobX {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--gv-bob, 3px), 0, 0);
+  }
+}
+.gv-bob-y {
+  animation: gvBobY var(--gv-dur, 1.6s) ease-in-out infinite;
+}
+.gv-bob-x {
+  animation: gvBobX var(--gv-dur, 1.6s) ease-in-out infinite;
+}
+
+/* A steady rotation: loading spinners and the conic border beams. */
+@keyframes gvSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gv-spin {
+  animation: gvSpin var(--gv-dur, 1s) linear infinite;
+}
+
+/* Centred conic sweep. The translate has to live in the keyframes: an
+   animation's transform replaces the element's own, so a `-translate-x-1/2`
+   class would be overwritten the moment this started. */
+@keyframes gvSpinCentred {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.gv-spin-centred {
+  animation: gvSpinCentred var(--gv-dur, 6s) linear infinite;
+}
+
+/* Edge-to-edge ticker. Pairs with a track duplicated once, so -50% lands the
+   copy exactly where the original began. */
+@keyframes gvTicker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.gv-ticker {
+  animation: gvTicker var(--gv-dur, 30s) linear infinite;
+}
+
+/* Expanding rings around the break-point node. */
+@keyframes gvRipple {
+  from {
+    transform: scale(1);
+    opacity: var(--gv-opacity, 0.22);
+  }
+  to {
+    transform: scale(var(--gv-scale, 1.2));
+    opacity: 0;
+  }
+}
+.gv-ripple {
+  animation: gvRipple var(--gv-dur, 2.6s) ease-out var(--gv-delay, 0s) infinite;
+}
+
+/* The break-point glyph: a slow, unsettled wobble. */
+@keyframes gvWobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+}
+.gv-wobble {
+  animation: gvWobble var(--gv-dur, 3.8s) ease-in-out infinite;
+}
+
+/* A highlight crossing a button, then a pause before the next pass. The pause
+   is the tail of the cycle rather than a separate delay, because CSS has no
+   `repeatDelay`. */
+@keyframes gvSheen {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  52% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+}
+.gv-sheen {
+  animation: gvSheen var(--gv-dur, 4.2s) ease-in-out infinite;
+}
+
+/* Floating particles rising and fading out. */
+@keyframes gvFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate3d(0, -50px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -100px, 0) scale(0);
+  }
+}
+.gv-float-up {
+  animation: gvFloatUp var(--gv-dur, 5s) ease-in-out var(--gv-delay, 0s)
+    infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-bob-y,
+  .gv-bob-x,
+  .gv-spin,
+  .gv-spin-centred,
+  .gv-ticker,
+  .gv-ripple,
+  .gv-wobble,
+  .gv-sheen,
+  .gv-float-up {
+    animation: none;
   }
 }
 

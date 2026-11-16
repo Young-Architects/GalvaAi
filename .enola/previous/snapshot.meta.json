@@ -1,0 +1,1405 @@
+{
+  "repo_path": "C:\\Users\\user\\OneDrive\\Desktop\\galva-ai",
+  "repo_label": "galvaai",
+  "generated_at": "2026-11-16T15:55:32Z",
+  "duration": "2.3177126s",
+  "extractors": [
+    "manifests",
+    "mdintent",
+    "typescript"
+  ],
+  "explainers": [
+    "cycles",
+    "layers",
+    "crossrepo",
+    "coverage",
+    "unused-routes",
+    "domain",
+    "query-loops",
+    "dead-methods",
+    "entry-points",
+    "messaging-coverage",
+    "god-class",
+    "hotspots",
+    "dependency-depth",
+    "exported-surface",
+    "complexity-outliers",
+    "intent",
+    "constraints",
+    "vendored-candidates",
+    "import-closure",
+    "package-metrics",
+    "dead-code",
+    "performance"
+  ],
+  "renderers": [
+    "llm_context"
+  ],
+  "file_hashes": [
+    {
+      "path": "public/UI-logo/Personal-pro-subscription-logo.png",
+      "hash": "42687e05c33e1a0bc6a9aea46ba88bcf1d7ab889f1d3e85ad827fdb37ba50683",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/solutions/training-academies/_data/content.ts",
+      "hash": "ecc0542c885371abb84a95de4eaf79def7e95ae39d05daae97735e9438d162dd",
+      "mod_time": "2026-11-13T19:53:45Z"
+    },
+    {
+      "path": "src/components/sections/HeroSection.tsx",
+      "hash": "715a8daec8d459b18cc4b9f93c5e8001aff8ca8b6df431a7f6170e40f19e56c2",
+      "mod_time": "2026-11-16T15:26:49Z"
+    },
+    {
+      "path": "src/content/plans.ts",
+      "hash": "b26f1dd021b9904289d8084d0f1c75024373ed8281fa9485ed034edfbe1bd262",
+      "mod_time": "2026-11-13T18:28:18Z"
+    },
+    {
+      "path": "src/components/sections/AuthForm.tsx",
+      "hash": "6fb96f0255a9a3e2707f8bd7df4e3f4a446610ce607ce2c87baa896eabe31ac1",
+      "mod_time": "2026-11-13T18:35:52Z"
+    },
+    {
+      "path": "src/types/content.ts",
+      "hash": "9bcfa9dc4164de80754fd46f9cd435802a0b946b5ca8c9ee764add8117982bf6",
+      "mod_time": "2026-11-13T19:13:33Z"
+    },
+    {
+      "path": "strapi/content-types/chat-mode.schema.json",
+      "hash": "bdfbf34e7a96530017c73663491aee7c266aed5cc4f5a75a554574fbfd654148",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "strapi/content-types/industry-page.schema.json",
+      "hash": "468cda4fbe8b35489a18198977c28292bd3437820318f756138451fbcf1a667c",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/contact-us/_components/BookingCalendarSection.tsx",
+      "hash": "4e625bf516f8dccd61d5b027d60295aa2cd811c7deb832a16701e9fb60ca5f66",
+      "mod_time": "2026-11-14T16:05:37Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/[slug]/not-found.tsx",
+      "hash": "a8fa1212d00b30762782f9df5bca4c81d913d69d100d74b4f4973effe4aa1b5d",
+      "mod_time": "2026-11-14T15:57:01Z"
+    },
+    {
+      "path": "strapi/components/sections/lead-magnet.json",
+      "hash": "3efb6965e6040d5e2f978de886634632299cabb15402d93c7b507dd960f50c7c",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/legal-clause.json",
+      "hash": "b0a4eaee1219fd8f221499892939bb362e97740aff3582f79626877863b00382",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": ".claude/settings.json",
+      "hash": "b00a56d93a00fd1b9d834342a8b6b03ed1e708b1746b356079b0d034f48fa821",
+      "mod_time": "2026-11-14T17:03:40Z"
+    },
+    {
+      "path": "src/components/ui/GradientButton.tsx",
+      "hash": "34c3a538d89fb263b6a12628030cbb0463b4c3e641925de22ff1d22822bb4928",
+      "mod_time": "2026-11-13T18:31:18Z"
+    },
+    {
+      "path": "src/data/sections/features.json",
+      "hash": "a1b81aa17d9aacdecff75ec37c807092bc0fe0645fd1a87e3613491ffc450e24",
+      "mod_time": "2026-11-13T19:24:56Z"
+    },
+    {
+      "path": "strapi/components/shared/plan-feature.json",
+      "hash": "07fd09394909cb6ea0d4270cfb2d24e90e3d0285c29013abc22ed4eeadd85d2d",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/app/dashboard/page.tsx",
+      "hash": "691fcbc3db1be0e2e6eadf6630a503c111fc606400e66aa2846c249195880bee",
+      "mod_time": "2026-11-13T18:34:54Z"
+    },
+    {
+      "path": "src/app/globals.css",
+      "hash": "c265c060b3744afe20022690560c178784cce7baabaae6d946f409bf8fdb3f7b",
+      "mod_time": "2026-11-16T15:04:09Z"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "hash": "592fd7bb1ed2b67e23598a2aa08dce8a5a245a4a051e60653ec0268e05412ea9",
+      "mod_time": "2026-11-13T19:21:09Z"
+    },
+    {
+      "path": "src/app/legal/cookies/page.tsx",
+      "hash": "2630a69c65fc97e43bbe29e01acd9612b48ac232b41a79d185f9c27f4163d5ae",
+      "mod_time": "2026-11-14T16:10:05Z"
+    },
+    {
+      "path": "src/app/legal/copyright/_data/content.ts",
+      "hash": "fb72fa132ea1d918e7b781b54835048581f1f76202b22c43f259eba56dc41e48",
+      "mod_time": "2026-11-14T16:11:55Z"
+    },
+    {
+      "path": "src/components/ui/BookingEmbed.tsx",
+      "hash": "b7f7896d7870f54a406124bd0bda76f512a73fc7ef78bd516b8234a232296a0e",
+      "mod_time": "2026-11-14T16:02:21Z"
+    },
+    {
+      "path": "src/components/ui/ComingSoonSection.tsx",
+      "hash": "4942ff762a896808fd209c4e69d35ba803367929d5de564071d17645d9f07e16",
+      "mod_time": "2026-11-13T19:20:32Z"
+    },
+    {
+      "path": "strapi/content-types/plan.schema.json",
+      "hash": "49ad6d0969f9efdbe99f7aab383e4d78a153a342a2983ca24e4309e43734ac40",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/components/layout/Footer.tsx",
+      "hash": "35e3f836f14c7f6238fc90d8aa6d01a3f6b0707fe2df384f505a62898436008f",
+      "mod_time": "2026-11-16T14:46:28Z"
+    },
+    {
+      "path": "strapi/components/shared/link.json",
+      "hash": "4037f22aad81572ee386bcc5b0ea2497f706a24dc493dc524b4c964f32aca154",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/resources/blogs/[slug]/page.tsx",
+      "hash": "e4f26df11891046fa1db6c1870d2a4bd589576f3f836cfb98e7b2c7fdbf68721",
+      "mod_time": "2026-11-14T15:58:50Z"
+    },
+    {
+      "path": "src/lib/cms/client.ts",
+      "hash": "d81dea0003503fb0389d7a9c6e1942bde604dcfd596a7ad1c05611c39d5b347e",
+      "mod_time": "2026-11-13T18:30:20Z"
+    },
+    {
+      "path": "strapi/components/sections/why-galva.json",
+      "hash": "f234ca3b684e85a337b2fe61bfcad5a785b1d5f5508bff048321bf27cb0f8fb0",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/home-page.schema.json",
+      "hash": "257f4acd7e0ab96aa9497ce7617c2702695d7cfebd53c7b556f34d568d37f3a9",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/legal/cookies/_data/content.ts",
+      "hash": "0b3a96711066c7bab7f1028ce10814ae39afe081b6365d770e9fad818dacd4cb",
+      "mod_time": "2026-11-14T16:09:58Z"
+    },
+    {
+      "path": "src/data/sections/faq.json",
+      "hash": "db1b00dbbc1dc0acf24138f7133f0b94a364012785837f8befe8098b3beaef66",
+      "mod_time": "2026-11-13T19:26:24Z"
+    },
+    {
+      "path": "src/lib/cms/adapter.ts",
+      "hash": "1d22125b15b54717f8570786b75b7776cd89fe80b62940342dd0cea4b8f8dabd",
+      "mod_time": "2026-11-13T18:30:02Z"
+    },
+    {
+      "path": "src/lib/scroll.ts",
+      "hash": "5d8142ba01c55d996ffce90179e589c8e67e4ad1cc42742d96df6424be043554",
+      "mod_time": "2026-11-16T15:21:39Z"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "hash": "f0ffb53bba9cd14a302f6b06e32f8225086d4173b3c2f48bbd2854c6f1b67dea",
+      "mod_time": "2026-11-13T18:25:42Z"
+    },
+    {
+      "path": "src/app/pricing/_components/PricingFinalCtaSection.tsx",
+      "hash": "ebc32efe66623cae61ac07f152892c5795710b64c5b3c56a30f4e0ce3c62efc5",
+      "mod_time": "2026-11-13T19:48:51Z"
+    },
+    {
+      "path": "src/app/resources/blogs/page.tsx",
+      "hash": "352ca05d7e2babc4af3a418b2502d761052dcb3d4132fe884fa290994c7582d2",
+      "mod_time": "2026-11-14T15:58:39Z"
+    },
+    {
+      "path": "src/components/resources/FeaturedResource.tsx",
+      "hash": "1671c300a7a65e44544156ab39c25f87f4948d30fe6ba3b62c2e6f77547e1b1a",
+      "mod_time": "2026-11-14T15:50:09Z"
+    },
+    {
+      "path": "src/components/ui/MagneticButton.tsx",
+      "hash": "a9553d645ee3bde892a16d889489fedbc1a8f22df8366aa517eda8ccc40298dc",
+      "mod_time": "2026-11-13T19:19:46Z"
+    },
+    {
+      "path": "src/content/auth.ts",
+      "hash": "85c8529fb5b27c6e4496d1fa961ea0fa0b013c25a03f1c34d9e6179cb005a5b1",
+      "mod_time": "2026-11-13T18:29:47Z"
+    },
+    {
+      "path": "src/app/pricing/_components/PricingHeroSection.tsx",
+      "hash": "e59dd186eb351e6e8fa7c9e07d19bf14c948bea5fe79f84b6a554a1a2d772f9d",
+      "mod_time": "2026-11-13T19:47:29Z"
+    },
+    {
+      "path": "src/app/pricing/_components/PricingPlansSection.tsx",
+      "hash": "4a57f2e0a0f8536b2028f626f336496077a9056f51b73da9246a76e20854ded0",
+      "mod_time": "2026-11-16T15:31:02Z"
+    },
+    {
+      "path": "src/app/profile/page.tsx",
+      "hash": "35cafd85ace0b52e74166f4ea6b51fb3d98aeb0056f0d559396e2d6101244e27",
+      "mod_time": "2026-11-13T18:36:20Z"
+    },
+    {
+      "path": "src/components/layout/AmbientGate.tsx",
+      "hash": "2fcfc5c278d2d0775760f5c62b2b058c9705f198ce7682f21042ac8a679b58a8",
+      "mod_time": "2026-11-16T15:01:55Z"
+    },
+    {
+      "path": "src/data/navigation.json",
+      "hash": "06648610a21647a6611f3b6972d337592a2641d4d06cf40f309ec6bc5c2f76f6",
+      "mod_time": "2026-11-14T16:22:14Z"
+    },
+    {
+      "path": ".gitignore",
+      "hash": "52989056ddd5395dc52577ef5b360cdbb823421c9e28de16f631aa6f5ee2a1e7",
+      "mod_time": "2026-11-13T18:25:33Z"
+    },
+    {
+      "path": "src/app/solutions/surface-finishing/page.tsx",
+      "hash": "8f3dd4e2990c6138358baf8cdaaab461a9fd9ed5c67f9b7ec65b649d489c79ff",
+      "mod_time": "2026-11-13T19:53:17Z"
+    },
+    {
+      "path": "src/types/resource.ts",
+      "hash": "a9d4375265392cb911b822335e95e72c129274e0a1b98f81016b30cf68800d6b",
+      "mod_time": "2026-11-13T19:13:44Z"
+    },
+    {
+      "path": "src/app/contact-sales/page.tsx",
+      "hash": "30818b7a79119f10efbf17d2397cf1c6961daa3d2d429b0adf79c815ad89a281",
+      "mod_time": "2026-11-14T16:03:08Z"
+    },
+    {
+      "path": "strapi/components/sections/card-grid.json",
+      "hash": "fb299ed7b7570508b519d04a75fb21fa8d3b4edcec0917d915df4edb8d75209f",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "strapi/content-types/subscription-page.schema.json",
+      "hash": "114921bd3acc9f918f3a0adc70c1385b45ed1fcbbf07d436ecd61ec86b65365c",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "next-env.d.ts",
+      "hash": "4e4da12aa061aac172fb1bcb48e9b6e4b293080d2f494327925fdba8f39632ac",
+      "mod_time": "2026-11-14T19:09:27Z"
+    },
+    {
+      "path": "public/UI-logo/Chat-AI.png",
+      "hash": "1ec002d818024af1fe33b49e6a2967a07cdb6ebc93e52c30538ddc09809928fb",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "public/UI-logo/Personal-subscription-logo.png",
+      "hash": "653efb0bb6c0758941067fe569e38b701ffd36bb97789bf18fd205a5a1c3418c",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/auth/page.tsx",
+      "hash": "ad7f1b87a175cc7a729f5352a49f0923219e587405696600200ece799914fd1f",
+      "mod_time": "2026-11-13T18:36:10Z"
+    },
+    {
+      "path": "src/components/sections/CardGrid.tsx",
+      "hash": "292a97d8c161b01ae43bd4db6af0d011108f720c4f8f3707f4c9ed5c8290fb09",
+      "mod_time": "2026-11-13T18:33:08Z"
+    },
+    {
+      "path": "src/hooks/useEnvironment.ts",
+      "hash": "0b91970638997615712786c738475d2c9596f4d5613fe849da1c7e2de4c6a91d",
+      "mod_time": "2026-11-16T14:50:08Z"
+    },
+    {
+      "path": "strapi/README.md",
+      "hash": "33e46bb64e6bde1d05d17405328bc6520eacdc13a916d051a0471fb98af3550a",
+      "mod_time": "2026-11-14T17:07:11Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/[slug]/not-found.tsx",
+      "hash": "dbe8081e1af255b7e5fc78a94a1fa7c7bfa4cffb14b5c2704800e8c74e90d929",
+      "mod_time": "2026-11-14T15:55:00Z"
+    },
+    {
+      "path": "strapi/components/sections/founder-story.json",
+      "hash": "4cff7c0524e6332d5a728b80cc9cc39aacff3fa59db6a938e8945c5eee2025ca",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/app/pricing/page.tsx",
+      "hash": "46c941b44501353863de805339120a6cc1fbfcfc7efde87691fbac2d46913d6d",
+      "mod_time": "2026-11-13T19:49:05Z"
+    },
+    {
+      "path": "src/content/site.ts",
+      "hash": "75e45fbba99e49ddbd49ee7ea388dfdffe10633818f5fd7eb8c2a290fbc9271f",
+      "mod_time": "2026-11-13T18:27:36Z"
+    },
+    {
+      "path": "src/app/go/[target]/route.ts",
+      "hash": "72d8fabbdf5e294e9d0f005027fe59bbd1ff8ec8e5020c688bdff4e1af0ee95c",
+      "mod_time": "2026-11-13T19:21:22Z"
+    },
+    {
+      "path": "src/components/sections/FeaturesVideo.tsx",
+      "hash": "b2abad679154f92fa1acdc4c0aec36d1af87e616b9ca2ad321d35a3da3be4c9c",
+      "mod_time": "2026-11-16T14:56:51Z"
+    },
+    {
+      "path": "src/app/solutions/_components/IndustryPage.tsx",
+      "hash": "d8228dd2e09d1591fa93dccf6d00af5f5a3bd21c298fe0aa4dd098c7d79a175a",
+      "mod_time": "2026-11-16T15:31:02Z"
+    },
+    {
+      "path": "src/components/sections/ChatShell.tsx",
+      "hash": "44a1598ef277a7898d01140226b354763389ff1130edc39c3717bc92866eefab",
+      "mod_time": "2026-11-13T18:37:02Z"
+    },
+    {
+      "path": "src/app/book-a-demo/thank-you/page.tsx",
+      "hash": "5a7620bf1035d16b09fd2cec3cb6a87c91635003da91679e7fe8247e59fbf2d6",
+      "mod_time": "2026-11-14T16:04:57Z"
+    },
+    {
+      "path": "src/app/contact-sales/_data/content.ts",
+      "hash": "686ab582b734ab61216465791a714b67f04dcae0bef286f74110c7100d8069cb",
+      "mod_time": "2026-11-14T16:02:32Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/layout.tsx",
+      "hash": "5bd786be16522ffa0be5daac669d7f6366ea44df38f29011fdb0cb9cd18875f2",
+      "mod_time": "2026-11-14T15:56:33Z"
+    },
+    {
+      "path": "src/app/solutions/_data/content.ts",
+      "hash": "c9c534aaf4766e05ef3d4510f848e30af1c46a64e3b5f03b2c57640fed020f64",
+      "mod_time": "2026-11-13T19:54:16Z"
+    },
+    {
+      "path": "strapi/content-types/pricing-page.schema.json",
+      "hash": "6f037e40ab94eef2e4ff2a59e5ea488e54378530b67fa5a0129c4de5531feac5",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "public/Video/LandingPageVideo.mp4",
+      "hash": "50f6e9f146ca1c0b0886060429f068a05718ea57aaf561b068edf4db869059f2",
+      "mod_time": "2026-11-13T18:25:16Z"
+    },
+    {
+      "path": "src/app/legal/terms/_data/content.ts",
+      "hash": "db977547eb20041519a0a1aa1ceac351bba1a10a6b90f3cd1b4e3c4045ec550a",
+      "mod_time": "2026-11-14T16:08:28Z"
+    },
+    {
+      "path": "src/app/solutions/electroplating-job-shops/_data/content.ts",
+      "hash": "66f548993931e5657d83d4a1a13b06c4b37e233accf4df0f1e356a2c18a95fb5",
+      "mod_time": "2026-11-13T19:52:37Z"
+    },
+    {
+      "path": "src/components/providers/ThemeProvider.tsx",
+      "hash": "42d726ee045588d85082931d59c8bf281fa4cf869216140304fa50f51e5c4065",
+      "mod_time": "2026-11-13T18:40:16Z"
+    },
+    {
+      "path": "src/components/resources/ResourceCard.tsx",
+      "hash": "491d5b92ba3fe516f8cc2be083c110397a1a1d75707f18f42e688dd60af71b41",
+      "mod_time": "2026-11-14T15:49:53Z"
+    },
+    {
+      "path": "src/data/sections/why-galva.json",
+      "hash": "fc5e6bec34af3586128fb35ba160e0c9b2554699a77186fd8ea20e6b02e8a879",
+      "mod_time": "2026-11-13T19:26:01Z"
+    },
+    {
+      "path": "public/downloads/galva-ai-electroplating-knowledge-guide.pdf",
+      "hash": "fefb013ae8ccd20ad0633615c86b9da664d8f25f9dff88100b23ad239b58ee7e",
+      "mod_time": "2026-11-14T16:14:24Z"
+    },
+    {
+      "path": "src/app/contact-us/page.tsx",
+      "hash": "6b049bf6653f2805321d70f0c0b587483eee7e9ee5e479d10da71c90e259bd17",
+      "mod_time": "2026-11-14T16:06:00Z"
+    },
+    {
+      "path": "src/app/solutions/page.tsx",
+      "hash": "cee87388762fc47cff679e4f31441563c17048726861ac59cdcc30fc7fcf50f9",
+      "mod_time": "2026-11-14T09:43:27Z"
+    },
+    {
+      "path": "src/components/sections/FaqSection.tsx",
+      "hash": "182cce17634247c2df50d243d1a90948de7bfe61aeb868d51442047d0919f0ff",
+      "mod_time": "2026-11-13T19:42:20Z"
+    },
+    {
+      "path": "src/components/sections/WhyGalva.tsx",
+      "hash": "48782b677d0697d04d0d2fed59cdde345d08fc6014ad0ea88b52b99970ae0858",
+      "mod_time": "2026-11-16T14:49:24Z"
+    },
+    {
+      "path": "src/lib/resource-library.ts",
+      "hash": "9ae5fe26f0e884cfccfc673eb028c789a8dc26855980749bc30b63450e9add50",
+      "mod_time": "2026-11-14T16:35:29Z"
+    },
+    {
+      "path": "tsconfig.tsbuildinfo",
+      "hash": "97f79d19d895a3673cfff655639ea9e4b6de7a18342996cd1af0e48405c081f8",
+      "mod_time": "2026-11-16T15:31:07Z"
+    },
+    {
+      "path": "public/UI-logo/AI-assistant.png",
+      "hash": "814e41679a4d22daaf013455f6013391f5bcc8b58e531980d2497ed37b1f3d77",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/pricing/_data/content.ts",
+      "hash": "e1a0f48049865a02a9e2322d412ad438467db49808e85e18f09d74c8a713613e",
+      "mod_time": "2026-11-13T19:47:10Z"
+    },
+    {
+      "path": "src/components/sections/LeadMagnetSection.tsx",
+      "hash": "6292a0a260ac12ea0722adf2c381d5f68a1079890ed3043cc8f4bf9c11f79041",
+      "mod_time": "2026-11-16T14:57:42Z"
+    },
+    {
+      "path": "src/components/sections/LegalDocument.tsx",
+      "hash": "b1a1212dcab6a7d11b09396f5587ac22db8792bc2c5ca439f5b3b747658c7f55",
+      "mod_time": "2026-11-13T18:35:03Z"
+    },
+    {
+      "path": "src/components/ui/ComingSoon.tsx",
+      "hash": "9327005bbd229f4bb8add5bb19c34bb831525dd106ba2d5733867d239c6a51b8",
+      "mod_time": "2026-11-13T19:20:17Z"
+    },
+    {
+      "path": "src/app/legal/_data/company.ts",
+      "hash": "33f40fcae585c915e0d0e047f676260474173197ee322ed1c208adafad027232",
+      "mod_time": "2026-11-14T16:06:45Z"
+    },
+    {
+      "path": "src/app/legal/terms/page.tsx",
+      "hash": "2eb3c3e5a0a000f910f762231ba09c8381d890406fd5599d625b93b7225df377",
+      "mod_time": "2026-11-14T16:08:36Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/[slug]/page.tsx",
+      "hash": "666167289ca7e8a8fcfbbce0b385334a72054e65f427f2e544cc0416df5f7a16",
+      "mod_time": "2026-11-14T15:56:53Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/_data/content.ts",
+      "hash": "e03c3358d10a6706fa3245fc4ebf156f50f57899d102cce64dd53fc9347c0301",
+      "mod_time": "2026-11-14T15:54:24Z"
+    },
+    {
+      "path": "src/components/resources/ResourceArticle.tsx",
+      "hash": "11d18224246aeee1995b7714efb0e630463e0f3c8f7a99649d3bd4d604322685",
+      "mod_time": "2026-11-14T15:52:39Z"
+    },
+    {
+      "path": "next.config.ts",
+      "hash": "0cc0a4889945b5b28924c4f0bcd5b2537c78f2210b21fb3d2d02eb47b2742e29",
+      "mod_time": "2026-11-14T17:07:25Z"
+    },
+    {
+      "path": "src/components/sections/IntroCta.tsx",
+      "hash": "e15b8126da77236f5f2f615dfbede72ce05cdec83892d945b772ed2e13422f17",
+      "mod_time": "2026-11-13T18:33:00Z"
+    },
+    {
+      "path": "strapi/components/shared/assistant-turn.json",
+      "hash": "06d1715b972766eaeaa4c96575aa0145cade6e7dbe47201bf2e1e1e0cbc84b5e",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/resources/faqs/page.tsx",
+      "hash": "d4b71a0f73ce10442d47d44c737792aec9a04cc54ee32c33a85d34c0b952a08f",
+      "mod_time": "2026-11-14T15:59:47Z"
+    },
+    {
+      "path": "strapi/components/sections/benefits.json",
+      "hash": "106121716edf3f29438af4c390c4ecdde5a4c380a8bf8c8fb9d4e4db3670d893",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/sections/problem.json",
+      "hash": "72d75e031ee47667e15eb0c8a568bc48b67ae93044a246b1635f12e46ae306e2",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/contact-us/_data/content.ts",
+      "hash": "c4040a27afd3c98ebf8027b2d41fe1a8c482bc33da01b44a722282e90b4a661c",
+      "mod_time": "2026-11-14T16:05:14Z"
+    },
+    {
+      "path": "src/app/legal/acceptable-use/_data/content.ts",
+      "hash": "53d1550329fd285806b53f1efe28078361e9b0b3f55eaa1ef75c86f30a9d7653",
+      "mod_time": "2026-11-14T16:10:36Z"
+    },
+    {
+      "path": "src/app/legal/copyright/page.tsx",
+      "hash": "afd7c27ba09efd5a1ae702b7eedc48ed105b7115bd3fc0119c6908dbcc4caa41",
+      "mod_time": "2026-11-14T16:12:02Z"
+    },
+    {
+      "path": "src/components/sections/FounderStory.tsx",
+      "hash": "16c9a6f241ad88efa71988762188095f870ed57294259235d5c6f073e89c4f26",
+      "mod_time": "2026-11-13T18:33:42Z"
+    },
+    {
+      "path": "src/app/legal/privacy/_data/content.ts",
+      "hash": "ceeca51c6abb699ad39fbdfda64ccca22038fc93d926ba420b0b5233273513fe",
+      "mod_time": "2026-11-14T16:09:22Z"
+    },
+    {
+      "path": "src/content/home.ts",
+      "hash": "29e2f6fec59c33943c19227ebccefaae1235baba915c7563f535c7a38862590c",
+      "mod_time": "2026-11-13T18:28:03Z"
+    },
+    {
+      "path": "src/data/sections/testimonials.json",
+      "hash": "8d20071a066655c31f39e89b15e50801f87fb8aa852c482a1b0c4dd17cdc3ea8",
+      "mod_time": "2026-11-13T19:25:41Z"
+    },
+    {
+      "path": "strapi/components/shared/footer-column.json",
+      "hash": "76b85515bca5fbe7ab6a09c3b73ad11f7c6fa108f6b2872f93922b4906361212",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "public/UI-logo/Chat-user.png",
+      "hash": "e7fe177ad1461a4bd554d88250269c912c4f33776706183f334d90304b38e775",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/about/page.tsx",
+      "hash": "1ad700049913cf285fcd6fcf5764304b6b4e8f01cfe36e1985c9741bcf5a0872",
+      "mod_time": "2026-11-13T19:46:24Z"
+    },
+    {
+      "path": "src/components/sections/CapabilityReveal.tsx",
+      "hash": "da80e728563a04d7f378cd0c184f8911336e29155c646bb949a2b7c92b17da06",
+      "mod_time": "2026-11-13T18:33:21Z"
+    },
+    {
+      "path": "strapi/components/shared/billing-option.json",
+      "hash": "6e8b14202316771dbaa2bd7e05c03ad0ef6088b06897cdf2e50c72a199aa3335",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "tsconfig.json",
+      "hash": "f70b288c3af6635001481b32d8f9d12df250fd446d0943b6ed31294cdafd9428",
+      "mod_time": "2026-11-13T18:38:54Z"
+    },
+    {
+      "path": "src/app/subscription/page.tsx",
+      "hash": "5df86291013e12df1b896f3fb61a97696f90b9e573633cf55ac13cd7f1067520",
+      "mod_time": "2026-11-13T18:34:46Z"
+    },
+    {
+      "path": "src/components/resources/ResourceHero.tsx",
+      "hash": "5302340db0a39f955623ca9cbcf601c8513d418ffcead5ae524bbe35e0738f69",
+      "mod_time": "2026-11-14T15:49:34Z"
+    },
+    {
+      "path": "src/lib/page-metadata.ts",
+      "hash": "f136b69b7ec028af824305c1faa728dab7d020bf89ca06375283d9a22d89a6de",
+      "mod_time": "2026-11-13T19:12:22Z"
+    },
+    {
+      "path": "strapi/components/shared/reveal-card.json",
+      "hash": "ee8243409b0f79852922db9fe526a9e59369caf38a6b8b74707339a04f895795",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/app/about/_data/content.ts",
+      "hash": "6604ae74cbc89d8880ed6655006804b6b3160a9aa0b5d449b2bed341475709f1",
+      "mod_time": "2026-11-13T19:45:37Z"
+    },
+    {
+      "path": "src/app/legal/_components/LegalPage.tsx",
+      "hash": "3cfc381cdce49ad16a74b19955556656ce142781d263030261b1831e70f2ef11",
+      "mod_time": "2026-11-14T16:07:28Z"
+    },
+    {
+      "path": "src/app/solutions/_components/SolutionsHub.tsx",
+      "hash": "eff2f6c7516eb182415c95f93d9d8d1afcc3d604732df5faefdc2fbfefe76bd8",
+      "mod_time": "2026-11-16T15:31:02Z"
+    },
+    {
+      "path": "src/components/sections/BenefitsSection.tsx",
+      "hash": "f55802465fdfd42000dca697559eaa769d2a921eacd8d0bf67c2eab9b0945b1d",
+      "mod_time": "2026-11-16T14:56:57Z"
+    },
+    {
+      "path": "src/app/resources/page.tsx",
+      "hash": "14e1db72b033812bb02b719654468a071c49aab23882905efc03063acc94d232",
+      "mod_time": "2026-11-14T15:59:41Z"
+    },
+    {
+      "path": "strapi/components/sections/testimonials.json",
+      "hash": "f08164144983e61b16bd4391e2c88eecbd4bdb7532a32c0190dd18cb4d5fc1ed",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/legal/_components/LegalDocumentPage.tsx",
+      "hash": "edf5b7ad6beb88c3a8972ef18a73e029c4f13b1688f3fd1f9a7d2bbed10b4d2b",
+      "mod_time": "2026-11-14T16:07:38Z"
+    },
+    {
+      "path": "strapi/components/shared/nav-column.json",
+      "hash": "89252d043cacda12097eef9034a6ef07a8e51a64a298e542dd281fef6f7d7532",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/social.json",
+      "hash": "080e38181adb006b11c042cac7c8d08d6bbf9b9fe72a03c123afaa485ca65eec",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/_data/content.ts",
+      "hash": "9b6d9eb7ba78b9175390f74c04b9fb3f09667989f1ecf230550d695c25dd38f0",
+      "mod_time": "2026-11-14T15:56:23Z"
+    },
+    {
+      "path": "src/components/layout/Navbar.tsx",
+      "hash": "b9cebe7fba525cecc72ae92096565d35f88fcf4b28f8497b7e77f7ea5f8a112c",
+      "mod_time": "2026-11-14T19:22:12Z"
+    },
+    {
+      "path": "src/components/ui/GlassCard.tsx",
+      "hash": "11acff8691c9af4ac33d1119460b099249ea766b13a629feee1cb65d064bbf82",
+      "mod_time": "2026-11-13T18:31:30Z"
+    },
+    {
+      "path": "src/components/ui/PricingModal.tsx",
+      "hash": "c52b05243e0c0b87f942f6347c6350fe03cf2060a7197241bad2b047e6ba14aa",
+      "mod_time": "2026-11-13T18:34:29Z"
+    },
+    {
+      "path": "src/lib/cms/adapters/local.ts",
+      "hash": "2db04a00b4cecba049a7ac9d567462acfd0036f0982ee7c51ba8273cb51f3854",
+      "mod_time": "2026-11-13T18:29:55Z"
+    },
+    {
+      "path": "strapi/components/shared/nav-item.json",
+      "hash": "cf2de866d7bf124d5387897bf0414d4efc70fdeea8785f2e47d7f681debbbe36",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/book-a-demo/_data/content.ts",
+      "hash": "63ddc820a52d5ee7b634c790807a4326c3b721d1d046aca067320cdbcfb4f7e1",
+      "mod_time": "2026-11-14T16:03:24Z"
+    },
+    {
+      "path": "src/app/solutions/electroplating-job-shops/page.tsx",
+      "hash": "32936ea679c58be1aa83d042f2e17b53ab9d8a74d4728cc8132b31f31603a9fa",
+      "mod_time": "2026-11-13T19:52:43Z"
+    },
+    {
+      "path": "strapi/components/shared/auth-mode.json",
+      "hash": "4afc709e3e6b0ea1af4569b152e252e804a550d99528d7f490a5f0e620d8b067",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/components/sections/HowItWorksSection.tsx",
+      "hash": "3dc0ff1bbee7e971df46fb939b6176682695063f4ac9826d8f1f48e9ad019edb",
+      "mod_time": "2026-11-16T14:56:51Z"
+    },
+    {
+      "path": "strapi/components/shared/cta.json",
+      "hash": "f80d6fcffbfa0cfae0f7d9093d1a896a7d168cfabfd39ac4e63791c13c4e96c5",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/pricing/_components/PricingFaqSection.tsx",
+      "hash": "a520191021099d7e954e1839bf1cc0f9e07d812d1ccac1c0538181ec77d96f36",
+      "mod_time": "2026-11-13T19:48:37Z"
+    },
+    {
+      "path": "src/data/footer.json",
+      "hash": "0222c8e89f840e5f64c95029b80c2fe94222d7e0fdc6a415382831118e0ee958",
+      "mod_time": "2026-11-14T16:22:14Z"
+    },
+    {
+      "path": "strapi/components/sections/how-it-works.json",
+      "hash": "3ad17167c6aee350611df915fd4f7caf5086b96cee33ab694c782a1abb038d60",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/sections/product-tour.json",
+      "hash": "d67bc806384b190b02e1326c0e00a83f74896dc9535b34cf971991c4fbe822dc",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/seo.json",
+      "hash": "0171dce83eebdf0641440104b8928edf3d0083a8e857c43f26c03696b2772c34",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/legal-page.schema.json",
+      "hash": "0bec2e377b52edf1c617ac580c4ed2b125b170d332e70e2f3cef23c1c96fee70",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "public/Logo/GALVA.AI-logo-black.png",
+      "hash": "b11f059010088affa24e0d6ca674d79bf722de3d13d48a1545ba0160c505d33f",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/legal/_data/types.ts",
+      "hash": "a1def513e55b3a2b333b229b83e6ebf66b5f4ecdcf822f9e7330c835dbc762dc",
+      "mod_time": "2026-11-14T16:06:22Z"
+    },
+    {
+      "path": "src/app/solutions/_components/IndustryRoute.tsx",
+      "hash": "7909d2625b551d44023b722307339b9c9b8fa4bb9178dc540c3bbd0cd4ba0da5",
+      "mod_time": "2026-11-13T19:51:40Z"
+    },
+    {
+      "path": "src/lib/site.ts",
+      "hash": "4a53746a53fe61ed2f14229682f6dd2b979a10df7a64963134702884b7970d3f",
+      "mod_time": "2026-11-13T19:11:42Z"
+    },
+    {
+      "path": "strapi/components/shared/plan.json",
+      "hash": "66851b81fabfaa01b015b7081dec5caec4946ad20b42cc22c4a94cd33379ba05",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/stat.json",
+      "hash": "77725d7ca3a21c8e081d84dba2b941821dc4e8977891f32d16360f69a49564aa",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/about-page.schema.json",
+      "hash": "2778f6eda0352b228913592fa33b9976355992894aa493f34ac04f55795585c3",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/resource.schema.json",
+      "hash": "efbc0f4b5267d7b96e032b07cc617778302508dded1c685acbdedb7c69cb1a22",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/sections/faq.json",
+      "hash": "947a6e947a2cbea50ac728b42852245d788ee7b6a2667e7d82b38d5fee49fa1a",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/contact.json",
+      "hash": "c0cc2cb3d15bb0641f84ccf21e98debabf9e5194915eaaf2947f122583916354",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "package.json",
+      "hash": "6757350236fbc14bbb22fb287af8f7b5b7f47cdddbdc8efac785a0cc3edf8bd0",
+      "mod_time": "2026-11-13T19:05:59Z"
+    },
+    {
+      "path": "src/components/layout/Backdrop.tsx",
+      "hash": "cc1e141b0837cc94c0a873a067362221f949cbc18439a35de5e6f4800fd6350e",
+      "mod_time": "2026-11-13T18:31:49Z"
+    },
+    {
+      "path": ".env.example",
+      "hash": "b06258e51bcd16eb2a8b13a7370d1c2a6f92c007696e40424816f3953f22fbc7",
+      "mod_time": "2026-11-14T17:07:43Z"
+    },
+    {
+      "path": "strapi/components/sections/hero.json",
+      "hash": "11072d3818b9453102d6c4b7992d26c067647ab3189508c4361d59381a89c763",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/footer.schema.json",
+      "hash": "0d31c37eeac127667dd44d6321d82450a8e1608d6e4f9e5d7d75f43e963de962",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/content-types/navigation.schema.json",
+      "hash": "f3b99503cfe9107418fc674479ce0b9eebf5007ed6bffc2855517fc74c8a91a2",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/book-a-demo/thank-you/_components/ThankYouSection.tsx",
+      "hash": "6f7c3600bef11a4b4a2ec4dac451a94d65e008812fe6a7f7fc0dc6d16d4e1aa5",
+      "mod_time": "2026-11-14T16:04:50Z"
+    },
+    {
+      "path": "src/app/contact-us/_components/CalendarDetailsSection.tsx",
+      "hash": "ae1c943a2228436306bee52f51bbaf16258a2d4e22cb58d87ab10aead7403cb2",
+      "mod_time": "2026-11-14T16:05:49Z"
+    },
+    {
+      "path": "src/app/resources/blogs/_data/content.ts",
+      "hash": "28c8494454cb0613336f8ef554a0039bc2f2a693315c00716d7d591113db4ae7",
+      "mod_time": "2026-11-14T15:58:25Z"
+    },
+    {
+      "path": "strapi/components/shared/legal-section.json",
+      "hash": "ec5e2a33591d2a7dac68f73f300998bf4ff1bb411015b312674bdc04ff927e6e",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/legal/disclaimer/_data/content.ts",
+      "hash": "8477d761d3822d57e6d03a7a74afb24c0c8af9635de141f03fcc3b11e347f173",
+      "mod_time": "2026-11-14T16:11:17Z"
+    },
+    {
+      "path": "src/lib/structured-data.ts",
+      "hash": "aeb11e6b035db1320f7b9cae4c87f0ec093643e462ee521d67ac189cc717dcc3",
+      "mod_time": "2026-11-13T19:13:16Z"
+    },
+    {
+      "path": "strapi/content-types/site-settings.schema.json",
+      "hash": "78c7753fa8961fab82dde6d11d5e5a07938afd6fca1ba224fb1c97af512f678c",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "README.md",
+      "hash": "41ebfa5fdd6c93832b190f9fc5c5e329107f3eeb321eb5575e11e4cf1833e4c1",
+      "mod_time": "2026-11-16T15:53:55Z"
+    },
+    {
+      "path": "src/components/resources/ShareLinks.tsx",
+      "hash": "5c0a396d4a8e71b4d8aafcdbc92f6dfa1aabd5bf783dc713e311601a369c7d7e",
+      "mod_time": "2026-11-14T15:51:50Z"
+    },
+    {
+      "path": "src/data/sections/solution.json",
+      "hash": "52c6e77be9f6bf03088867809e036f7c2776a45c3616ad93013fbef2738740ea",
+      "mod_time": "2026-11-13T19:23:54Z"
+    },
+    {
+      "path": "src/app/manifest.ts",
+      "hash": "08560fd4cad2d9e1b29347dfef526e809fce1a525af65da228bac7bab8fff3c0",
+      "mod_time": "2026-11-13T19:44:39Z"
+    },
+    {
+      "path": "src/lib/cms/index.ts",
+      "hash": "c8eaff0c6cf8097d0f570c62af041882d39143a6585ee2775b6b16fe47a1d5e7",
+      "mod_time": "2026-11-13T18:30:57Z"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "hash": "149ceaef2e101f7e88f4d7446b06b500f2397dc143ba3a4601527716f25c355d",
+      "mod_time": "2026-11-13T19:11:47Z"
+    },
+    {
+      "path": "strapi/content-types/dashboard-page.schema.json",
+      "hash": "9ea9341aa4bde52855b66637598a03fd2991a600afd4906dace644802ed65498",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "public/UI-logo/Chat-Expert.png",
+      "hash": "decc5a30d9e56ff4da427e53489599caf5ebb6df7898f423ed7bde059990fddf",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/termsncondition/page.tsx",
+      "hash": "a2b3ded462bcce26a300e1a7ccd3b809cb310fa7f500eb8ee1a4fbb47520b863",
+      "mod_time": "2026-11-13T18:35:13Z"
+    },
+    {
+      "path": "src/components/layout/ThemeToggle.tsx",
+      "hash": "9906a639b438e647f9a22378f137e54adf43f51ce9134543b3a276a88c46893d",
+      "mod_time": "2026-11-13T18:31:57Z"
+    },
+    {
+      "path": "src/components/resources/ResourcePagination.tsx",
+      "hash": "83d8fd007ace27b1f2acab381db8dbd51d92b9c72e10f15690b5f3ba60fd0cd5",
+      "mod_time": "2026-11-14T15:50:20Z"
+    },
+    {
+      "path": "src/components/ui/ChoiceCard.tsx",
+      "hash": "09378fa7b60f1e35b2b271d52b6dc6c046eef7c991021e2e2388cf1a104243ea",
+      "mod_time": "2026-11-13T18:34:14Z"
+    },
+    {
+      "path": "package-lock.json",
+      "hash": "1c0c237fc5f4e2a16a1c6494f1f4de1937782ff3b401028a9205b17559d2d3f7",
+      "mod_time": "2026-11-13T19:05:59Z"
+    },
+    {
+      "path": "src/app/chat/page.tsx",
+      "hash": "32385b748902b37805960e1969946ae09da4f760d34f3368bd26fa92a72685c7",
+      "mod_time": "2026-11-13T18:36:32Z"
+    },
+    {
+      "path": "src/app/contact-sales/_components/ContactSalesSection.tsx",
+      "hash": "b8b4ba3f33cde9e155354b5e1d80f255a7fed01ed2dc62df4a1ed0597ef853ea",
+      "mod_time": "2026-11-14T16:02:57Z"
+    },
+    {
+      "path": "src/app/legal/acceptable-use/page.tsx",
+      "hash": "898e3cd96efbccb0bf03695809f0555095ad4cf3c0c3025cf3df1c45ee2c5aa7",
+      "mod_time": "2026-11-14T16:10:42Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/_data/whitepapers.ts",
+      "hash": "8ec05533f463ab16fd031c11f75c2651c8656e37868524ff95d516ea891860d1",
+      "mod_time": "2026-11-14T15:54:09Z"
+    },
+    {
+      "path": "src/components/resources/ResourceContent.tsx",
+      "hash": "6a1769c84f7e203184d4dd26c9006e8891420977121fabee5b4f7f726485d52a",
+      "mod_time": "2026-11-14T15:51:14Z"
+    },
+    {
+      "path": "src/components/sections/ProblemSection.tsx",
+      "hash": "e90eea8f38d3ce6259116ca0cf3b273794d35702053c58c0cefec3d3605651b3",
+      "mod_time": "2026-11-16T14:58:48Z"
+    },
+    {
+      "path": "src/components/ui/ScrollBeamDivider.tsx",
+      "hash": "ab30568a6be32e0d90374e77d85f56f622b5cb52a9f7b90d9403034b815241f4",
+      "mod_time": "2026-11-13T19:19:55Z"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "hash": "6993a1b3cdf21cec2260d0d8ecaaf746f1e79893f0a5e622d3f1b9366469c973",
+      "mod_time": "2026-11-13T18:25:33Z"
+    },
+    {
+      "path": "src/app/opengraph-image.tsx",
+      "hash": "c29edb2f217fa85d5ed33795556e967c21ecffa588265bc0ba32b9aee0a057da",
+      "mod_time": "2026-11-13T19:44:18Z"
+    },
+    {
+      "path": "src/app/resources/blogs/layout.tsx",
+      "hash": "8a6a9c3692e7804f59a555584c001a9214d0ec70e59dc99059b89ff863a033c8",
+      "mod_time": "2026-11-14T15:58:30Z"
+    },
+    {
+      "path": "src/components/resources/ResourceSearch.tsx",
+      "hash": "bc530f025632926058ee0f7fe1fcc753486b19c2727cbb9ee9e039acb4acad43",
+      "mod_time": "2026-11-14T15:49:20Z"
+    },
+    {
+      "path": "src/components/sections/Hero.tsx",
+      "hash": "936b4400e52ece2991c99ffa384f9f7bfa76675600c26705ef96491cca0b327e",
+      "mod_time": "2026-11-13T18:32:54Z"
+    },
+    {
+      "path": "src/components/ui/SectionHeading.tsx",
+      "hash": "6121f80afece8d6da1100853ec6d151a681f49b1341d53b228376fe2886081cb",
+      "mod_time": "2026-11-13T18:31:24Z"
+    },
+    {
+      "path": "src/data/sections/hero.json",
+      "hash": "e97448a99dd9bc820a53b132a037141f971cd59d6e3b80e8a51ae9e4f6281e6c",
+      "mod_time": "2026-11-13T19:22:52Z"
+    },
+    {
+      "path": "src/lib/cms/adapters/strapi.ts",
+      "hash": "a7463dd7179bd5baa0620f8a6204e0448fe9f25502be3a45f74ae8bed1037ea0",
+      "mod_time": "2026-11-13T18:30:52Z"
+    },
+    {
+      "path": "src/app/robots.ts",
+      "hash": "cc50859f2d1f32cc4eba28d44afbb6d97b3254470a488284aab01b21734b8e62",
+      "mod_time": "2026-11-13T19:44:30Z"
+    },
+    {
+      "path": "src/app/solutions/_components/types.ts",
+      "hash": "53734a83ee11de7883de992149baac627e88495cfe59cb199fb2ba4ce6f5c49a",
+      "mod_time": "2026-11-13T19:49:37Z"
+    },
+    {
+      "path": "src/components/layout/ScrollToHash.tsx",
+      "hash": "09d08157a67dd0fa8498c4f5675c973f6029938836fbe05c439a81ef527de50e",
+      "mod_time": "2026-11-13T19:17:38Z"
+    },
+    {
+      "path": "src/components/layout/SocialDock.tsx",
+      "hash": "1533d7f4bd64230880d739eb5d74e5f073cd1346fc0005c42ae7a393543d69f6",
+      "mod_time": "2026-11-16T14:44:29Z"
+    },
+    {
+      "path": "src/components/resources/ResourceSidebar.tsx",
+      "hash": "93785b90a3ae407c17a6429ba31984b8fa2c25d5303f209a005546e459c1ddfb",
+      "mod_time": "2026-11-14T15:52:13Z"
+    },
+    {
+      "path": "src/components/sections/PlanList.tsx",
+      "hash": "72ec2d58c783046fbd4fca1c584705a3e0c0da73a3b71f06a644ff5d81062622",
+      "mod_time": "2026-11-13T18:34:39Z"
+    },
+    {
+      "path": "src/components/ui/AssistantDock.tsx",
+      "hash": "c5b97483c517ff13534b3e91db5780e33828efd74e469caf56bc91b7f05b0977",
+      "mod_time": "2026-11-14T19:23:05Z"
+    },
+    {
+      "path": "src/lib/utils/cn.ts",
+      "hash": "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3",
+      "mod_time": "2026-11-13T18:31:08Z"
+    },
+    {
+      "path": "src/app/book-a-demo/thank-you/_data/content.ts",
+      "hash": "13ec2b503e3b0a24f6269e741591418fc9bd9cd4f770e5b79a84aa96308056c7",
+      "mod_time": "2026-11-14T16:14:42Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/[slug]/page.tsx",
+      "hash": "307239e7aa4a92884bb4c5f3501e9a788474a2f3f3a7b73997e5ad7ffdd155db",
+      "mod_time": "2026-11-14T15:54:51Z"
+    },
+    {
+      "path": "src/content/legal/terms.ts",
+      "hash": "6e9ef3a2027fd23cb7d3b7ec29f165c32499f24d4e291fce1d6d7874697eba49",
+      "mod_time": "2026-11-13T18:29:20Z"
+    },
+    {
+      "path": "strapi/components/sections/intro-cta.json",
+      "hash": "39eebe709d3f061a30c1dddd4c88e077eb22003f4b404e0c958f2b9889953a51",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "strapi/components/sections/reveal-list.json",
+      "hash": "dd4154dd16999782bd4e233cc8d80edf6a782b2bfbe70009e5448779c02bf8aa",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "strapi/components/shared/icon-card.json",
+      "hash": "c03920f7726cdcc9bedf338b827710d0ce388f9fb77ae103f57005f50994c327",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "strapi/components/shared/nav-link.json",
+      "hash": "3e830636727311e4de164f2fa00268d1ba64fd9af72fa55006e164d56a4c7f21",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/book-a-demo/_components/DemoFormSection.tsx",
+      "hash": "31e534a9d206bc57766c3e77bf18978f84d108802d0aa0330483c43ec8d0615e",
+      "mod_time": "2026-11-14T16:03:49Z"
+    },
+    {
+      "path": "src/app/legal/privacy/page.tsx",
+      "hash": "567c186f0af39f90a1c5eb01f596567fedac9b96a7bc95086a3555f41cacde29",
+      "mod_time": "2026-11-14T16:09:29Z"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "hash": "78c3c7ee1f55b71f2e8c2d6d984b26cc1a2e96ff6ecb185ed348d0806943e5c9",
+      "mod_time": "2026-11-16T15:01:55Z"
+    },
+    {
+      "path": "strapi/components/shared/card.json",
+      "hash": "6c206a8fb8b646968360897ef8facaf487d168b1d0e89d2204b9b0f18d9c7943",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "strapi/content-types/contact-page.schema.json",
+      "hash": "e4a1c01fc962d461982e8257ca04ee038357d59e458d36a18cd8d1d2145596e5",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/privacypolicy/page.tsx",
+      "hash": "a7c9de1e50b9bc53f3c1ef50192dbedefdbdb7137f61da1e8824a1d933ea4947",
+      "mod_time": "2026-11-13T18:35:17Z"
+    },
+    {
+      "path": "src/app/resources/blogs/[slug]/not-found.tsx",
+      "hash": "12c99aaa0427cbcbab201fe9073fb35a8e5f1918b9c2c3762b406c28a9940703",
+      "mod_time": "2026-11-14T15:58:58Z"
+    },
+    {
+      "path": "src/data/coming-soon.json",
+      "hash": "72c401d3021ee087642f0af1526e40a3ca3b1e06ee05e3babc0f2f9b7ed8709e",
+      "mod_time": "2026-11-13T19:20:35Z"
+    },
+    {
+      "path": "src/lib/lead-magnet.ts",
+      "hash": "3c179d3d25bcb0e7714b445678c772a55a18053d54dd8b324a7bd6b505a3d0d3",
+      "mod_time": "2026-11-13T19:14:23Z"
+    },
+    {
+      "path": "src/app/api/revalidate/route.ts",
+      "hash": "53c51b5430c6fd23a2e8775383ca6136f0a89bf8c852d929c1ff593ec44534ec",
+      "mod_time": "2026-11-13T18:39:07Z"
+    },
+    {
+      "path": "src/app/sitemap.ts",
+      "hash": "278c0fa3fda8a03a451496c52c8856082578e5a49798f4bef0075900a9167934",
+      "mod_time": "2026-11-14T16:12:21Z"
+    },
+    {
+      "path": "src/components/resources/ResourceListing.tsx",
+      "hash": "e9710294cf0ebc5934064d81f1dc29657964c4648925a6b3bdb03d3df8e84954",
+      "mod_time": "2026-11-14T15:50:42Z"
+    },
+    {
+      "path": "public/UI-logo/Corporate-subscription-logo.png",
+      "hash": "7904fdd7abe676f60fdb4ef27cc63bad1962119c6697697c5f55fbeb239348e2",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/app/solutions/training-academies/page.tsx",
+      "hash": "b5c37909136d88d816387445f5122051228ba3fab8e1488d2eda4fba8c3db856",
+      "mod_time": "2026-11-13T19:53:50Z"
+    },
+    {
+      "path": "src/components/ui/GoogleIcon.tsx",
+      "hash": "6abf10727bebb1af1117e8c1829eaed64f5dc8be98d09a463d0c0473ecdacc77",
+      "mod_time": "2026-11-13T18:36:04Z"
+    },
+    {
+      "path": "src/data/sections/benefits.json",
+      "hash": "8fcbf1c1eb7b6f34fa2007546ff45c98553f49ce0e4de05b04fdbe58560b5294",
+      "mod_time": "2026-11-13T19:24:15Z"
+    },
+    {
+      "path": "strapi/components/sections/solution.json",
+      "hash": "9b7e91853415d5766974f9bdecc40c774841fa8d96804158071af38eee6917f3",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/legal/disclaimer/page.tsx",
+      "hash": "f6876f2e3cbc6e178e9838bebb2d904418a87f1364639d9b85eab5ae3fc4dd43",
+      "mod_time": "2026-11-14T16:11:24Z"
+    },
+    {
+      "path": "src/app/resources/blogs/_data/posts.ts",
+      "hash": "aa0f224b41f850dcb7581e6008fa4676fcc8d4c3b031b68128e3caf5f41dd0d9",
+      "mod_time": "2026-11-14T15:58:12Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/_data/case-studies.ts",
+      "hash": "7cf8121b17d32b56a9276e65a47a9e5089c1917c26393a4ada422618030a3797",
+      "mod_time": "2026-11-14T15:56:08Z"
+    },
+    {
+      "path": "src/app/resources/case-studies/page.tsx",
+      "hash": "26430c982a2fac1030be3319b96831dc187283f186197893268623d8c95e61a4",
+      "mod_time": "2026-11-14T15:56:41Z"
+    },
+    {
+      "path": "src/lib/cms/queries.ts",
+      "hash": "129a933093b3593efb3836d185e08ae17d05e631ea05d1ae2133a7dd62d11a41",
+      "mod_time": "2026-11-13T18:31:03Z"
+    },
+    {
+      "path": "src/lib/cms/types.ts",
+      "hash": "6bb53572aede8f5534d61d82b7b7f7804b6b82369e48557c9993024410d23d20",
+      "mod_time": "2026-11-13T18:26:37Z"
+    },
+    {
+      "path": "strapi/components/shared/nav-actions.json",
+      "hash": "6e5e3062ffab05f0d47ec942adfa7a33ea8cbd6969f3852f2eff00efb7acb2c9",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/data/sections/lead-magnet.json",
+      "hash": "9cf6712143fed4cc4fbfc551241d18b500d82d0993f448508f66ec33b071fa37",
+      "mod_time": "2026-11-14T16:14:42Z"
+    },
+    {
+      "path": "src/lib/og-card.tsx",
+      "hash": "0a82f1118e5ef86d8432aeb22c47b8d5d29f09bf8b3c4cb0209c94ab8e5e5274",
+      "mod_time": "2026-11-13T19:44:09Z"
+    },
+    {
+      "path": "strapi/components/shared/auth-fields.json",
+      "hash": "8e94858d96b346cdba88f71fa388b6f01f311f7c847c2b9cd4ebaf5fa6ed4a22",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "public/galva-mark.svg",
+      "hash": "9b2d69dadf3bdde549fc07f276809e3eec7974a9d3cf263a1a8e702544f3f891",
+      "mod_time": "2026-11-13T19:27:28Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/page.tsx",
+      "hash": "88de5873ffd52da55af498e58de42b35fc1a514046df0df7d0829181ff5a47a4",
+      "mod_time": "2026-11-14T15:54:40Z"
+    },
+    {
+      "path": "src/app/twitter-image.tsx",
+      "hash": "a5966e101890bf6f3ac863f1ff831a3255506e5fd7757e1ef3f580ffab7a319c",
+      "mod_time": "2026-11-13T19:44:22Z"
+    },
+    {
+      "path": "src/components/sections/AppShowcase.tsx",
+      "hash": "e80d3f5a5e5b3dcda802619cad9685a2ed5aa098c58f8136d46109997a2f25fc",
+      "mod_time": "2026-11-13T18:33:29Z"
+    },
+    {
+      "path": "src/components/ui/ContactForm.tsx",
+      "hash": "03895d69d32660a6215d6f4025ffbfb187735bbf69e053e4e25c7576c104d162",
+      "mod_time": "2026-11-14T16:01:48Z"
+    },
+    {
+      "path": "strapi/components/shared/before-after.json",
+      "hash": "f5b0cadfcbceab1035eb21c38154d96e4763c1820428ab235642314e188e3d99",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/not-found.tsx",
+      "hash": "1de14278fc18a82fe7f967259cfceff76eac3611e2b74b6146016c1931289fe5",
+      "mod_time": "2026-11-13T19:45:01Z"
+    },
+    {
+      "path": "src/app/solutions/surface-finishing/_data/content.ts",
+      "hash": "e3cb506b4cf6b9b14426d6394fd117f2b1e2d81de03b3e55ae0a570eae307cd3",
+      "mod_time": "2026-11-13T19:53:12Z"
+    },
+    {
+      "path": "src/components/sections/SolutionSection.tsx",
+      "hash": "d8c867d050dc3aa72fcab8ac8522333d17d8fca262c9b436ab407b0ef5617529",
+      "mod_time": "2026-11-16T14:50:08Z"
+    },
+    {
+      "path": "src/data/sections/how-it-works.json",
+      "hash": "eec709edf781b7ab322a53120365f53bc2e04f4443bc5df5eeed2633c24c36ac",
+      "mod_time": "2026-11-13T19:25:06Z"
+    },
+    {
+      "path": "strapi/content-types/auth-page.schema.json",
+      "hash": "eda260f9337a2baf15f4c956e06fa602733701567d68e551263f23d3f324f702",
+      "mod_time": "2026-11-13T18:43:02Z"
+    },
+    {
+      "path": "src/app/book-a-demo/page.tsx",
+      "hash": "0a5f1eb1190ebab8a055f719f3e286311570b15b49b8a225496039e56b9cc203",
+      "mod_time": "2026-11-14T16:03:58Z"
+    },
+    {
+      "path": "src/components/sections/TestimonialsSection.tsx",
+      "hash": "de30106cead92671f0db2e0cb08f64495d8ad43b38dc49b5817db4a5b9ad0c4a",
+      "mod_time": "2026-11-16T15:04:29Z"
+    },
+    {
+      "path": "src/data/sections/problem.json",
+      "hash": "8b9d2fbec967cc0455a9cf50dfc29926b71022b7057df225e8eeae7093a1d1e7",
+      "mod_time": "2026-11-13T19:23:27Z"
+    },
+    {
+      "path": "strapi/components/shared/faq-item.json",
+      "hash": "33ad45114d85c1a89b42ea79564ed22641645148065d7f846717a62e088d5356",
+      "mod_time": "2026-11-14T17:07:00Z"
+    },
+    {
+      "path": "src/app/resources/whitepapers/layout.tsx",
+      "hash": "694b2735b601f430536a505b77280fd6c7a66eccb122f5dfa110cc0f60854c13",
+      "mod_time": "2026-11-14T15:54:29Z"
+    },
+    {
+      "path": "src/data/sections/assistant-demo.json",
+      "hash": "afeed634af9bd586ab1a8910278ad39c151e8f3355e8f6353307a9a39669436f",
+      "mod_time": "2026-11-13T19:23:10Z"
+    },
+    {
+      "path": "src/types/index.ts",
+      "hash": "ef8d2ecce28fcb04caf64bace47a562b02090786355aec313dd07dab42df4b72",
+      "mod_time": "2026-11-13T19:13:56Z"
+    },
+    {
+      "path": "public/Logo/GALVA.AI-logo-white.png",
+      "hash": "fc87cb815d47b0092d73f5e07de16b249018ce1d382e83b9f1520ba62c0b7a77",
+      "mod_time": "2026-11-13T18:25:15Z"
+    },
+    {
+      "path": "src/content/legal/privacy.ts",
+      "hash": "d4b22fc12b9e8a0e7d15216dd8d3e021b7a51f34af7c1a3979f8b09a6e6796b2",
+      "mod_time": "2026-11-13T18:29:40Z"
+    },
+    {
+      "path": "strapi/components/sections/app-showcase.json",
+      "hash": "63204982bab4036f82246ce03c262a79824427aa5cee33674e24eca76cd2a1f4",
+      "mod_time": "2026-11-13T18:43:02Z"
+    }
+  ],
+  "fact_count": 1591,
+  "insight_count": 75,
+  "enola_version": "0.4.21",
+  "snapshot_id": "sha256:2d2d2f7f79e824bf5033c4668ce70f162545bc831d1f20a4a1375f22b36b197f",
+  "git": {
+    "ref": "main",
+    "commit": "c139c1f748b854fe06a4cd1c4402ef09bfd0cf3d",
+    "dirty": true,
+    "remote": "github.com/dipanapril23/galvaai"
+  },
+  "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
+  "extractor_version": "v270",
+  "files_seen": 257,
+  "files_parsed": 170,
+  "source_bytes": 1076940,
+  "files_skipped": 5,
+  "dirs_skipped": 3,
+  "skipped_sample": [
+    ".git/ (glob: **/.git/**)",
+    ".next/ (glob: .next/**)",
+    "node_modules/ (glob: **/node_modules/**)",
+    "public/assets/GALVA.AI-BG.svg (glob: **/public/assets/**)",
+    "public/assets/LandingPage-App.png (glob: **/public/assets/**)",
+    "public/assets/Loader.svg (glob: **/public/assets/**)",
+    "public/assets/Patrik_picture.png (glob: **/public/assets/**)",
+    "public/assets/Signature.png (glob: **/public/assets/**)"
+  ],
+  "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
+  "heuristic_insights": 73,
+  "coverage": {
+    "services_total": 0,
+    "coverage_gaps": 0,
+    "unresolved_edges": 0,
+    "extractors_reporting": 1,
+    "extraction_unresolved": 38
+  },
+  "census": {
+    "files_walked": 262,
+    "parsed": 170,
+    "excluded_by_ignore": 5,
+    "excluded_by_kind": 86,
+    "excluded_kinds": {
+      ".css": 1,
+      ".example": 1,
+      ".gitignore": 1,
+      ".json": 70,
+      ".mp4": 1,
+      ".pdf": 1,
+      ".png": 9,
+      ".svg": 1,
+      ".tsbuildinfo": 1
+    },
+    "skipped_with_cause": 1,
+    "top_skip_causes": [
+      {
+        "cause": "claimed by manifests, no facts emitted",
+        "count": 1
+      }
+    ]
+  },
+  "output_hashes": {
+    "facts.jsonl": "sha256:a90ddb485abadfd51f5e6939fed8d4fe43c8965bbc0b1861a1bd5c40bcd39886",
+    "insights.json": "sha256:de8e2036a4824ddab3a9b26f9c90deb56ac66ee36b55cb3158618d2a7c886be0",
+    "llm_context.md": "sha256:db4cf65541758ed7063493c1653f3bbd64870e3a41aaf3500dae401c6219bf81"
+  },
+  "unseen": {
+    "files_excluded_by_ignore": 5,
+    "dirs_excluded_by_ignore": 3,
+    "outside_graph": {
+      "imports": 215
+    },
+    "outside_graph_prefixes": {
+      "eslint": 1,
+      "eslint-config-next": 2,
+      "next": 60,
+      "node:fs": 1
+    },
+    "dead_exemptions": 0,
+    "dynamic_feature_classes": 0
+  }
+}

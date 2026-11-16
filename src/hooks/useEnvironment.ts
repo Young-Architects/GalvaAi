@@ -61,6 +61,19 @@ export function usePointerIsFine(): boolean {
   return useMediaQuery("(hover: hover) and (pointer: fine)");
 }
 
+/**
+ * Narrower than Tailwind's `lg` breakpoint.
+ *
+ * Kept in sync with the `lg:` classes that switch a carousel to a grid. Where
+ * a layout changes at a breakpoint, the JavaScript that drives it has to
+ * change at the same breakpoint, and reading `window.innerWidth` inside an
+ * animation frame is both a layout read and a value that never updates the
+ * component that depends on it.
+ */
+export function useIsNarrow(): boolean {
+  return useMediaQuery("(max-width: 1023.98px)");
+}
+
 /** The visitor has asked the system for less motion. */
 export function usePrefersReducedMotion(): boolean {
   return useMediaQuery("(prefers-reduced-motion: reduce)");

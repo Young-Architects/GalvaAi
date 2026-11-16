@@ -23,6 +23,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { useActiveInView } from "@/hooks/useEnvironment";
 import ScrollBeamDivider from "../ui/ScrollBeamDivider";
 import rawTestData from "@/data/sections/testimonials.json";
 import type { Testimonial } from "@/types";
@@ -231,7 +232,19 @@ interface MarqueeRowProps {
 }
 
 function MarqueeRow({ items, direction, duration }: MarqueeRowProps) {
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const onScreen = useActiveInView(rowRef, "300px");
+
+  /**
+   * The row writes its own `animation-play-state` so it can stop under the
+   * cursor, and an inline style beats the site-wide off-screen pause rule in
+   * `globals.css`. Taking visibility into account here is what keeps the two
+   * from disagreeing — otherwise this is the one marquee that scrolls on
+   * forever in a section nobody is looking at.
+   */
+  const running = onScreen && !hovered;
+
   const track = [...items, ...items]; // duplicate for seamless loop
   const animCls =
     direction === "left" ? "galva-marquee-left" : "galva-marquee-right";
@@ -240,11 +253,12 @@ function MarqueeRow({ items, direction, duration }: MarqueeRowProps) {
 
   return (
     <div
+      ref={rowRef}
       className="flex overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onTouchStart={() => setHovered(true)}
+      onTouchEnd={() => setHovered(false)}
     >
       {/* items-stretch (default) + the cards' h-full chain = equal-height cards.
           py-6 gives the hover-lift + glow room so they aren't clipped. */}
@@ -252,7 +266,7 @@ function MarqueeRow({ items, direction, duration }: MarqueeRowProps) {
         className={`flex items-stretch py-6 will-change-transform ${animCls}`}
         style={{
           animationDuration: `${duration}s`,
-          animationPlayState: paused ? "paused" : "running",
+          animationPlayState: running ? "running" : "paused",
         }}
       >
         {track.map((t, i) => (

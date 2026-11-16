@@ -208,9 +208,14 @@ export default function PricingPlansSection() {
             </span>
           </motion.h2>
 
+          {/* Opaque from the first frame, by deliberate exception: this
+              paragraph is the page's Largest Contentful Paint, and Chrome
+              times a text element's LCP to the moment a fade *ends*, not when
+              it starts. It still rises into place; it just does not fade while
+              doing it. See `.gv-rise-solid` in `globals.css`. */}
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            initial={{ y: 10 }}
+            animate={inView ? { y: 0 } : {}}
             transition={{ delay: 0.16, duration: 0.5, ease: EASE }}
             className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-500 sm:text-base"
           >

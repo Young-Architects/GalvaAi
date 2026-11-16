@@ -85,6 +85,12 @@ const ITEM: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
+/** `ITEM` without the fade — see the note at the hero paragraph that uses it. */
+const ITEM_SOLID: Variants = {
+  hidden: { y: 18 },
+  visible: { y: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
 /* ───────────────────────── shared header ───────────────────────── */
 
 function SectionHeader({
@@ -204,8 +210,12 @@ function HeroBlock({ hero }: { hero: IndustryPageContent["hero"] }) {
           </span>
         </motion.h1>
 
+        {/* Opaque from the first frame: this paragraph is the page's
+            Largest Contentful Paint, and Chrome times a text LCP to the
+            moment a fade ends rather than when it starts. It still rises
+            with the rest of the hero. */}
         <motion.p
-          variants={ITEM}
+          variants={ITEM_SOLID}
           className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg"
         >
           {hero.description}
