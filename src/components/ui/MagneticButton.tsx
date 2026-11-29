@@ -73,6 +73,19 @@ const cx = (...c: (string | false | null | undefined)[]): string =>
 export const CTA_TEXT = "text-[15px] sm:text-[16px] lg:text-[17px]";
 
 /**
+ * One step down from {@link CTA_TEXT}, for a secondary CTA sitting beside a
+ * primary one when its label is long.
+ *
+ * The hero's pair is the case this exists for: "Download the Free
+ * Electroplating Guide" is 38 characters, and at `CTA_TEXT` the two buttons
+ * measure 677px side by side — wider than the headline's `max-w-2xl` (672px)
+ * and 101px wider than the paragraph's `max-w-xl`, so the button group became
+ * the widest thing in the column and visibly overhung everything above it.
+ * One size step plus `px-6` brings the pair to 649px, inside the measure.
+ */
+export const CTA_TEXT_SM = "text-[15px] sm:text-[15.5px] lg:text-[16px]";
+
+/**
  * Keeps a label on one line from `sm` up, where there is room for it.
  * Below `sm` buttons are typically full-width and centred, so a natural wrap
  * reads as intentional — and forcing nowrap there would overflow the viewport.

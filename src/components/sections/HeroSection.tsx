@@ -57,7 +57,7 @@ import {
 } from "@/hooks/useEnvironment";
 import heroData from "@/data/sections/hero.json";
 import MagneticButton, {
-  CTA_TEXT,
+  CTA_TEXT_SM,
   CTA_NOWRAP,
 } from "@/components/ui/MagneticButton";
 import AssistantDock from "@/components/ui/AssistantDock";
@@ -346,8 +346,23 @@ export default function HeroSection() {
       id="hero"
       ref={containerRef}
       className="relative min-h-screen overflow-hidden bg-gradient-to-b from-canvas-50 via-canvas-100 to-canvas-300"
+      /*
+        The hero's vertical rhythm is driven by viewport HEIGHT as well as
+        width, so the CTA pair stays above the fold on a laptop.
+
+        Measured before: the CTA row's bottom edge sat at a fixed 862px, so it
+        was cut off on every common laptop — by 270px at 1280x620, 202px at
+        1366x660 and 122px at 1600x740 — and only cleared on a 900px-tall
+        viewport. A visitor landing on the page saw the headline and the copy
+        but no buttons until they scrolled.
+
+        Each `vh` term below is capped by the original fixed value, so a tall
+        display (1040px+) renders what it always did and only short viewports
+        tighten. See the matching clamps on the headline, the description and
+        the CTA row.
+      */
       style={{
-        paddingTop: "clamp(100px, 14vw, 152px)",
+        paddingTop: "clamp(84px, min(14vw, 13svh), 152px)",
         paddingBottom: "clamp(60px, 8vw, 120px)",
       }}
     >
@@ -409,7 +424,7 @@ export default function HeroSection() {
           <div className="flex w-full flex-col items-center text-center lg:items-start lg:text-left lg:flex-1">
             {/* Badge */}
             <div
-              className="gv-rise mb-6 inline-flex items-center gap-2 rounded-full border border-galva-500/15 bg-galva-500/[0.05] px-4 py-1.5 backdrop-blur-md"
+              className="gv-rise mb-[clamp(0.5rem,1.9svh,1.5rem)] inline-flex items-center gap-2 rounded-full border border-galva-500/15 bg-galva-500/[0.05] px-4 py-1.5 backdrop-blur-md"
               style={{ "--gv-delay": "0.03s" } as React.CSSProperties}
             >
               <Sparkles className="h-4 w-4 text-galva-600" />
@@ -423,7 +438,7 @@ export default function HeroSection() {
 
             {/* Headline */}
             <h1
-              className="gv-rise max-w-2xl text-[clamp(2.1rem,6vw,4.5rem)] font-black leading-[1.06] tracking-tight text-slate-900"
+              className="gv-rise max-w-2xl text-[clamp(1.95rem,min(6vw,7.2svh),4.5rem)] font-black leading-[1.06] tracking-tight text-slate-900"
               style={{ "--gv-delay": "0.07s" } as React.CSSProperties}
             >
               {heroData.headlineParts.pre}{" "}
@@ -462,27 +477,82 @@ export default function HeroSection() {
 
             {/* Description */}
             <div
-              className="gv-rise-solid mt-6 max-w-xl text-[clamp(0.875rem,2vw,1.0625rem)] leading-[1.85] text-slate-600 font-medium text-left"
+              /*
+                NO viewport-HEIGHT units on this block, deliberately.
+
+                This is the LCP element, and its metrics must not depend on
+                `vh`. Chrome's mobile emulation settles the viewport height
+                during load; when a `vh` term feeds this element's own
+                font-size or line-height, the box resizes, Chrome re-files it
+                as a fresh LCP candidate and records the later paint. Measured
+                cost of doing exactly that: LCP 2.86s -> 3.96s and performance
+                94 -> 82, with the same element reported both times.
+
+                The height this block gives back is therefore taken
+                statically, from leading 1.85 -> 1.6 and tighter margins.
+                `2vw` in the font-size is fine — width does not change.
+              */
+              className="gv-rise-solid mt-5 max-w-xl text-[clamp(0.875rem,2vw,1.0625rem)] leading-[1.6] text-slate-600 font-medium text-left"
               style={{ "--gv-delay": "0.12s" } as React.CSSProperties}
             >
               <span className="mb-4">{heroData.description}</span>
 
-              <div className="font-bold text-[clamp(0.875rem,2vw,1.0625rem)] my-4 bg-grad-tri bg-clip-text text-transparent">
+              <div className="font-bold text-[clamp(0.875rem,2vw,1.0625rem)] my-2.5 bg-grad-tri bg-clip-text text-transparent">
                 {heroData.highlightText}
               </div>
 
               <span>{heroData.subDescription}</span>
             </div>
 
-            {/* CTAs */}
+            {/*
+              CTAs
+
+              `max-w-2xl` ties this row to the headline's measure. Without it
+              the pair rendered 677px wide — wider than the h1 (672px) and
+              101px wider than the paragraph (`max-w-xl`, 576px) — so the
+              button group was the widest element in the column and overhung
+              every line of copy above it.
+
+              Direction is switched explicitly per breakpoint rather than left
+              to `flex-wrap`, because a wrapped row leaves the two buttons at
+              their content widths: a 234px button on one line and a stray
+              400px pill on the next. Switching to a column instead makes both
+              full-width, which reads as intentional.
+
+              The breakpoints are the measured widths of THIS column, which is
+              not a simple function of the viewport — the hero becomes two
+              columns at `lg`, so the left column is 720px at a 768px viewport
+              but only 548px at 1024px:
+
+                  <768    col 288-592   stacked  (the pair needs 630px)
+                 768-1023 col 720-786   side by side
+                1024-1179 col 548-624   stacked
+                  1180+   col 704-752   side by side
+
+              The 1024-1179 band is written as `lg:max-[1179px]:` rather than
+              `lg:` plus `min-[1180px]:` because Tailwind sorts an arbitrary
+              `min-[…]` variant BEFORE `lg`, so `lg:flex-col` would win at
+              every width above 1024 and the row would never come back.
+
+              Re-measure these if the hero grid or either label changes.
+            */}
             <div
-              className="gv-rise mt-8 flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:items-start lg:justify-start"
+              className="gv-rise mt-[clamp(0.8rem,2.5svh,2rem)] flex w-full max-w-2xl flex-col items-stretch gap-[clamp(0.625rem,1.6svh,0.875rem)] md:flex-row md:items-center md:justify-center lg:justify-start lg:max-[1179px]:flex-col lg:max-[1179px]:items-stretch"
               style={{ "--gv-delay": "0.2s" } as React.CSSProperties}
             >
               <MagneticButton
                 href={heroData.ctas.primary.href}
                 variant="primary"
-                className="px-7 py-3.5 rounded-xl shadow-[0_10px_30px_rgba(87,79,224,0.25)]"
+                /*
+                  `w-full` in the stacked ranges, matching the row's
+                  breakpoints above. MagneticButton's flex item is its
+                  motion wrapper, not the <Link>; `items-stretch` therefore
+                  stretches the wrapper while the inline-flex <Link> inside
+                  stays at its content width, which left a 243px pill above
+                  a full-width one. Widening the <Link> makes the stacked
+                  pair equal.
+                */
+                className="w-full px-7 py-[clamp(0.7rem,1.6svh,0.875rem)] rounded-xl shadow-[0_10px_30px_rgba(87,79,224,0.25)] md:w-auto lg:max-[1179px]:w-full"
                 icon={<ArrowUpRight className="h-4 w-4" />}
               >
                 {heroData.ctas.primary.label}
@@ -493,7 +563,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={openLeadMagnet}
-                className={`group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-black/[0.06] bg-white/60 px-7 py-3.5 text-center font-semibold leading-tight text-slate-700 backdrop-blur-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-galva-500/30 hover:bg-white hover:text-slate-900 ${CTA_TEXT} ${CTA_NOWRAP}`}
+                className={`group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-black/[0.06] bg-white/60 px-6 py-[clamp(0.7rem,1.6svh,0.875rem)] text-center font-semibold leading-tight text-slate-700 backdrop-blur-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-galva-500/30 hover:bg-white hover:text-slate-900 ${CTA_TEXT_SM} ${CTA_NOWRAP}`}
               >
                 {heroData.ctas.secondary.label}
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-galva-600" />

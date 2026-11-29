@@ -227,6 +227,56 @@ body {
   transform-origin: left center;
 }
 
+/* ─── Footer links — the hover dash, minus the reflow ──────────────────
+ *
+ * Each footer link announces hover with a small dash that grows in to the LEFT
+ * of the label (`w-0` → `w-4`, plus `mr-2` — 24px in all, in Footer.tsx).
+ *
+ * The dash lives INSIDE the link's line box, which is what used to make it
+ * bite: those 24px came out of a column only about 160px wide, so hovering
+ * "Electroplating Job Shops" shrank the measure just enough to wrap it onto a
+ * second line. The label jumped as the cursor arrived and every link under it
+ * moved down with it.
+ *
+ * The fix is to hand those 24px back rather than to change the dash. The link
+ * is `inline-flex`, so it is shrink-to-fit and its available width is the
+ * list item's width minus its own margins: a `margin-left` of -24px therefore
+ * gives the box back exactly what the dash takes. The label keeps its measure,
+ * so it cannot rewrap, and it keeps its x-position, so it cannot slide — the
+ * dash simply appears in the 32px gutter to the left of the column.
+ *
+ * The timing is the load-bearing part. `margin-left` has to animate on the
+ * same curve and duration as the dash it is cancelling (Tailwind's
+ * `duration-300` and its default ease, spelled out below). If the margin
+ * snapped to -24px while the dash was still growing, the label would jump a
+ * full 24px to the LEFT — the same bug, mirrored. Change one of these two and
+ * you must change the other.
+ *
+ * `color` keeps its own shorter 200ms fade, which is why the transition is
+ * written here rather than with a `transition-*` utility: that would set one
+ * duration for every property at once.
+ */
+.gv-footer-link {
+  margin-left: 0;
+  transition:
+    margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.2s ease;
+}
+
+.gv-footer-link:hover,
+.gv-footer-link:focus-visible {
+  margin-left: -24px;
+}
+
+/* Reduced motion: no slide, no growing dash — the colour change alone carries
+   the hover state, and the dash is pinned to its final width so the layout
+   still balances. */
+@media (prefers-reduced-motion: reduce) {
+  .gv-footer-link {
+    transition: color 0.2s ease;
+  }
+}
+
 .nav-cta:focus-visible {
   outline: 2px solid rgba(126, 54, 232, 0.5);
   outline-offset: 3px;

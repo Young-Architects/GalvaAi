@@ -2,45 +2,45 @@
 
 ## Repository Map
 
-75 modules, 718 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
+81 modules, 781 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
 
 | Area | Modules | Symbols | Languages |
 |------|---------|---------|-----------|
-| `src` | 74 | 713 | typescript |
+| `src` | 80 | 776 | typescript |
 | `.` | 1 | 5 | typescript |
 
 Largest modules:
-- `src/components/sections` — 124 symbols (typescript)
-- `src/components/ui` — 63 symbols (typescript)
+- `src/components/sections` — 132 symbols (typescript)
+- `src/components/ui` — 64 symbols (typescript)
 - `src/lib` — 62 symbols (typescript)
 - `src/components/layout` — 43 symbols (typescript)
 - `src/components/resources` — 43 symbols (typescript)
 - `src/lib/cms` — 43 symbols (typescript)
+- `src/app/platform/_components` — 32 symbols (typescript)
 - `src/app/solutions/_components` — 32 symbols (typescript)
-- `src/app` — 28 symbols (typescript)
+- `src/app` — 25 symbols (typescript)
 - `src/types` — 23 symbols (typescript)
 - `src/app/pricing/_components` — 15 symbols (typescript)
 - `src/app/legal/_data` — 13 symbols (typescript)
 - `src/components/providers` — 12 symbols (typescript)
+- `src/app/platform` — 9 symbols (typescript)
 - `src/app/resources/case-studies/_data` — 9 symbols (typescript)
 - `src/app/resources/blogs/_data` — 8 symbols (typescript)
 - `src/app/resources/whitepapers/_data` — 8 symbols (typescript)
+- `src/app/why-galva` — 8 symbols (typescript)
 - `src/lib/cms/adapters` — 8 symbols (typescript)
 - `src/app/contact-us/_data` — 7 symbols (typescript)
-- `src/app/pricing/_data` — 7 symbols (typescript)
-- `src/content` — 7 symbols (typescript)
-- `src/app/book-a-demo/_data` — 6 symbols (typescript)
 
 ## Extraction Quality
 
-- Files parsed: **170** / 257 seen (5 file(s) + 3 directory tree(s) skipped by ignore globs)
+- Files parsed: **185** / 273 seen (5 file(s) + 3 directory tree(s) skipped by ignore globs)
 - Parse errors: 0
 
 ## Architecture Pattern
 
 **Architecture pattern: nextjs** (confidence: 95%)
 
-Recognised nextjs from directory names: 72 of 75 typescript modules classified. All 173 imports between ordered layers run inward; none run against the order.
+Recognised nextjs from directory names: 78 of 81 typescript modules classified. All 188 imports between ordered layers run inward; none run against the order.
 
 Layer mapping:
 - module "src/app" maps to layer "pages"
@@ -55,7 +55,7 @@ Layer mapping:
 - module "src/app/book-a-demo/thank-you/_components" maps to layer "pages"
 - module "src/app/book-a-demo/thank-you/_data" maps to layer "pages"
 - module "src/app/chat" maps to layer "pages"
-- … and 60 more (query_insights(explainer="layers") for all)
+- … and 66 more (query_insights(explainer="layers") for all)
 
 ## How to Add a Feature
 
@@ -68,7 +68,7 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 
 ## Entry Points
 
-38 routes, 15 shown:
+40 routes, 15 shown:
 - **route** ALL `/api/revalidate` (src/app/api/revalidate/route.ts)
 - **route** ALL `/go/[target]` (src/app/go/[target]/route.ts)
 - **route** GET `/` (src/app/layout.tsx)
@@ -84,7 +84,7 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 - **route** GET `/legal/acceptable-use` (src/app/legal/acceptable-use/page.tsx)
 - **route** GET `/legal/cookies` (src/app/legal/cookies/page.tsx)
 - **route** GET `/legal/copyright` (src/app/legal/copyright/page.tsx)
-- … and 23 more (query_facts(kind="route") for all)
+- … and 25 more (query_facts(kind="route") for all)
 
 ## Routes
 
@@ -108,6 +108,7 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 | GET | `/legal/disclaimer` | `src/app/legal/disclaimer/page.tsx` | page |
 | GET | `/legal/privacy` | `src/app/legal/privacy/page.tsx` | page |
 | GET | `/legal/terms` | `src/app/legal/terms/page.tsx` | page |
+| GET | `/platform` | `src/app/platform/page.tsx` | page |
 | GET | `/pricing` | `src/app/pricing/page.tsx` | page |
 | GET | `/privacypolicy` | `src/app/privacypolicy/page.tsx` | page |
 | GET | `/profile` | `src/app/profile/page.tsx` | page |
@@ -128,11 +129,13 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 | GET | `/solutions/training-academies` | `src/app/solutions/training-academies/page.tsx` | page |
 | GET | `/subscription` | `src/app/subscription/page.tsx` | page |
 | GET | `/termsncondition` | `src/app/termsncondition/page.tsx` | page |
+| GET | `/why-galva` | `src/app/why-galva/page.tsx` | page |
 
 ## Dependency Rules
 
 - `src/app/book-a-demo/thank-you` -> `src/lib`
 - `src/app/legal` -> `src/lib`
+- `src/app/platform` -> `src/hooks`
 - `src/app/resources/blogs` -> `src/lib`
 - `src/app/resources/case-studies` -> `src/lib`
 - `src/app/resources/whitepapers` -> `src/lib`
@@ -152,16 +155,16 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 
 | Module | Fan-In | Fan-Out | Criticality |
 |--------|--------|---------|-------------|
-| `src/lib` | 17 | 0 | high |
-| `src/app` | 0 | 12 | high |
+| `src/lib` | 19 | 0 | high |
+| `src/app` | 0 | 14 | high |
 | `src/lib/cms` | 6 | 1 | medium |
+| `src/hooks` | 3 | 0 | low |
 | `src/types` | 3 | 0 | low |
 | `src/components/providers` | 2 | 0 | low |
 | `src/components/sections` | 0 | 2 | low |
-| `src/hooks` | 2 | 0 | low |
 | `src/lib/utils` | 2 | 0 | low |
 | `src/app/book-a-demo/thank-you` | 0 | 1 | low |
-| `src/app/resources/blogs` | 0 | 1 | low |
+| `src/app/platform` | 0 | 1 | low |
 
 ## Risk Zones
 
@@ -169,4 +172,4 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 
 ---
 
-*Generated at 2026-11-16T18:30:06Z in 1.6342387s. 1630 facts, 76 insights.*
+*Generated at 2026-11-29T17:59:40Z in 1.9003187s. 1795 facts, 78 insights.*

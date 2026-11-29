@@ -10,11 +10,30 @@
  *    the band's HTML on the server, so the whole page is in the markup for
  *    crawlers and for first paint — only the hydration is deferred.
  *
- *    An earlier version of this file described LeadMagnet, Testimonials and
- *    WhyGalva as above-the-fold and imported them statically. They are not:
- *    they are the seventh, eighth and ninth bands. All three now split with
- *    the rest, which is most of a megabyte of parse work moved off the
+ *    An earlier version of this file described LeadMagnet and Testimonials as
+ *    above-the-fold and imported them statically. They are not. Both now split
+ *    with the rest, which is most of a megabyte of parse work moved off the
  *    critical path.
+ *
+ * ── What is deliberately NOT here ──
+ *
+ * This page used to carry ten bands and about 13,000px of scroll at desktop
+ * widths. Four of them answered "why would a plating shop want this at all?"
+ * rather than moving a visitor through the funnel, and they now live together
+ * on `/why-galva`:
+ *
+ *   WhyGalva            "Why Plating Shops Choose GALVA.AI"
+ *   BenefitsSection     "Deep Expertise. Simple Conversation."
+ *   CapabilitiesSection "With GALVA.AI, You Can:"  (was inside SolutionSection)
+ *   FeaturesVideo       product tour + "Designed for the way plating shops
+ *                       actually run."
+ *
+ * The `VideoObject` markup for the tour went with them: structured data has to
+ * sit on the page that embeds the thing it describes.
+ *
+ * What is left is the funnel — problem, solution, how it works, the guide,
+ * proof, and the FAQ. Anything pointing at `#benefits`, `#features-video`,
+ * `#capabilities` or `#why-galva` must target `/why-galva`, not `/`.
  *
  * Section order here is the visual order on the page. Each section is fully
  * self-contained and reads its copy from `src/data/sections/<name>.json`.
@@ -23,9 +42,6 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { pageMetadata } from "@/lib/page-metadata";
-import { videoStructuredData, jsonLd } from "@/lib/structured-data";
-import { absoluteUrl } from "@/lib/site";
-import featuresData from "@/data/sections/features.json";
 import HeroSection from "@/components/sections/HeroSection";
 import AmbientGate from "@/components/layout/AmbientGate";
 
@@ -40,13 +56,13 @@ const SolutionSection = dynamic(
   { loading: () => <div className="min-h-50" /> },
 );
 
-const BenefitsSection = dynamic(
-  () => import("@/components/sections/BenefitsSection"),
-  { loading: () => <div className="min-h-50" /> },
-);
-
-const FeaturesVideo = dynamic(
-  () => import("@/components/sections/FeaturesVideo"),
+/**
+ * The platform teaser. Six tiles, each linking into `/platform`, where the
+ * capability it names gets a whole band. Deliberately the shortest band on
+ * this page — see the component's own header for why it is not longer.
+ */
+const PlatformSection = dynamic(
+  () => import("@/components/sections/PlatformSection"),
   { loading: () => <div className="min-h-50" /> },
 );
 
@@ -64,10 +80,6 @@ const TestimonialsSection = dynamic(
   () => import("@/components/sections/TestimonialsSection"),
   { loading: () => <div className="min-h-50" /> },
 );
-
-const WhyGalva = dynamic(() => import("@/components/sections/WhyGalva"), {
-  loading: () => <div className="min-h-50" />,
-});
 
 const FaqSection = dynamic(() => import("@/components/sections/FaqSection"), {
   loading: () => <div className="min-h-50" />,
@@ -108,24 +120,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * `VideoObject` for the product tour embedded in the FeaturesVideo section.
- *
- * Every value is read from `features.json`, and the file it describes ships in
- * `public/Video`. If the tour is replaced, update that data — a duration or a
- * date that is close but wrong is still wrong, and marking up a video that is
- * not there earns a Search Console error and nothing on the results page.
- */
-const { video } = featuresData.featuresVideo;
-
-const videoSchema = videoStructuredData({
-  name: video.title,
-  description: video.description,
-  contentUrl: absoluteUrl(video.src),
-  thumbnailUrl: absoluteUrl(video.poster),
-  uploadDate: video.uploadDate,
-});
-
-/**
  * Wraps one band so the browser can skip rendering it until it is scrolled
  * near — see `.gv-defer` in `globals.css`.
  *
@@ -158,27 +152,36 @@ function Band({
 }
 
 export default function Home() {
+  /*
+   * Light canvas, not the dark body colour.
+   *
+   * `body` is #0a0318 site-wide (globals.css) so the dark footer and the dark
+   * final-CTA panels blend into it. `main` used to repeat that colour, which
+   * put near-black directly behind a stack of light sections.
+   *
+   * Consecutive sections butt at exactly 0px in layout, but their heights are
+   * fractional (the problem band ends at y=2623.5), so at some scroll
+   * positions Chrome rasterises a single pixel row that neither section
+   * covers. Against #0a0318 that row painted as a hard black hairline across
+   * the full viewport width, which read as a broken section divider.
+   *
+   * canvas-100 sits within ~8 RGB of every section edge, so the same bleed row
+   * is now invisible. The resource layouts already do this — see
+   * src/app/resources/blogs/layout.tsx.
+   */
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0a0318] text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(videoSchema) }}
-      />
+    <main className="min-h-screen overflow-hidden bg-canvas-100 text-white">
       <AmbientGate />
       <HeroSection />
 
       <Band h={1509} hLg={1456}>
         <ProblemSection />
       </Band>
-      <Band h={2920} hLg={2032}>
+      <Band h={2356} hLg={1496}>
         <SolutionSection />
       </Band>
-      <Band h={991} hLg={1371}>
-        <BenefitsSection />
-      </Band>
-      {/* FeaturesVideo renders two sections: the tour and the sector picker. */}
-      <Band h={2931} hLg={2195}>
-        <FeaturesVideo />
+      <Band h={1930} hLg={974}>
+        <PlatformSection />
       </Band>
       <Band h={1351} hLg={878}>
         <HowItWorksSection />
@@ -188,9 +191,6 @@ export default function Home() {
       </Band>
       <Band h={1197} hLg={1187}>
         <TestimonialsSection />
-      </Band>
-      <Band h={1482} hLg={1610}>
-        <WhyGalva />
       </Band>
       <Band h={1597} hLg={1512}>
         <FaqSection />

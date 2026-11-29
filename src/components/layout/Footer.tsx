@@ -66,11 +66,21 @@ function LinkColumn({
       <ul className="mt-4 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
+            {/*
+              The dash is the original hover affordance and is unchanged. What
+              is new is `.gv-footer-link`, which animates a -24px left margin
+              in step with it — exactly the width the dash adds — so the label
+              never loses measure and never rewraps mid-hover. The two values
+              are a pair: see the rule in globals.css before touching either.
+            */}
             <Link
               href={link.href}
-              className="group inline-flex items-center text-[13.5px] text-white/55 transition-colors duration-200 hover:text-white"
+              className="group gv-footer-link inline-flex items-center text-[13.5px] text-white/55 hover:text-white"
             >
-              <span className="h-px w-0 bg-galva-300 transition-all duration-300 group-hover:mr-2 group-hover:w-4" />
+              <span
+                aria-hidden="true"
+                className="h-px w-0 bg-galva-300 transition-all duration-300 group-hover:mr-2 group-hover:w-4 group-focus-visible:mr-2 group-focus-visible:w-4"
+              />
               {link.label}
             </Link>
           </li>

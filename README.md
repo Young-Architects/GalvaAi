@@ -34,7 +34,7 @@ production build, not the dev server.
 
 ## Contents
 
-1. [Read this first](#read-this-first) — three things are deliberately unfinished
+1. [Read this first](#read-this-first) — four things need a decision before launch
 2. [How the site is put together](#how-the-site-is-put-together)
 3. [Routes](#routes)
 4. [Where every string lives](#where-every-string-lives)
@@ -52,9 +52,9 @@ production build, not the dev server.
 
 ## Read this first
 
-Three things in this repo are deliberately unfinished. All three are flagged
-where they are used as well as here, because a notice only in the README is a
-notice nobody reads.
+Four things in this repo need a human decision before launch. All four are
+flagged where they are used as well as here, because a notice only in the
+README is a notice nobody reads.
 
 **1. The six legal pages are drafts.** Every one renders a visible "Draft
 pending legal review" callout, and the registered street address is a
@@ -75,6 +75,26 @@ customer quotes.
 is framed as such and each page renders an on-page disclaimer. Do not "upgrade"
 a scenario by attaching a company name to invented numbers — either it is a real
 customer story with permission, or it stays labelled as a scenario.
+
+**4. The `/platform` release statuses are a judgement call, not a fact the
+code can check.** Each capability in
+[`src/app/platform/_data/content.ts`](src/app/platform/_data/content.ts)
+carries `status: "live" | "rolling" | "next"`, and it renders as a visible
+chip on the page *and* as that capability’s row in the release-status band.
+The values shipped here are a conservative reading of what was described
+when the page was written:
+
+| Capability                | Shipped as    |
+| ------------------------- | ------------- |
+| Multi-model routing       | `live`        |
+| Projects                  | `live`        |
+| Skills & custom skills    | `rolling`     |
+| Plugins & connectors      | `rolling`     |
+| MCP, inbound & outbound   | `next`        |
+
+Somebody who knows what has actually shipped must confirm or correct these
+before the page goes live. They are five single-word edits in one file, and
+each one is a public claim about software a buyer will test in the demo.
 
 Also: [`src/data/footer.json`](src/data/footer.json) ships placeholder social
 links. They are deliberately internal paths, which is what keeps them out of
@@ -167,7 +187,9 @@ trip `react-hooks/set-state-in-effect` and does not cause a second render pass.
 
 | Route                                 | Page                                                                                                        |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `/`                                   | Home — hero, problem, solution, benefits, product tour, how it works, guide, testimonials, why GALVA.AI, FAQ |
+| `/`                                   | Home — hero, problem, solution, how it works, guide, testimonials, FAQ                                      |
+| `/why-galva`                          | Why GALVA.AI — the comparison, the benefits, the capability list and the product tour                       |
+| `/platform`                           | The platform — multi-model routing, projects, skills, plugins, MCP both ways, release status                 |
 | `/about`                              | The brand entity page — what GALVA.AI is, who builds it, and what it is not                                 |
 | `/solutions`                          | Industry hub                                                                                                |
 | `/solutions/electroplating-job-shops` | Flagship industry page, with the self-assessment                                                            |
@@ -211,16 +233,102 @@ heights in `page.tsx` are in render order and match this table.
 | Hero chat demo    | [`ui/AssistantDock.tsx`](src/components/ui/AssistantDock.tsx)               | [`sections/assistant-demo.json`](src/data/sections/assistant-demo.json)  |
 | Problem           | [`ProblemSection.tsx`](src/components/sections/ProblemSection.tsx)          | [`sections/problem.json`](src/data/sections/problem.json)                |
 | Solution          | [`SolutionSection.tsx`](src/components/sections/SolutionSection.tsx)        | [`sections/solution.json`](src/data/sections/solution.json)              |
-| Benefits          | [`BenefitsSection.tsx`](src/components/sections/BenefitsSection.tsx)        | [`sections/benefits.json`](src/data/sections/benefits.json)              |
-| Product tour      | [`FeaturesVideo.tsx`](src/components/sections/FeaturesVideo.tsx)            | [`sections/features.json`](src/data/sections/features.json)              |
+| Platform teaser   | [`PlatformSection.tsx`](src/components/sections/PlatformSection.tsx)        | [`sections/platform.json`](src/data/sections/platform.json)              |
 | How it works      | [`HowItWorksSection.tsx`](src/components/sections/HowItWorksSection.tsx)    | [`sections/how-it-works.json`](src/data/sections/how-it-works.json)      |
 | Lead magnet       | [`LeadMagnetSection.tsx`](src/components/sections/LeadMagnetSection.tsx)    | [`sections/lead-magnet.json`](src/data/sections/lead-magnet.json)        |
 | Testimonials      | [`TestimonialsSection.tsx`](src/components/sections/TestimonialsSection.tsx) | [`sections/testimonials.json`](src/data/sections/testimonials.json)      |
-| Why GALVA.AI      | [`WhyGalva.tsx`](src/components/sections/WhyGalva.tsx)                      | [`sections/why-galva.json`](src/data/sections/why-galva.json)            |
 | FAQ               | [`FaqSection.tsx`](src/components/sections/FaqSection.tsx)                  | [`sections/faq.json`](src/data/sections/faq.json)                        |
 
-`features.json` holds **two** bands — `featuresVideo` and `industrySection` —
-because they render as one visual unit.
+### Why GALVA.AI page
+
+`/why-galva` carries the four bands that answer "why would a plating shop want
+this?" rather than moving a visitor through the funnel. They were lifted off
+the home page, which had reached ten bands and roughly 13,000px of scroll at
+desktop widths.
+
+| Band              | Component                                                                    | Data                                                                     |
+| ----------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Page hero         | [`WhyGalvaHero.tsx`](src/app/why-galva/_components/WhyGalvaHero.tsx)         | [`why-galva/_data/content.ts`](src/app/why-galva/_data/content.ts)       |
+| Why plating shops | [`WhyGalva.tsx`](src/components/sections/WhyGalva.tsx)                        | [`sections/why-galva.json`](src/data/sections/why-galva.json)            |
+| Benefits          | [`BenefitsSection.tsx`](src/components/sections/BenefitsSection.tsx)          | [`sections/benefits.json`](src/data/sections/benefits.json)              |
+| What you can ask  | [`CapabilitiesSection.tsx`](src/components/sections/CapabilitiesSection.tsx)  | `sections/solution.json` → `featuresSection`                             |
+| Product tour      | [`FeaturesVideo.tsx`](src/components/sections/FeaturesVideo.tsx)              | [`sections/features.json`](src/data/sections/features.json)              |
+
+Three things to know about this split:
+
+- **`CapabilitiesSection` used to live inside `SolutionSection`**, between two
+  hairline dividers. It still reads `solution.json → featuresSection`, so no
+  content moved and the Strapi mapping is unchanged — but that key is now
+  rendered by a component the solution band no longer imports.
+- **`features.json` holds two bands** — `featuresVideo` and `industrySection` —
+  and `FeaturesVideo` renders both. They share a divider and butt together at
+  `canvas-200`, which is why nothing is slotted between them.
+- **The product tour's `VideoObject` markup moved with the band.** Structured
+  data has to sit on the page that embeds the thing it describes.
+
+The section order is also the order that keeps every background joining without
+a step: white → `galva-100` → `#F4F2FE` → `canvas-100` → `canvas-50` →
+`canvas-200` → `canvas-50`. Reordering these bands means re-checking the seams.
+
+### Platform page
+
+`/platform` answers the questions the rest of the site does not: which model is
+answering, can I keep a workspace per line, can I teach it our procedures, can
+it reach our systems, and am I locked in. Six bands, one per question, in the
+order a buyer asks them.
+
+Unlike the home page and `/why-galva`, **every band here is page-local**. The
+components live in `src/app/platform/_components/` and all of the copy lives in
+a single `_data/content.ts`, following the pattern `/about`, `/pricing` and
+`/solutions` already use. Nothing on this page reads `src/data/sections/**`.
+
+| Band           | Component                                                                     | Section id      |
+| -------------- | ----------------------------------------------------------------------------- | --------------- |
+| Page hero      | [`PlatformHero.tsx`](src/app/platform/_components/PlatformHero.tsx)           | `platform-hero` |
+| Multi-model AI | [`MultiModelSection.tsx`](src/app/platform/_components/MultiModelSection.tsx) | `multi-model`   |
+| Projects       | [`ProjectsSection.tsx`](src/app/platform/_components/ProjectsSection.tsx)     | `projects`      |
+| Skills         | [`SkillsSection.tsx`](src/app/platform/_components/SkillsSection.tsx)         | `skills`        |
+| Plugins        | [`PluginsSection.tsx`](src/app/platform/_components/PluginsSection.tsx)       | `plugins`       |
+| MCP connectors | [`McpSection.tsx`](src/app/platform/_components/McpSection.tsx)               | `mcp`           |
+| Release status | [`RoadmapSection.tsx`](src/app/platform/_components/RoadmapSection.tsx)       | `roadmap`       |
+
+All seven read [`platform/_data/content.ts`](src/app/platform/_data/content.ts).
+Shared furniture — the band shell, the band header, the status chip, the icon
+registry and the closing point grid — lives in
+[`_components/shared.tsx`](src/app/platform/_components/shared.tsx).
+
+Four things to know about this page:
+
+- **`status` is the only claim on it that can quietly go stale.** Each
+  capability object in `content.ts` carries one of `live` / `rolling` / `next`,
+  and it drives both the chip in that capability’s own band *and* its row in
+  the release-status band — `RoadmapSection` looks the value up rather than
+  re-declaring it, so the two cannot disagree. The defaults are deliberately
+  conservative. **Raising one is a marketing claim about shipped software.**
+  Change it when the capability is in a customer’s hands, not when it is close.
+- **No third-party model names anywhere.** The routing visual names capability
+  archetypes (`Deep reasoning`, `Vision`, `Precision maths`) because which
+  models GALVA licenses is a commercial detail that changes without notice, and
+  a named model dates the page the week it is superseded. If the business ever
+  wants real names, they go in `multiModel.routes` and nowhere else.
+- **The connector tiles name categories, not vendors.** Logos would promise
+  integrations on a schedule GALVA does not control, and would need each of
+  those companies’ trademark permission. The categories are what a buyer is
+  checking for anyway.
+- **Both dark panels are rounded cards inside light sections**, never dark
+  sections. A dark section butted against a light one is exactly the seam that
+  produced the black hairline bug described under *Motion* below.
+
+Backgrounds follow the home-page convention rather than the `/why-galva` one:
+every band opens on `canvas-50` and closes on `canvas-100` or `canvas-200`,
+with a `ScrollBeamDivider` as the first child of a `pt-0` section to cover the
+step. `MultiModelSection` is the exception — it opens on white to meet the
+hero’s bottom fade, so it passes `divider={false}`.
+
+The home page carries a compact six-tile teaser for this page
+(`PlatformSection`), between the solution and how-it-works bands. It is
+deliberately the shortest band on that page: it exists to hand the visitor to
+`/platform`, not to re-explain it.
 
 Site chrome: `Navbar` reads [`data/navigation.json`](src/data/navigation.json),
 `Footer` reads [`data/footer.json`](src/data/footer.json), and the "coming soon"
@@ -292,6 +400,13 @@ list.
 | `solutions/_components/IndustryPage.tsx` → `ICONS`             | **PascalCase** | 16 keys — `SearchCheck`, `Factory`, `Wrench`, `HardHat`, `Users`, `Timer`, `Eye`, …                      |
 | `solutions/_components/SolutionsHub.tsx` → `ICONS`             | **PascalCase** | `FlaskConical`, `Factory`, `GraduationCap`                                                             |
 | `contact-sales/_components/ContactSalesSection.tsx`            | typed union    | `ALTERNATIVE_ICON_MAP`, keyed by `SalesAlternativeIconKey`                                             |
+| `platform/_components/shared.tsx` → `ICONS`                     | kebab-case     | 32 keys — `arrow-left-right`, `flask`, `scroll`, `shield-check`, `life-buoy`, …                        |
+| `PlatformSection.tsx` → `PLATFORM_ICON_MAP`                     | kebab-case     | `sparkles`, `folders`, `sliders`, `puzzle`, `arrow-left-right`, `route`                                 |
+
+Note that “kebab-case” does not mean “the Lucide export in kebab-case”. The
+two platform registries map `flask` → `FlaskConical`, `scroll` → `ScrollText`,
+`folders` → `FolderTree` and `table` → `Table2`, so keys are not portable even
+between two registries that share a format.
 
 Every registry falls back to a default icon on an unknown key, so a typo
 degrades rather than crashes — which also means a typo is silent. Normalising
@@ -388,6 +503,31 @@ behind it. Read this before moving an animation from one side to the other.
 magnetic CTAs, the scroll-triggered reveals below the fold, the navbar progress
 bar, the `ScrollBeamDivider` at every section seam.
 
+> **The section seams are a real colour step, not just a decoration.** Nearly
+> every section runs `canvas-50 → canvas-200` and the next one restarts at
+> `canvas-50`, so the boundary is about 14 RGB values of difference and paints
+> as a hard hairline across the full viewport width.
+> [`ScrollBeamDivider`](src/components/ui/ScrollBeamDivider.tsx) covers it —
+> but it is a `whileInView` animation, so it used to leave the bare step
+> showing whenever it had not fired yet: at the bottom edge of the viewport
+> (the old trigger margin was `-100px`, which excludes the bottom 100px) and
+> at any point before hydration. It now paints a faint gradient hairline
+> unconditionally in CSS and animates the bright beam on top. If you change a
+> section's background ramp, check the seam above it.
+
+> **The page container must stay light, too.** `body` is `#0a0318` site-wide so
+> the dark footer and the dark final-CTA panels blend into it, and `<main>` on
+> `/` and `/why-galva` used to repeat that colour behind a stack of light
+> sections. Consecutive sections butt at exactly 0px in layout, but their
+> heights are fractional — the problem band ends at y=2623.5 — so at some
+> scroll positions Chrome rasterises a single pixel row that neither section
+> covers. Against `#0a0318` that row painted as a hard black hairline across
+> the full viewport width, which reads as a broken divider and is **not** the
+> same bug as the one above. Both pages now use `bg-canvas-100`, which is
+> within ~8 RGB of every section edge, so the bleed row is invisible. Verified
+> with a control: re-inject `main { background: #0a0318 }` and 4 of 24 seam
+> captures show the black row again.
+
 **CSS** for everything that runs on a timer and everything above the fold — the
 hero's entrance, the marquees, and every ambient loop (bobbing chevrons,
 rotating conic beams, shimmer sweeps, drifting gradients, carousel progress).
@@ -408,6 +548,34 @@ The CSS animation kit in `globals.css` comes in two halves:
 Every keyframe has a `prefers-reduced-motion: reduce` opt-out, and the
 components that animate imperatively check `usePrefersReducedMotion()`.
 
+### One hover effect with a trap in it
+
+Footer links announce hover with a small dash that grows in to their left
+(`w-0` → `w-4` plus `mr-2` — 24px in all, in
+[`Footer.tsx`](src/components/layout/Footer.tsx)). That dash sits inside the
+link's line box, and the footer columns are only about 160px wide, so it used
+to take 24px of measure away from the label: hovering "Electroplating Job
+Shops" rewrapped it onto a second line and pushed every link below it down.
+
+`.gv-footer-link` in `globals.css` fixes that by handing the 24px straight
+back — the link is `inline-flex`, so it is shrink-to-fit and a `margin-left`
+of `-24px` restores exactly the measure the dash consumes. The label keeps its
+width and its x-position; the dash just appears in the grid's 32px gutter.
+
+**The two numbers are a pair.** If you resize the dash, the margin has to
+follow, and both have to keep the same duration and easing — a margin that
+settled faster than the dash would yank the label 24px to the left mid-hover,
+which is the same bug mirrored. Verified by sampling the label's own rect
+through the transition (40/90/150/220/300/420/650ms): 0px drift on a one-line
+label, 0.4px of sub-pixel rounding on a two-line one.
+
+Two things fall out of this that are worth knowing. Real phones never show the
+dash at all — touch devices report `hover: none`, so `:hover` never matches.
+And in a desktop window narrower than `sm`, where the link columns drop to two
+and the left one sits against the container padding, the dash renders flush to
+the window edge and squeezes to about 12px. Nothing clips and nothing
+overflows, so it is left as is rather than special-cased.
+
 ---
 
 ## Performance and responsiveness
@@ -418,7 +586,9 @@ is the desktop preset.
 
 | Route                                 | Mobile | Desktop |
 | ------------------------------------- | ------ | ------- |
-| `/`                                   | 91     | 100     |
+| `/`                                   | 90     | 100     |
+| `/why-galva`                          | 89     | 100     |
+| `/platform`                           | 99     | 100     |
 | `/pricing`                            | 92     | 100     |
 | `/solutions`                          | 96     | 100     |
 | `/solutions/electroplating-job-shops` | 92     | 100     |
@@ -427,6 +597,21 @@ is the desktop preset.
 | `/book-a-demo`                        | 96     | 100     |
 | `/contact-us`                         | 91     | 100     |
 | `/legal/privacy`                      | 99     | 100     |
+
+> `/platform` is the newest route and the fastest non-legal page on the site,
+> for a boring reason worth copying: its hero is a server component using the
+> CSS entrance kit, and every band below it is `next/dynamic` inside a
+> `.gv-defer` wrapper, so a cold mobile load parses almost no JavaScript above
+> the fold. Values from that run: FCP 1.2s, LCP 1.2s, CLS 0.01, TBT 100ms,
+> with accessibility and SEO both 100. The desktop number is the preset’s
+> usual ceiling and was not separately re-run.
+>
+> `/` and `/why-galva` were re-measured after the home page was split; the home
+> page gained about four points from it, because three of its heaviest bands
+> (benefits, the capability carousel and the product tour) left. The remaining
+> rows were measured before that change and before the hero's spacing rework —
+> none of those edits touch those routes, but treat the numbers as of that date
+> rather than as freshly verified.
 
 The home page started at **60 on mobile** (LCP 4.4s, TBT 830ms, 11.2s of
 main-thread work). Four things account for the difference, and each is
@@ -481,8 +666,20 @@ with no fine pointer.
 1440 and 1920px with real device-metrics emulation — not an OS window resize,
 which does not change what a media query or the `pointer`/`hover` features see.
 No horizontal overflow and no element painting outside the viewport at any
-combination. All nine home-page `#section` anchors land within a pixel of their
-intended offset on a cold load.
+combination. Every `#section` anchor on `/` (eight), on `/why-galva` (four)
+and on `/platform` (six) lands exactly on its intended 90px offset on a cold
+load. The first section of each page is the exception by design: it is the
+top of the page, so it scrolls to 0.
+
+One navbar finding came out of that sweep. The desktop nav row is absolutely
+positioned and centred; it used to use `left-1/2` with a translate, which
+caps an absolutely positioned element’s shrink-to-fit width at **50% of its
+containing block**. Adding a seventh top-level item (`Platform`) therefore
+made it wrap at *every* width, not only narrow ones. It now uses
+`inset-x-0` + `mx-auto` + `w-fit`, and the desktop/mobile switch moved from
+`lg` to `xl`: seven items plus the brand and the two CTAs genuinely do not
+fit at 1024, so 1024–1279 now gets the mobile drawer, which has always
+listed the same items.
 
 Note on the last point: [`lib/scroll.ts`](src/lib/scroll.ts) waits for the
 document height to stop changing before it settles on an anchor, capped at 3s.

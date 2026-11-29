@@ -51,6 +51,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    // The "why" page: the comparison, the benefits, the capability list and
+    // the product tour, all lifted off the home page. It carries the product
+    // tour's `VideoObject`, so it is the page a video result would land on.
+    {
+      url: absoluteUrl('/why-galva'),
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    // The platform page: multi-model routing, projects, skills, plugins and
+    // MCP. It is the only page on the site that answers the technical
+    // evaluation questions, and the deepest content here, so it sits with the
+    // other 0.9s rather than with the solution pages.
+    {
+      url: absoluteUrl('/platform'),
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
     {
       url: absoluteUrl('/solutions'),
       lastModified,

@@ -46,6 +46,10 @@ import {
 import {
   ArrowUpRight,
   Sparkles,
+  FolderTree,
+  SlidersHorizontal,
+  Puzzle,
+  ArrowLeftRight,
   ChevronDown,
   BarChart2,
   Home,
@@ -192,6 +196,12 @@ const NAV_ICON_MAP: Record<string, LucideIcon> = {
   "hard-hat":       HardHat,
   "beaker":         Beaker,
   "microscope":     Microscope,
+  // Platform dropdown (navigation.json -> items[].label === "Platform").
+  "sparkles":         Sparkles,
+  "folder-tree":      FolderTree,
+  "sliders":          SlidersHorizontal,
+  "puzzle":           Puzzle,
+  "arrow-left-right": ArrowLeftRight,
 };
 
 /* ───────────────────────── data (from navigation.json) ───────────────────────── */
@@ -725,7 +735,7 @@ export default function Navbar(): ReactNode {
           </Link>
 
           {/* ── Desktop nav ── */}
-          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 lg:flex">
+          <nav className="absolute inset-x-0 top-1/2 mx-auto hidden w-fit -translate-y-1/2 items-center gap-0.5 xl:flex">
             {NAV_ITEMS.map((item) => {
               const hasDropdown =
                 Boolean(item.dropdown?.length) || Boolean(item.mega?.length);
@@ -744,7 +754,7 @@ export default function Navbar(): ReactNode {
                       type="button"
                       aria-haspopup="true"
                       aria-expanded={isOpen}
-                      className="nav-underline-item group relative flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors duration-200 hover:text-galva-600"
+                      className="nav-underline-item group relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors duration-200 hover:text-galva-600"
                     >
                       <span>{item.label}</span>
                       <motion.div
@@ -757,7 +767,7 @@ export default function Navbar(): ReactNode {
                   ) : (
                     <Link
                       href={item.href}
-                      className="nav-underline-item group relative block rounded-full px-3.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors duration-200 hover:text-galva-600"
+                      className="nav-underline-item group relative block whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors duration-200 hover:text-galva-600"
                     >
                       <span>{item.label}</span>
                     </Link>
@@ -792,7 +802,7 @@ export default function Navbar(): ReactNode {
               // Absolute so it stays out of the pill's flex row (an in-flow
               // sibling would re-split `justify-between` and drag the CTAs
               // off-centre), and full-width so the panel can centre on it.
-              className="absolute inset-x-0 top-full hidden lg:block"
+              className="absolute inset-x-0 top-full hidden xl:block"
               onMouseEnter={() => openMenu(item.label)}
               onMouseLeave={closeMenu}
               onFocus={() => openMenu(item.label)}
@@ -806,7 +816,7 @@ export default function Navbar(): ReactNode {
           ))}
 
           {/* ── Desktop CTA ── */}
-          <div className="hidden items-center gap-2 lg:flex pr-0.5">
+          <div className="hidden items-center gap-2 xl:flex pr-0.5">
             <motion.a
               whileHover={{ scale: 1.025, y: -0.5 }}
               whileTap={{ scale: 0.975 }}
@@ -849,7 +859,7 @@ export default function Navbar(): ReactNode {
               setMobileOpenDropdown(null); // Clear open menus when closing container
             }}
             aria-label="Toggle menu"
-            className="relative z-[90] flex h-8.5 w-8.5 items-center justify-center rounded-xl transition-all duration-300 lg:hidden hover:bg-galva-50"
+            className="relative z-[90] flex h-8.5 w-8.5 items-center justify-center rounded-xl transition-all duration-300 xl:hidden hover:bg-galva-50"
           >
             <div className="relative flex h-3 w-4 flex-col justify-between">
               <motion.span
@@ -884,7 +894,7 @@ export default function Navbar(): ReactNode {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-                className="absolute right-1 top-[70px] z-50 w-full max-w-[270px] overflow-hidden rounded-[24px] border border-slate-200/70 bg-white p-2.5 shadow-[0_20px_50px_rgba(126,54,232,0.13),0_6px_20px_rgba(0,0,0,0.07)] lg:hidden"
+                className="absolute right-1 top-[70px] z-50 w-full max-w-[270px] overflow-hidden rounded-[24px] border border-slate-200/70 bg-white p-2.5 shadow-[0_20px_50px_rgba(126,54,232,0.13),0_6px_20px_rgba(0,0,0,0.07)] xl:hidden"
               >
                 <div className="max-h-[55vh] space-y-0.5 overflow-y-auto pr-0.5">
                   {NAV_ITEMS.map((item, idx) => (

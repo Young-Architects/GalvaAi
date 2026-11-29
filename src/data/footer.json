@@ -32,6 +32,26 @@
           "href": "/#hero"
         },
         {
+          "label": "The Platform",
+          "href": "/platform"
+        },
+        {
+          "label": "Multi-Model AI",
+          "href": "/platform#multi-model"
+        },
+        {
+          "label": "Projects",
+          "href": "/platform#projects"
+        },
+        {
+          "label": "Skills & Connectors",
+          "href": "/platform#skills"
+        },
+        {
+          "label": "MCP Connectors",
+          "href": "/platform#mcp"
+        },
+        {
           "label": "The Problem",
           "href": "/#problem"
         },
@@ -41,11 +61,11 @@
         },
         {
           "label": "Benefits",
-          "href": "/#benefits"
+          "href": "/why-galva#benefits"
         },
         {
           "label": "Product Tour",
-          "href": "/#features-video"
+          "href": "/why-galva#features-video"
         },
         {
           "label": "How It Works",
@@ -61,7 +81,7 @@
         },
         {
           "label": "Why GALVA.AI",
-          "href": "/#why-galva"
+          "href": "/why-galva"
         },
         {
           "label": "FAQ",

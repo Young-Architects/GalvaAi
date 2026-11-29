@@ -1,0 +1,56 @@
+{
+  "_note": "Copy for the compact platform band on the HOME page (src/components/sections/PlatformSection.tsx). The full argument for each of these six lives on /platform, in src/app/platform/_data/content.ts — this file is the teaser only. Keep it short: the home page was cut from ten bands to six because it had grown to roughly 13,000px, and this band exists to point at /platform, not to re-explain it.",
+
+  "eyebrow": "The Platform",
+  "headingParts": {
+    "pre": "It is not one model ",
+    "accent": "in a chat box."
+  },
+  "subheading": "Under the plating knowledge sits a platform: it chooses the right model for every question, keeps a workspace per line, learns your procedures, and connects to the systems the work already lives in — in both directions.",
+
+  "_iconKeyNote": "These keys are resolved by PLATFORM_ICON_MAP inside PlatformSection.tsx. They are NOT the same registry as navigation.json (NAV_ICON_MAP) or solution.json (FEATURE_ICON_MAP). Copying a row between those files will render the fallback icon rather than throw.",
+
+  "items": [
+    {
+      "iconKey": "sparkles",
+      "title": "Multi-model, routed for you",
+      "desc": "Every question goes to the model that suits it. No drop-down, no guessing which one is worth the wait.",
+      "href": "/platform#multi-model"
+    },
+    {
+      "iconKey": "folders",
+      "title": "A project per line",
+      "desc": "Separate workspaces for the zinc line, the chrome cell and the customer audit, each with its own files and memory.",
+      "href": "/platform#projects"
+    },
+    {
+      "iconKey": "sliders",
+      "title": "Skills you write yourself",
+      "desc": "Your triage sequence, your report format, your three checks — named once and used by the whole shop.",
+      "href": "/platform#skills"
+    },
+    {
+      "iconKey": "puzzle",
+      "title": "Plugins and connectors",
+      "desc": "Mail, drive, spreadsheets, CRM, boards and ticketing, reached under your own sign-in.",
+      "href": "/platform#plugins"
+    },
+    {
+      "iconKey": "arrow-left-right",
+      "title": "MCP, both directions",
+      "desc": "Bring your tools into GALVA.AI over an open standard, and reach GALVA.AI from any client that speaks it.",
+      "href": "/platform#mcp"
+    },
+    {
+      "iconKey": "route",
+      "title": "Published release status",
+      "desc": "What is live, what is rolling out and what is next — written down, so the demo holds no surprises.",
+      "href": "/platform#roadmap"
+    }
+  ],
+
+  "cta": {
+    "label": "Explore the platform",
+    "href": "/platform"
+  }
+}

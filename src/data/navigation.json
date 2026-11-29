@@ -27,18 +27,6 @@
           "href": "/#solution"
         },
         {
-          "iconKey": "star",
-          "label": "Benefits",
-          "desc": "What your shop gains",
-          "href": "/#benefits"
-        },
-        {
-          "iconKey": "play",
-          "label": "Product Tour",
-          "desc": "See the assistant in action",
-          "href": "/#features-video"
-        },
-        {
           "iconKey": "route",
           "label": "How It Works",
           "desc": "Live in three steps",
@@ -51,12 +39,6 @@
           "href": "/downloads/galva-ai-electroplating-knowledge-guide.pdf"
         },
         {
-          "iconKey": "git-compare",
-          "label": "Compare",
-          "desc": "Guesswork vs GALVA.AI",
-          "href": "/#why-galva"
-        },
-        {
           "iconKey": "message-circle",
           "label": "Testimonials",
           "desc": "What the shop floor says",
@@ -67,12 +49,6 @@
           "label": "FAQ",
           "desc": "Answers to common questions",
           "href": "/#faq"
-        },
-        {
-          "iconKey": "award",
-          "label": "Why GALVA.AI",
-          "desc": "Our story & mission",
-          "href": "/#why-galva"
         },
         {
           "iconKey": "panel-bottom",
@@ -137,19 +113,19 @@
                 "iconKey": "atom",
                 "label": "Chemical Equation Solver",
                 "desc": "Bath maths, dosing and stoichiometry, worked through",
-                "href": "/#features-video"
+                "href": "/why-galva#features-video"
               },
               {
                 "iconKey": "gauge",
                 "label": "Process Optimisation",
                 "desc": "Current density, throwing power, cycle-time trade-offs",
-                "href": "/#benefits"
+                "href": "/why-galva#benefits"
               },
               {
                 "iconKey": "graduation-cap",
                 "label": "Workforce Training",
                 "desc": "Bring a new hire up to useful in weeks, not years",
-                "href": "/#benefits"
+                "href": "/why-galva#benefits"
               },
               {
                 "iconKey": "mic",
@@ -161,12 +137,84 @@
                 "iconKey": "hard-hat",
                 "label": "Chat with an Expert",
                 "desc": "Escalate to a human electroplater when it matters",
-                "href": "/#features-video"
+                "href": "/why-galva#features-video"
               }
             ]
           }
         ]
       }
+    },
+    {
+      "label": "Why Galva?",
+      "href": "/why-galva",
+      "dropdown": [
+        {
+          "iconKey": "award",
+          "label": "Why Shops Choose It",
+          "desc": "Guesswork vs a verified answer",
+          "href": "/why-galva#why-galva"
+        },
+        {
+          "iconKey": "star",
+          "label": "Benefits",
+          "desc": "What your shop gains",
+          "href": "/why-galva#benefits"
+        },
+        {
+          "iconKey": "check-circle",
+          "label": "What You Can Ask",
+          "desc": "Every capability in one place",
+          "href": "/why-galva#capabilities"
+        },
+        {
+          "iconKey": "play",
+          "label": "Product Tour",
+          "desc": "See the assistant in action",
+          "href": "/why-galva#features-video"
+        }
+      ]
+    },
+    {
+      "label": "Platform",
+      "href": "/platform",
+      "dropdown": [
+        {
+          "iconKey": "sparkles",
+          "label": "Multi-Model AI",
+          "desc": "Every question routed to the model that suits it",
+          "href": "/platform#multi-model"
+        },
+        {
+          "iconKey": "folder-tree",
+          "label": "Projects",
+          "desc": "A workspace per line, customer and standard",
+          "href": "/platform#projects"
+        },
+        {
+          "iconKey": "sliders",
+          "label": "Skills & Custom Skills",
+          "desc": "Your procedures, written once and reused",
+          "href": "/platform#skills"
+        },
+        {
+          "iconKey": "puzzle",
+          "label": "Plugins & Connectors",
+          "desc": "Mail, drive, sheets, CRM and ticketing",
+          "href": "/platform#plugins"
+        },
+        {
+          "iconKey": "arrow-left-right",
+          "label": "MCP Connectors",
+          "desc": "Connect your tools in — and GALVA.AI out",
+          "href": "/platform#mcp"
+        },
+        {
+          "iconKey": "route",
+          "label": "Release Status",
+          "desc": "What is live, and what ships next",
+          "href": "/platform#roadmap"
+        }
+      ]
     },
     {
       "label": "Pricing",
