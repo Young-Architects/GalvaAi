@@ -356,9 +356,10 @@ export default function TestimonialsSection() {
             {rawTestData.section.badge.label}
           </span>
           <span className="h-3.5 w-px bg-galva-200" aria-hidden="true" />
+          {/* Rating first, then the star — per the 11-12-2026 feedback. */}
           <span className="flex items-center gap-1 text-[13px] font-semibold text-amber-500">
-            <StarIcon className="h-3.5 w-3.5" />
             {rawTestData.section.badge.rating}
+            <StarIcon className="h-3.5 w-3.5" />
           </span>
         </motion.div>
 

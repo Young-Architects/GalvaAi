@@ -25,7 +25,7 @@ import {
 import ScrollBeamDivider from "../ui/ScrollBeamDivider";
 import { CTA_TEXT, CTA_NOWRAP } from "@/components/ui/MagneticButton";
 import leadMagnetData from "@/data/sections/lead-magnet.json";
-import { openLeadMagnet } from "@/lib/lead-magnet";
+import { openLeadMagnetGate } from "@/lib/lead-magnet";
 
 /* ──────────────────────────────────────────────────────────────────────────
    DATA — imported from @/data/sections/lead-magnet.json
@@ -376,12 +376,23 @@ function DownloadButton({
 
   const handleClick = () => {
     if (state !== "idle") return;
+
+    /*
+     * Act first, animate second.
+     *
+     * This used to sit on a 1200ms timer before calling `onClick`, which made
+     * sense when the click fetched a PDF: the delay was "preparing your
+     * download". It now opens the capture popup, and 1.2s of nothing after a
+     * click on a funnel entry point is just latency people bounce from. The
+     * dialog covers the button anyway, so the state below is only there to
+     * leave the button tidy behind it.
+     */
+    onClick();
     setState("loading");
     setTimeout(() => {
-      onClick();
       setState("done");
       setTimeout(() => setState("idle"), 3000);
-    }, 1200);
+    }, 400);
   };
 
   return (
@@ -498,7 +509,8 @@ export default function LeadMagnetSection() {
 
   // Opens the guide in a new tab — shared across every guide CTA on the site.
   // See src/lib/lead-magnet.ts.
-  const handleDownload = () => openLeadMagnet();
+  // Opens the capture popup, not the PDF — see LeadMagnetGate.
+  const handleDownload = () => openLeadMagnetGate();
 
   return (
     <section

@@ -101,43 +101,43 @@
                 "iconKey": "library",
                 "label": "Verified Knowledge Library",
                 "desc": "Answers grounded in our own curated plating corpus",
-                "href": "/#solution"
+                "href": "/why-galva#capabilities"
               },
               {
                 "iconKey": "search-check",
                 "label": "Defect Diagnosis",
                 "desc": "Pitting, burning, haze — cause and correction in minutes",
-                "href": "/#problem"
+                "href": "/why-galva#capabilities"
               },
               {
                 "iconKey": "atom",
                 "label": "Chemical Equation Solver",
                 "desc": "Bath maths, dosing and stoichiometry, worked through",
-                "href": "/why-galva#features-video"
+                "href": "/why-galva#capabilities"
               },
               {
                 "iconKey": "gauge",
                 "label": "Process Optimisation",
                 "desc": "Current density, throwing power, cycle-time trade-offs",
-                "href": "/why-galva#benefits"
+                "href": "/why-galva#capabilities"
               },
               {
                 "iconKey": "graduation-cap",
                 "label": "Workforce Training",
                 "desc": "Bring a new hire up to useful in weeks, not years",
-                "href": "/why-galva#benefits"
+                "href": "/solutions/training-academies"
               },
               {
                 "iconKey": "mic",
                 "label": "Voice Chat",
                 "desc": "Hands-free answers with gloves on, at the tank line",
-                "href": "/pricing"
+                "href": "/why-galva#capabilities"
               },
               {
                 "iconKey": "hard-hat",
                 "label": "Chat with an Expert",
                 "desc": "Escalate to a human electroplater when it matters",
-                "href": "/why-galva#features-video"
+                "href": "/contact-sales"
               }
             ]
           }
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "label": "Platform",
+      "label": "How Galva Helps",
       "href": "/platform",
       "dropdown": [
         {

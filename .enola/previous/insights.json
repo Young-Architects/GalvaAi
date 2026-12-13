@@ -440,7 +440,7 @@
       ],
       "imports_against": 0,
       "imports_inward": 188,
-      "imports_same_level": 173,
+      "imports_same_level": 174,
       "layer_examples": {
         "components": "src/components/layout",
         "hooks": "src/hooks",
@@ -900,15 +900,15 @@
     ]
   },
   {
-    "title": "Call-graph hotspot: README.md (fan-in 5, fan-out 35)",
+    "title": "Call-graph hotspot: README.md (fan-in 5, fan-out 36)",
     "source": "hotspots",
-    "description": "\"README.md\" is a pinch point: 5 symbols call into it and it calls out to 35 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "description": "\"README.md\" is a pinch point: 5 symbols call into it and it calls out to 36 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
     "confidence": 0.7,
     "evidence": [
       {
         "file": "README.md",
         "symbol": "README.md",
-        "detail": "fan-in 5 × fan-out 35 = score 175",
+        "detail": "fan-in 5 × fan-out 36 = score 180",
         "line": 1,
         "fact_id": "4d2eae03aedce14d71f37c5feadcfe6f"
       },
@@ -1739,16 +1739,16 @@
     ]
   },
   {
-    "title": "High cyclomatic complexity: src/components/sections.HeroSection (34)",
+    "title": "High cyclomatic complexity: src/components/sections.HeroSection (35)",
     "source": "complexity-outliers",
-    "description": "\"src/components/sections.HeroSection\" has a cyclomatic complexity of 34 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "description": "\"src/components/sections.HeroSection\" has a cyclomatic complexity of 35 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
     "confidence": 0.7,
     "evidence": [
       {
         "file": "src/components/sections/HeroSection.tsx",
         "symbol": "src/components/sections.HeroSection",
-        "detail": "cyclomatic complexity 34 at line 113",
-        "line": 113,
+        "detail": "cyclomatic complexity 35 at line 114",
+        "line": 114,
         "fact_id": "b39f7c7264bf0817fd442ecade55e579"
       }
     ],
@@ -1787,8 +1787,8 @@
       {
         "file": "src/components/layout/Navbar.tsx",
         "symbol": "src/components/layout.Navbar",
-        "detail": "cyclomatic complexity 30 at line 594",
-        "line": 594,
+        "detail": "cyclomatic complexity 30 at line 626",
+        "line": 626,
         "fact_id": "9c00f0a341f7ced9dfb427dd88be965c"
       }
     ],
@@ -2449,9 +2449,9 @@
     ]
   },
   {
-    "title": "Additional dead-code candidates: 199 more (see find_orphans)",
+    "title": "Additional dead-code candidates: 200 more (see find_orphans)",
     "source": "dead-code",
-    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 199 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "description": "0 further high/medium-confidence orphan(s) were omitted from individual insights and 200 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
     "confidence": 0.4,
     "evidence": null,
     "suggested_actions": [
@@ -2617,7 +2617,7 @@
         "file": "src/components/layout/Navbar.tsx",
         "symbol": "src/components/layout.MobileNavItem",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
-        "line": 491,
+        "line": 523,
         "fact_id": "1a1a72085fc2b750908d96ce522e2d5f"
       },
       {
@@ -2665,12 +2665,12 @@
         "file": "src/components/sections/HeroSection.tsx",
         "symbol": "src/components/sections.HeroSection",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
-        "line": 113,
+        "line": 114,
         "fact_id": "b39f7c7264bf0817fd442ecade55e579"
       },
       {
         "symbol": "src/components/sections.HeroSection",
-        "detail": "loop_depth=2, loop_count=7, cyclomatic=34",
+        "detail": "loop_depth=2, loop_count=7, cyclomatic=35",
         "fact_id": "b39f7c7264bf0817fd442ecade55e579"
       }
     ],

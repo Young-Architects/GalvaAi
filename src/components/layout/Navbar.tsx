@@ -82,7 +82,7 @@ import {
 } from "lucide-react";
 import navData from "@/data/navigation.json";
 import { IN_PAGE_NAV_EVENT } from "./ScrollToHash";
-import { openLeadMagnet } from "@/lib/lead-magnet";
+import { openLeadMagnetGate } from "@/lib/lead-magnet";
 
 /** True for links that point at a downloadable PDF asset (e.g. the lead magnet). */
 const isPdfHref = (href: string): boolean => href.toLowerCase().endsWith(".pdf");
@@ -249,7 +249,7 @@ function DropdownItem({
       // PDF items (e.g. "Free Guide") open in a new tab; the helper
       // preventDefaults so the Link doesn't also try to route to the file.
       onClick={(e) => {
-        if (isPdfHref(item.href)) openLeadMagnet(e);
+        if (isPdfHref(item.href)) openLeadMagnetGate(e);
         onClose();
       }}
       {...(isPdfHref(item.href)
@@ -303,6 +303,32 @@ function DropdownItem({
 function NavDropdown({ items, isOpen, onClose }: NavDropdownProps): ReactNode {
   const isMultiCol = items.length > 4;
 
+  /*
+   * Reading order in the two-column panel.
+   *
+   * CSS grid fills row-major by default, so the Home menu laid out as
+   *
+   *     Hero          | The Problem
+   *     The Solution  | How It Works
+   *     Free Guide    | Testimonials
+   *     FAQ           | More Links
+   *
+   * An eye going down the left column reads Hero -> Solution -> Free Guide
+   * and never meets The Problem, which is the section the Solution is an
+   * answer to. The 11-12-2026 feedback called this out: the funnel has an
+   * order, and the menu should present it top to bottom rather than zig-zag
+   * left, right, left.
+   *
+   * `grid-auto-flow: column` with a fixed row count fills DOWN the first
+   * column and then down the second, so the same eight items now read
+   * Hero -> Problem -> Solution -> How It Works in the left column.
+   *
+   * The row count is computed, not a class, because Tailwind resolves class
+   * names by scanning source text — `grid-rows-${n}` produces no CSS. An
+   * inline style is the documented escape hatch for a runtime-computed value.
+   */
+  const rows = Math.ceil(items.length / 2);
+
   return (
     <AnimatePresence mode="wait">
       {isOpen && (
@@ -321,7 +347,13 @@ function NavDropdown({ items, isOpen, onClose }: NavDropdownProps): ReactNode {
           {/* Dropdown panel */}
           <div className="relative overflow-hidden rounded-[22px] border border-slate-200/70 bg-white p-1.5 shadow-[0_20px_48px_rgba(126,54,232,0.12),0_6px_20px_rgba(0,0,0,0.06)]">
             {isMultiCol ? (
-              <div className="relative grid grid-cols-2 gap-x-1">
+              <div
+                className="relative grid grid-cols-2 gap-x-1"
+                style={{
+                  gridAutoFlow: "column",
+                  gridTemplateRows: `repeat(${rows}, minmax(0, auto))`,
+                }}
+              >
                 <div className="pointer-events-none absolute inset-y-1 left-1/2 w-px -translate-x-1/2 bg-slate-200" />
 
                 {items.map((item, i) => (
@@ -470,7 +502,7 @@ function MobileSubLink({
     <Link
       href={sub.href}
       onClick={(e) => {
-        if (isPdfHref(sub.href)) openLeadMagnet(e);
+        if (isPdfHref(sub.href)) openLeadMagnetGate(e);
         onClick();
       }}
       {...(isPdfHref(sub.href)

@@ -13,22 +13,47 @@
   "highlightText": "A wide base of electroplating knowledge — comprehensive, easy to understand, and available to everyone.",
   "subDescription": "Built by a qualified electroplater (EFZ) after a decade on the shop floor, so the answers read like they came from someone who has actually run the line.",
   "trustPills": [
-    { "iconKey": "shield-check", "label": "Verified library" },
-    { "iconKey": "zap", "label": "Answers in seconds" },
-    { "iconKey": "eye", "label": "Cited sources" }
+    {
+      "iconKey": "shield-check",
+      "label": "Verified library"
+    },
+    {
+      "iconKey": "zap",
+      "label": "Answers in seconds"
+    },
+    {
+      "iconKey": "eye",
+      "label": "Cited sources"
+    }
   ],
   "ctas": {
-    "primary": { "label": "Book a Free Demo", "href": "/book-a-demo" },
+    "primary": {
+      "label": "Book a Free Demo",
+      "href": "/book-a-demo"
+    },
     "secondary": {
-      "label": "Download the Free Electroplating Guide",
-      "href": "/downloads/galva-ai-electroplating-knowledge-guide.pdf"
+      "label": "Watch how it works",
+      "href": "/why-galva#features-video",
+      "_hrefNote": "IGNORED AT RUNTIME. HeroSection reads WATCH_VIDEO_URL from src/lib/site.ts so the home hero and the /why-galva closing panel cannot drift apart. Change the video destination there, not here."
     }
   },
   "_statsNote": "Deliberately product facts, not customer-outcome percentages. Nothing here claims a measured result the business cannot evidence; swap in real figures once they are audited.",
   "stats": [
-    { "value": 24, "suffix": "/7", "label": "Available on shift" },
-    { "value": 10, "suffix": "+ yrs", "label": "Plating experience behind it" },
-    { "value": 0, "suffix": " guesswork", "label": "Answers cite the library" }
+    {
+      "value": 24,
+      "suffix": "/7",
+      "label": "Available on shift"
+    },
+    {
+      "value": 10,
+      "suffix": "+ yrs",
+      "label": "Plating experience behind it"
+    },
+    {
+      "value": 0,
+      "suffix": " guesswork",
+      "label": "Answers cite the library"
+    }
   ],
   "featureCards": [
     {
@@ -72,6 +97,11 @@
     "businessText": "— and every bath in between",
     "rating": 5,
     "ratingText": "from early shops",
-    "avatarInitials": ["Zn", "Ni", "Cr", "Cu"]
+    "avatarInitials": [
+      "Zn",
+      "Ni",
+      "Cr",
+      "Cu"
+    ]
   }
 }

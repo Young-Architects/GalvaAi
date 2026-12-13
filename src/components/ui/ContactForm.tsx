@@ -46,7 +46,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 /* Field model                                                         */
 /* ------------------------------------------------------------------ */
 
-type FieldName =
+export type FieldName =
   | "name"
   | "company"
   | "email"
@@ -157,10 +157,13 @@ const EMPTY: Values = {
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validate(values: Values): Partial<Record<FieldName, string>> {
+function validate(
+  values: Values,
+  defs: readonly FieldDef[],
+): Partial<Record<FieldName, string>> {
   const errors: Partial<Record<FieldName, string>> = {};
 
-  for (const field of FIELDS) {
+  for (const field of defs) {
     if (field.required && !values[field.name].trim()) {
       errors[field.name] = "This one is needed.";
     }
@@ -177,20 +180,25 @@ function validate(values: Values): Partial<Record<FieldName, string>> {
 /* Mail draft                                                          */
 /* ------------------------------------------------------------------ */
 
-function mailtoHref(values: Values, subject: string): string {
+function mailtoHref(
+  values: Values,
+  subject: string,
+  defs: readonly FieldDef[],
+): string {
+  const shown = new Set(defs.map((f) => f.name));
+
+  // `message` is free text and reads better under its own heading than as
+  // another "Label: value" row, so it is pulled out of the loop.
+  const rows = defs
+    .filter((f) => f.name !== "message" && values[f.name].trim())
+    .map((f) => `${f.label.replace(/ \(optional\)$/, "")}: ${values[f.name]}`);
+
   const body = [
-    `Name: ${values.name}`,
-    `Company: ${values.company}`,
-    `Email: ${values.email}`,
-    values.phone.trim() ? `Phone: ${values.phone}` : null,
-    `Role: ${values.role}`,
-    `Processes: ${values.processes}`,
-    "",
-    "What they would like to put to the assistant:",
-    values.message,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
+    ...rows,
+    ...(shown.has("message") && values.message.trim()
+      ? ["", "What they would like to put to the assistant:", values.message]
+      : []),
+  ].join("\n");
 
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     subject,
@@ -207,9 +215,20 @@ export default function ContactForm({
   /** Subject line used for the mail draft, and sent with a POST. */
   subject = "GALVA.AI enquiry",
   submitLabel = "Send enquiry",
+  fields,
+  successSlot,
 }: {
   subject?: string;
   submitLabel?: string;
+  /**
+   * Render only these fields, in the order this component declares them.
+   * Omitted, every field is shown — which is right for /contact-sales and
+   * /book-a-demo, and wrong for a guide download: asking seven questions for
+   * a PDF is how a lead magnet stops generating leads.
+   */
+  fields?: readonly FieldName[];
+  /** Rendered inside the success panel — the gate puts the download here. */
+  successSlot?: React.ReactNode;
 }) {
   const uid = useId();
   const [values, setValues] = useState<Values>(EMPTY);
@@ -219,10 +238,20 @@ export default function ContactForm({
 
   const usesMailDraft = useMemo(() => ENDPOINT === "", []);
 
+  /*
+   * The field list this instance actually renders AND validates against.
+   * Filtering FIELDS rather than accepting arbitrary definitions keeps every
+   * label, placeholder and validation rule defined in exactly one place.
+   */
+  const defs = useMemo(
+    () => (fields ? FIELDS.filter((f) => fields.includes(f.name)) : FIELDS),
+    [fields],
+  );
+
   const set = (name: FieldName, value: string) => {
     setValues((cur) => ({ ...cur, [name]: value }));
     if (touched) {
-      setErrors(validate({ ...values, [name]: value }));
+      setErrors(validate({ ...values, [name]: value }, defs));
     }
   };
 
@@ -230,11 +259,11 @@ export default function ContactForm({
     e.preventDefault();
     setTouched(true);
 
-    const found = validate(values);
+    const found = validate(values, defs);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Move focus to the first problem so a keyboard user is not stranded.
-      const first = FIELDS.find((f) => found[f.name]);
+      const first = defs.find((f) => found[f.name]);
       if (first) document.getElementById(`${uid}-${first.name}`)?.focus();
       return;
     }
@@ -243,7 +272,7 @@ export default function ContactForm({
       // Opening the composer IS the submission in this mode. Done
       // synchronously inside the click so the browser treats it as
       // user-initiated and does not block it.
-      window.location.href = mailtoHref(values, subject);
+      window.location.href = mailtoHref(values, subject, defs);
       setStatus("sent");
       return;
     }
@@ -285,9 +314,11 @@ export default function ContactForm({
             : "We will come back to you within one business day. If it is urgent, the phone number in the footer reaches us faster."}
         </p>
 
+        {successSlot}
+
         {usesMailDraft && (
           <a
-            href={mailtoHref(values, subject)}
+            href={mailtoHref(values, subject, defs)}
             className="mt-6 inline-flex items-center gap-2 rounded-full border border-galva-200 bg-white px-5 py-2.5 text-[13px] font-bold text-galva-700 transition-colors hover:border-galva-300 hover:bg-galva-50"
           >
             <Mail className="h-3.5 w-3.5" />
@@ -306,7 +337,7 @@ export default function ContactForm({
       className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_24px_rgba(126,54,232,0.06),0_1px_8px_rgba(0,0,0,0.04)] sm:p-8"
     >
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
-        {FIELDS.map((field) => {
+        {defs.map((field) => {
           const id = `${uid}-${field.name}`;
           const error = errors[field.name];
           const errorId = `${id}-error`;

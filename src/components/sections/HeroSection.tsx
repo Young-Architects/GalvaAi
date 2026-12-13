@@ -40,6 +40,7 @@
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
 import {
   ArrowUpRight,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
   SearchCheck,
@@ -61,7 +62,7 @@ import MagneticButton, {
   CTA_NOWRAP,
 } from "@/components/ui/MagneticButton";
 import AssistantDock from "@/components/ui/AssistantDock";
-import { LEAD_MAGNET_HREF, openLeadMagnet } from "@/lib/lead-magnet";
+import { WATCH_VIDEO_IS_EXTERNAL, WATCH_VIDEO_URL } from "@/lib/site";
 
 /* ─────────────────────── helpers ─────────────────────── */
 
@@ -558,15 +559,26 @@ export default function HeroSection() {
                 {heroData.ctas.primary.label}
               </MagneticButton>
 
+              {/*
+                "Watch how it works", per the 11-12-2026 feedback. It replaced
+                the guide download here; the guide keeps its own band further
+                down the page, which is where a gated lead magnet belongs.
+
+                The destination comes from WATCH_VIDEO_URL rather than from
+                hero.json, so this and the closing panel on /why-galva cannot
+                drift apart. `target` is applied only once that value is an
+                absolute URL — opening an in-page anchor in a new tab would be
+                a bug.
+              */}
               <a
-                href={LEAD_MAGNET_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={openLeadMagnet}
+                href={WATCH_VIDEO_URL}
+                {...(WATCH_VIDEO_IS_EXTERNAL
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className={`group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-black/[0.06] bg-white/60 px-6 py-[clamp(0.7rem,1.6svh,0.875rem)] text-center font-semibold leading-tight text-slate-700 backdrop-blur-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-galva-500/30 hover:bg-white hover:text-slate-900 ${CTA_TEXT_SM} ${CTA_NOWRAP}`}
               >
+                <PlayCircle className="h-4 w-4 shrink-0 text-galva-600" strokeWidth={2.2} />
                 {heroData.ctas.secondary.label}
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-galva-600" />
               </a>
             </div>
 

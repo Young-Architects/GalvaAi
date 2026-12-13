@@ -1,10 +1,16 @@
 {
   "badge": "Your shop deserves better than tribal knowledge.",
-  "heading": { "lead": "Why Plating Shops", "highlight": "Choose GALVA.AI" },
+  "heading": {
+    "lead": "Why Plating Shops",
+    "highlight": "Choose GALVA.AI"
+  },
   "subheading": "Electroplating expertise that is available to everyone, instead of locked in the few heads that happen to be on shift.",
   "columns": {
     "aspect": "Capability",
-    "before": { "label": "Without GALVA.AI", "caption": "The guesswork way" },
+    "before": {
+      "label": "Without GALVA.AI",
+      "caption": "The guesswork way"
+    },
     "after": {
       "label": "GALVA.AI",
       "caption": "Expertise on tap",
@@ -88,10 +94,14 @@
     "button": "Book a Free Demo",
     "buttonHref": "/book-a-demo",
     "secondaryButton": {
-      "label": "Download the Free Electroplating Guide",
-      "href": "/downloads/galva-ai-electroplating-knowledge-guide.pdf"
+      "label": "Watch how it works",
+      "href": "/why-galva#features-video",
+      "_hrefNote": "IGNORED AT RUNTIME — see WATCH_VIDEO_URL in src/lib/site.ts."
     },
-    "trustPoints": ["No obligation", "No setup project"],
+    "trustPoints": [
+      "No obligation",
+      "No setup project"
+    ],
     "note": "Just a smarter way to keep plating expertise on the floor."
   }
 }

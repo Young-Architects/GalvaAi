@@ -2,18 +2,18 @@
 
 ## Repository Map
 
-81 modules, 781 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
+81 modules, 790 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
 
 | Area | Modules | Symbols | Languages |
 |------|---------|---------|-----------|
-| `src` | 80 | 776 | typescript |
+| `src` | 80 | 785 | typescript |
 | `.` | 1 | 5 | typescript |
 
 Largest modules:
 - `src/components/sections` — 132 symbols (typescript)
-- `src/components/ui` — 64 symbols (typescript)
-- `src/lib` — 62 symbols (typescript)
-- `src/components/layout` — 43 symbols (typescript)
+- `src/components/ui` — 67 symbols (typescript)
+- `src/lib` — 66 symbols (typescript)
+- `src/components/layout` — 45 symbols (typescript)
 - `src/components/resources` — 43 symbols (typescript)
 - `src/lib/cms` — 43 symbols (typescript)
 - `src/app/platform/_components` — 32 symbols (typescript)
@@ -33,14 +33,14 @@ Largest modules:
 
 ## Extraction Quality
 
-- Files parsed: **185** / 273 seen (5 file(s) + 3 directory tree(s) skipped by ignore globs)
+- Files parsed: **187** / 275 seen (5 file(s) + 3 directory tree(s) skipped by ignore globs)
 - Parse errors: 0
 
 ## Architecture Pattern
 
 **Architecture pattern: nextjs** (confidence: 95%)
 
-Recognised nextjs from directory names: 78 of 81 typescript modules classified. All 188 imports between ordered layers run inward; none run against the order.
+Recognised nextjs from directory names: 78 of 81 typescript modules classified. All 190 imports between ordered layers run inward; none run against the order.
 
 Layer mapping:
 - module "src/app" maps to layer "pages"
@@ -172,4 +172,4 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 
 ---
 
-*Generated at 2026-11-29T17:59:40Z in 1.9003187s. 1795 facts, 78 insights.*
+*Generated at 2026-12-13T19:37:49Z in 2.0915089s. 1814 facts, 78 insights.*

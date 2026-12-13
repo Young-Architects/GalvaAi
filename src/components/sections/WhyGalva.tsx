@@ -35,7 +35,7 @@ import {
   Star,
   ArrowRight,
   ArrowLeftRight,
-  BookOpen,
+  PlayCircle,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -51,7 +51,7 @@ import {
 } from "lucide-react";
 import ScrollBeamDivider from "../ui/ScrollBeamDivider";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { LEAD_MAGNET_HREF, openLeadMagnet } from "@/lib/lead-magnet";
+import { WATCH_VIDEO_IS_EXTERNAL, WATCH_VIDEO_URL } from "@/lib/site";
 import type { WhyGalvaData } from "@/types";
 import rawContent from "@/data/sections/why-galva.json";
 
@@ -837,12 +837,17 @@ function CtaPanel() {
             >
               {cta.button}
             </MagneticButton>
+            {/*
+              "Watch how it works", per the 11-12-2026 feedback — the same
+              second CTA as the home hero, reading the same WATCH_VIDEO_URL so
+              the two cannot disagree about where the video lives.
+            */}
             <MagneticButton
-              href={LEAD_MAGNET_HREF}
-              onClick={openLeadMagnet}
+              href={WATCH_VIDEO_URL}
+              external={WATCH_VIDEO_IS_EXTERNAL}
               variant="secondary"
               className="w-full rounded-full px-6 py-3.5 text-galva-100 sm:w-auto"
-              icon={<BookOpen className="h-4 w-4" strokeWidth={2.2} />}
+              icon={<PlayCircle className="h-4 w-4" strokeWidth={2.2} />}
             >
               {cta.secondaryButton.label}
             </MagneticButton>

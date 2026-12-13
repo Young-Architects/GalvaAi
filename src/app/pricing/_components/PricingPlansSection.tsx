@@ -61,7 +61,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       variants={ITEM_VARIANTS}
       aria-labelledby={headingId}
       className={[
-        "group relative flex h-full flex-col rounded-3xl bg-white p-7 text-left transition-all duration-300 sm:p-8",
+        "group relative flex h-full flex-col rounded-3xl bg-white p-[clamp(1.125rem,2.4svh,2rem)] text-left transition-all duration-300",
         plan.highlighted
           ? "border-2 border-transparent shadow-[0_24px_60px_rgba(126,54,232,0.18),0_8px_24px_rgba(0,0,0,0.06)] [background:linear-gradient(#fff,#fff)_padding-box,linear-gradient(135deg,#1e55bc,#574fe0,#7e36e8)_border-box] lg:-translate-y-3 lg:hover:-translate-y-4"
           : "border border-slate-200/80 shadow-[0_4px_24px_rgba(126,54,232,0.06),0_1px_8px_rgba(0,0,0,0.04)] hover:-translate-y-1.5 hover:border-galva-200 hover:shadow-[0_20px_48px_rgba(126,54,232,0.14),0_6px_20px_rgba(0,0,0,0.05)]",
@@ -110,7 +110,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         </p>
       </div>
 
-      <div className="my-6 h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+      <div className="my-[clamp(0.7rem,1.7svh,1.5rem)] h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
 
       {/* Feature list */}
       {plan.inheritsLabel && (
@@ -118,7 +118,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
           {plan.inheritsLabel}
         </p>
       )}
-      <ul className="flex flex-col gap-2.5">
+      <ul className="flex flex-col gap-[clamp(0.375rem,1svh,0.625rem)]">
         {plan.features.map((feature) => (
           <li
             key={feature}
@@ -140,7 +140,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       </ul>
 
       {/* CTA — pinned to the card's bottom edge */}
-      <div className="mt-auto pt-7">
+      <div className="mt-auto pt-[clamp(0.8rem,1.9svh,1.75rem)]">
         <MagneticButton
           href={plan.ctaHref}
           external={plan.ctaExternal}
@@ -173,7 +173,7 @@ export default function PricingPlansSection() {
       id="plans"
       ref={sectionRef}
       aria-labelledby="pricing-plans-heading"
-      className="relative overflow-hidden bg-white pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24"
+      className="relative overflow-hidden bg-white pb-16 pt-[clamp(88px,12svh,128px)] sm:pb-20 lg:pb-24"
     >
       {/* Ambient blobs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -200,7 +200,7 @@ export default function PricingPlansSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.08, duration: 0.55, ease: EASE }}
-            className="mt-3 text-balance text-2xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-3xl"
+            className="mt-3 text-balance text-[clamp(1.3rem,2.9svh,1.875rem)] font-extrabold leading-[1.1] tracking-tight text-slate-900"
           >
             {pricingPlansHeader.heading.lead}
             <span className="bg-grad-tri bg-clip-text text-transparent">
@@ -217,7 +217,7 @@ export default function PricingPlansSection() {
             initial={{ y: 10 }}
             animate={inView ? { y: 0 } : {}}
             transition={{ delay: 0.16, duration: 0.5, ease: EASE }}
-            className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-500 sm:text-base"
+            className="mx-auto mt-[clamp(0.5rem,1.6svh,1rem)] max-w-lg text-sm leading-relaxed text-slate-500 sm:text-base"
           >
             {pricingPlansHeader.subheading}
           </motion.p>
@@ -227,7 +227,7 @@ export default function PricingPlansSection() {
           variants={CONTAINER_VARIANTS}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="mx-auto mt-10 grid max-w-sm grid-cols-1 gap-6 md:mt-12 md:max-w-none md:grid-cols-3 md:gap-5 lg:mt-14 lg:gap-7"
+          className="mx-auto mt-[clamp(1.25rem,3.6svh,3.5rem)] grid max-w-sm grid-cols-1 gap-6 md:max-w-none md:grid-cols-3 md:gap-5 lg:gap-7"
         >
           {pricingPlans.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />

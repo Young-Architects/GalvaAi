@@ -1,14 +1,14 @@
 {
-  "snapshot_id": "sha256:6aa3945dc01b45ca3a0c7e9f2d375a18b07b3887bd199e40b1c3d179a99f64ea",
+  "snapshot_id": "sha256:5924e65e6a520f1519c12a9a80a8dd4c6fae2302a290050f3d9eb8b848ae2c94",
   "format_version": 1,
   "enola_version": "0.4.21",
   "extractor_version": "v270",
-  "generated_at": "2026-11-29T17:46:30Z",
-  "duration": "2.1745562s",
+  "generated_at": "2026-12-13T19:05:22Z",
+  "duration": "2.7723229s",
   "repo_path": "C:\\Users\\user\\OneDrive\\Desktop\\galva-ai",
   "git": {
     "ref": "main",
-    "commit": "7acde21b1c23a51b8fe2827c728791c82be46b59",
+    "commit": "4ab6ef84c6b05f7f4cf18936773578e72a72b8d6",
     "dirty": true,
     "remote": "github.com/dipanapril23/galvaai"
   },
@@ -47,15 +47,15 @@
   "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
   "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
   "output_hashes": {
-    "facts.jsonl": "sha256:b03948c7bbfa31e193dbc3eee836ef6025ac52d6e914560594753024fe110ca8",
-    "insights.json": "sha256:1291ecde207812c5a9642b5edcd2499bc3db6bce060c57b702f7ca8c2d7bd050",
-    "llm_context.md": "sha256:0e9a0c9f5a81f06fcffd6850249d09782fe339b215a6b8cfc2d7e462b84d22e7"
+    "facts.jsonl": "sha256:a002e11fcce75e7f105ad77ae2e670a922640aa3c6f0f541a911a23e0e76bde6",
+    "insights.json": "sha256:470fcbd1e7ee230c23ea053cc609c69d52475d26cc0f7797315a914a89ebec17",
+    "llm_context.md": "sha256:c2243421ab98c9c2d23de60e5f36f4c7a90eeff4a9b855f2da6a0b8a2eca7529"
   },
-  "fact_count": 1794,
+  "fact_count": 1803,
   "insight_count": 78,
   "quality": {
-    "files_seen": 273,
-    "files_parsed": 185,
+    "files_seen": 274,
+    "files_parsed": 186,
     "files_skipped": 5,
     "dirs_skipped": 3,
     "skipped_sample": [
@@ -75,11 +75,11 @@
       "coverage_gaps": 0,
       "unresolved_edges": 0,
       "extractors_reporting": 1,
-      "extraction_unresolved": 197
+      "extraction_unresolved": 199
     },
     "census": {
-      "files_walked": 278,
-      "parsed": 185,
+      "files_walked": 279,
+      "parsed": 186,
       "excluded_by_ignore": 5,
       "excluded_by_kind": 87,
       "excluded_kinds": {

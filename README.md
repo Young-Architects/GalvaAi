@@ -34,7 +34,7 @@ production build, not the dev server.
 
 ## Contents
 
-1. [Read this first](#read-this-first) — four things need a decision before launch
+1. [Read this first](#read-this-first) — five things need a decision before launch
 2. [How the site is put together](#how-the-site-is-put-together)
 3. [Routes](#routes)
 4. [Where every string lives](#where-every-string-lives)
@@ -52,7 +52,7 @@ production build, not the dev server.
 
 ## Read this first
 
-Four things in this repo need a human decision before launch. All four are
+Five things in this repo need a human decision before launch. All five are
 flagged where they are used as well as here, because a notice only in the
 README is a notice nobody reads.
 
@@ -95,6 +95,16 @@ when the page was written:
 Somebody who knows what has actually shipped must confirm or correct these
 before the page goes live. They are five single-word edits in one file, and
 each one is a public claim about software a buyer will test in the demo.
+
+**5. “Watch how it works” points at a placeholder.** The 11-12-2026 feedback
+asked for this second CTA in two places — the home hero and the closing panel
+on `/why-galva` — linked to a YouTube video. No URL was supplied, so
+`WATCH_VIDEO_URL` in [`src/lib/site.ts`](src/lib/site.ts) falls back to the
+product tour already embedded on `/why-galva`. That is a real destination
+showing the real product, so the CTA works and is not a lie — but it is not
+what was asked for. Set `NEXT_PUBLIC_WATCH_VIDEO_URL`, or edit the fallback
+string; both CTAs read that one value and switch to opening a new tab on
+their own once it is an absolute URL.
 
 Also: [`src/data/footer.json`](src/data/footer.json) ships placeholder social
 links. They are deliberately internal paths, which is what keeps them out of

@@ -102,6 +102,33 @@ export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}/${path.replace(/^\/+/, '')}`;
 }
 
+/**
+ * Where the "Watch how it works" CTA goes.
+ *
+ * The 11-12-2026 feedback asked for this as the second CTA in two places: the
+ * home hero, and the closing panel on /why-galva. It lives here rather than in
+ * either section's JSON so there is exactly ONE value to change when the real
+ * video is published — two copies in two data files is precisely the drift
+ * this module exists to prevent.
+ *
+ * ── It is a placeholder until the YouTube URL exists ──
+ *
+ * The feedback says this must point at a YouTube video. No URL was supplied,
+ * and inventing one would ship a dead CTA, so it falls back to the product
+ * tour already embedded on /why-galva. That is a real destination showing the
+ * real product, so the CTA works today and is not a lie — but it is NOT what
+ * was asked for.
+ *
+ * To finish the job: set `NEXT_PUBLIC_WATCH_VIDEO_URL` to the YouTube link, or
+ * replace the fallback string below. Nothing else needs touching; the CTA
+ * opens in a new tab automatically once the value is an absolute URL.
+ */
+export const WATCH_VIDEO_URL =
+  process.env.NEXT_PUBLIC_WATCH_VIDEO_URL?.trim() || '/why-galva#features-video';
+
+/** True once {@link WATCH_VIDEO_URL} points off-site, so the CTA opens a tab. */
+export const WATCH_VIDEO_IS_EXTERNAL = /^https?:\/\//i.test(WATCH_VIDEO_URL);
+
 /** Brand name, used in metadata, JSON-LD and title templates. */
 export const SITE_NAME = 'GALVA.AI';
 

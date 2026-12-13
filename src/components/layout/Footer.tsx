@@ -26,6 +26,7 @@ import { type ReactNode } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
 import footerData from "@/data/footer.json";
 import SocialDock from "./SocialDock";
+import BackToTop from "./BackToTop";
 
 /* ───────────────────────── brand logo mark ───────────────────────── */
 /* White variant of the brand lockup — mirrors the Navbar exactly: the wordmark
@@ -106,6 +107,13 @@ export default function Footer(): ReactNode {
       id="footer"
       className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-galva-950 to-[#070212] text-white"
     >
+      {/*
+        Back-to-top, per the 11-12-2026 feedback. Mounted here because the
+        footer is the one component on every route; the button itself is
+        fixed-position, so it follows the visitor rather than waiting at the
+        bottom of the page for them.
+      */}
+      <BackToTop />
       {/* Ambient brand glow — the product's own purple→blue footer wash. */}
       <div
         aria-hidden="true"

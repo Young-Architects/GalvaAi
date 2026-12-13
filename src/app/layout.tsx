@@ -29,6 +29,7 @@ import { siteStructuredData, jsonLd } from "@/lib/structured-data";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollToHash from "@/components/layout/ScrollToHash";
+import LeadMagnetGate from "@/components/ui/LeadMagnetGate";
 
 /**
  * Poppins has no variable-font build on Google Fonts, so each weight is a
@@ -200,6 +201,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <ScrollToHash />
         {children}
         <Footer />
+        {/* Mounted once; opened from anywhere by openLeadMagnetGate(). */}
+        <LeadMagnetGate />
       </body>
     </html>
   );

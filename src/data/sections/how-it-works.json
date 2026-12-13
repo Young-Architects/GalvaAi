@@ -12,8 +12,8 @@
       "step": "01",
       "stepLabel": "Step 1",
       "iconKey": "message-circle",
-      "title": "Describe the Problem",
-      "description": "Type or speak it the way you'd say it to a colleague — the symptom, the bath, the part.",
+      "title": "Input",
+      "description": "Describe the problem the way you would say it to a colleague — the symptom, the bath, the part. Typed or spoken.",
       "accentFrom": "#7e36e8",
       "accentTo": "#ab7cf7",
       "glow": "rgba(126,54,232,0.16)"
@@ -23,8 +23,8 @@
       "step": "02",
       "stepLabel": "Step 2",
       "iconKey": "atom",
-      "title": "Get a Grounded Answer",
-      "description": "Probable cause, the correction, and any chemistry worked through — drawn from our verified library.",
+      "title": "Insight",
+      "description": "Probable cause, the correction, and any chemistry worked through — drawn from our verified library, with its sources.",
       "accentFrom": "#574fe0",
       "accentTo": "#a19fff",
       "glow": "rgba(87,79,224,0.15)"
@@ -34,7 +34,7 @@
       "step": "03",
       "stepLabel": "Step 3",
       "iconKey": "graduation-cap",
-      "title": "Act, and Pass It On",
+      "title": "Impact",
       "description": "Correct the bath, brief the shift, and keep the explanation where the next person will find it.",
       "accentFrom": "#1e55bc",
       "accentTo": "#77aaff",
@@ -45,5 +45,6 @@
     "prompt": "Three steps. That's the whole setup.",
     "buttonLabel": "See GALVA.AI in Action",
     "buttonHref": "/book-a-demo"
-  }
+  },
+  "_stepTitlesNote": "Step titles are Input / Insight / Impact per the GTM copy brief. They are deliberately one word each: the triad is the thing being remembered, and the sentence under each one carries the detail."
 }

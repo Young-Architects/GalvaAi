@@ -31,14 +31,23 @@ function CheckList({
   columns = 1,
 }: {
   items: readonly string[];
-  columns?: 1 | 2;
+  columns?: 1 | 2 | 3;
 }) {
+  /*
+   * Written out in full rather than built from `columns`: Tailwind resolves
+   * class names by scanning source text, so an interpolated
+   * `sm:grid-cols-${columns}` emits no CSS at all and the grid silently
+   * collapses to one column.
+   */
+  const cols =
+    columns === 3
+      ? "sm:grid-cols-2 lg:grid-cols-3"
+      : columns === 2
+        ? "sm:grid-cols-2"
+        : "grid-cols-1";
+
   return (
-    <ul
-      className={`mt-4 grid gap-x-6 gap-y-2.5 ${
-        columns === 2 ? "sm:grid-cols-2" : "grid-cols-1"
-      }`}
-    >
+    <ul className={`mt-4 grid gap-x-6 gap-y-2.5 ${cols}`}>
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2.5">
           <Check
@@ -156,13 +165,26 @@ export default function DemoFormSection() {
               </ol>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white/70 p-6 backdrop-blur-sm sm:p-7">
-              <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-                {demoLoved.heading}
-              </h2>
-              <CheckList items={demoLoved.items} columns={2} />
-            </div>
           </div>
+        </div>
+
+        {/*
+          "What platers tell us matters" — full width, below the grid.
+
+          It used to be the last block inside the left-hand copy column. The
+          form column beside it is much shorter, so by the time the page got
+          this far the right half was empty and the card sat alone against the
+          left edge with a column of white space next to it. The 11-12-2026
+          feedback asked for it stretched across the page instead.
+
+          Out here it spans the container, which also lets the six items run
+          three-up on desktop rather than two-up in half the width.
+        */}
+        <div className="mt-10 rounded-2xl border border-slate-200 bg-white/70 p-6 backdrop-blur-sm sm:mt-12 sm:p-7 lg:p-8">
+          <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+            {demoLoved.heading}
+          </h2>
+          <CheckList items={demoLoved.items} columns={3} />
         </div>
       </div>
     </section>
