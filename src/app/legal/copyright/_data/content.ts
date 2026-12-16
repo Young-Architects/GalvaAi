@@ -1,7 +1,7 @@
 /**
  * Copyright and Takedown Policy.
  *
- * DRAFT — see `../../_data/company.ts` for the standing note on legal review.
+ * Supplied by GALVA.AI as an official original — see `../../_data/company.ts`.
  *
  * Written for a Swiss company rather than as a US DMCA policy: there is no
  * registered agent and no counter-notice safe harbour to invoke here. The
@@ -15,7 +15,6 @@ import {
   LEGAL_ENTITY,
   LEGAL_LAST_UPDATED,
   LEGAL_ROUTES,
-  REVIEW_NOTICE,
   legalContact,
 } from '../../_data/company';
 
@@ -25,7 +24,6 @@ export const copyrightPolicy: LegalDocument = {
   lastUpdated: LEGAL_LAST_UPDATED,
 
   intro: [
-    REVIEW_NOTICE,
     {
       type: 'p',
       content: [

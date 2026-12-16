@@ -144,27 +144,32 @@
       ]
     }
   ],
-  "_socialsNote": "PLACEHOLDER HREFS. The social dock renders whatever is listed here, and lib/site.ts promotes only absolute https:// entries into the Organization's `sameAs` structured data — so these internal paths are deliberately excluded from the entity graph until the real handles are filled in. Replace each href with GALVA.AI's own profile URL (and delete any channel the company does not run); do not point them at an account the company does not control.",
+  "_socialsNote": "The real GALVA.AI profiles, supplied 16-12-2026. These are now absolute https:// URLs, which means lib/site.ts promotes every one of them into the Organization's `sameAs` structured data automatically. Only add a profile the company actually controls: a `sameAs` pointing at an account it does not own is a bad entity signal, not a neutral one.",
   "socials": [
     {
       "iconKey": "linkedin",
       "label": "LinkedIn",
-      "href": "/contact-sales"
+      "href": "https://www.linkedin.com/company/galva.ai"
     },
     {
       "iconKey": "youtube",
       "label": "YouTube",
-      "href": "/contact-sales"
+      "href": "https://www.youtube.com/@GALVAAI"
     },
     {
       "iconKey": "instagram",
       "label": "Instagram",
-      "href": "/contact-sales"
+      "href": "https://www.instagram.com/officialgalva.ai/"
     },
     {
       "iconKey": "facebook",
       "label": "Facebook",
-      "href": "/contact-sales"
+      "href": "https://www.facebook.com/Galvaai/"
+    },
+    {
+      "iconKey": "x",
+      "label": "X",
+      "href": "https://x.com/GalvaAI"
     }
   ],
   "contact": {

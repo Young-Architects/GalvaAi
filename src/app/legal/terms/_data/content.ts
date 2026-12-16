@@ -1,7 +1,7 @@
 /**
  * Terms and Conditions.
  *
- * DRAFT — see `../../_data/company.ts` for the standing note on legal review.
+ * Supplied by GALVA.AI as an official original — see `../../_data/company.ts`.
  * Entity details and cross-document links come from that file; never hardcode
  * the registered address or another policy's path here.
  */
@@ -10,7 +10,6 @@ import {
   LEGAL_ENTITY,
   LEGAL_LAST_UPDATED,
   LEGAL_ROUTES,
-  REVIEW_NOTICE,
   legalContact,
 } from '../../_data/company';
 
@@ -20,7 +19,6 @@ export const termsAndConditions: LegalDocument = {
   lastUpdated: LEGAL_LAST_UPDATED,
 
   intro: [
-    REVIEW_NOTICE,
     {
       type: 'p',
       content: [
@@ -275,7 +273,20 @@ export const termsAndConditions: LegalDocument = {
         {
           type: 'p',
           content: [
-            'Otherwise, and to the extent permitted by law, we are not liable for indirect or consequential loss, loss of profit, loss of production, scrap or rework costs, or loss of data; and our total liability arising out of or in connection with the Service is limited to the fees you paid in the 12 months before the event giving rise to the claim.',
+            'Otherwise, and to the extent permitted by law, we are not liable for indirect or consequential loss, loss of profit, loss of production, scrap or rework costs, or loss of data.',
+          ],
+        },
+        {
+          /*
+           * The cap, exactly as supplied. It replaced "the fees you paid in
+           * the 12 months before the event", which is a materially higher
+           * figure — this is the operative limit of liability for the whole
+           * Service and is cross-referenced from section 6 of the Disclaimer.
+           * Do not paraphrase it.
+           */
+          type: 'p',
+          content: [
+            'To the extent permitted by law, our total liability for an event or a series of related events is capped at one net monthly subscription fee for the affected plan. For an annual subscription, the cap is one twelfth of the net annual subscription fee. For any other billing period longer than one month, the cap is the net subscription fee for that period divided by the number of months it covers. The cap is zero for free access.',
           ],
         },
         {

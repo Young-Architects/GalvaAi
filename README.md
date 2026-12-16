@@ -34,7 +34,7 @@ production build, not the dev server.
 
 ## Contents
 
-1. [Read this first](#read-this-first) — five things need a decision before launch
+1. [Read this first](#read-this-first) — three things need a decision before launch
 2. [How the site is put together](#how-the-site-is-put-together)
 3. [Routes](#routes)
 4. [Where every string lives](#where-every-string-lives)
@@ -52,31 +52,23 @@ production build, not the dev server.
 
 ## Read this first
 
-Five things in this repo need a human decision before launch. All five are
+Three things in this repo need a human decision before launch. All three are
 flagged where they are used as well as here, because a notice only in the
 README is a notice nobody reads.
 
-**1. The six legal pages are drafts.** Every one renders a visible "Draft
-pending legal review" callout, and the registered street address is a
-placeholder. To finish them: have a Swiss lawyer review all six, fill in the
-address in [`src/app/legal/_data/company.ts`](src/app/legal/_data/company.ts),
-then delete `REVIEW_NOTICE` from each document's `intro` array. The notice text
-and the entity details are declared once in that file, so this is one edit plus
-six deletions.
-
-**2. The testimonials are not real.**
+**1. The testimonials are not real.**
 [`src/data/sections/testimonials.json`](src/data/sections/testimonials.json) is
 illustrative copy. Its `_note` key says so, and the Strapi schema carries an
 `isPlaceholderContent` boolean for the same reason. Replace them with approved
 customer quotes.
 
-**3. The case studies are worked scenarios, not customer stories.**
+**2. The case studies are worked scenarios, not customer stories.**
 [`src/app/resources/case-studies/_data/case-studies.ts`](src/app/resources/case-studies/_data/case-studies.ts)
 is framed as such and each page renders an on-page disclaimer. Do not "upgrade"
 a scenario by attaching a company name to invented numbers — either it is a real
 customer story with permission, or it stays labelled as a scenario.
 
-**4. The `/platform` release statuses are a judgement call, not a fact the
+**3. The `/platform` release statuses are a judgement call, not a fact the
 code can check.** Each capability in
 [`src/app/platform/_data/content.ts`](src/app/platform/_data/content.ts)
 carries `status: "live" | "rolling" | "next"`, and it renders as a visible
@@ -96,7 +88,7 @@ Somebody who knows what has actually shipped must confirm or correct these
 before the page goes live. They are five single-word edits in one file, and
 each one is a public claim about software a buyer will test in the demo.
 
-**5. “Watch how it works” points at a placeholder.** The 11-12-2026 feedback
+Also: **“Watch how it works” still points at a placeholder.** The 11-12-2026 feedback
 asked for this second CTA in two places — the home hero and the closing panel
 on `/why-galva` — linked to a YouTube video. No URL was supplied, so
 `WATCH_VIDEO_URL` in [`src/lib/site.ts`](src/lib/site.ts) falls back to the
@@ -106,9 +98,12 @@ what was asked for. Set `NEXT_PUBLIC_WATCH_VIDEO_URL`, or edit the fallback
 string; both CTAs read that one value and switch to opening a new tab on
 their own once it is an absolute URL.
 
-Also: [`src/data/footer.json`](src/data/footer.json) ships placeholder social
-links. They are deliberately internal paths, which is what keeps them out of
-the Organization `sameAs` structured data until real handles replace them.
+The legal pages and the social links were both open items here until
+16-12-2026. The six `/legal/*` documents now carry GALVA.AI's own supplied
+originals rather than drafts, so the "pending legal review" callout is gone;
+and [`src/data/footer.json`](src/data/footer.json) carries the five real
+profiles, which `lib/site.ts` promotes into the Organization's `sameAs`
+automatically because they are absolute `https://` URLs.
 
 ---
 

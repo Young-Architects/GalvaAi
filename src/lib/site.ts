@@ -204,8 +204,16 @@ export const CONTACT_PHONE = '+41 77 521 80 15';
 export const LEGAL_ENTITY = {
   name: 'GALVA.AI GmbH',
   /** Registered seat, per the commercial register. */
+  /** Registered office, per the company's own published legal texts. */
+  streetAddress: 'Obere Egg 428',
+  postalCode: '9056',
   locality: 'Gais',
-  region: 'Appenzell Innerrhoden',
+  /*
+   * AUSSERRHODEN, not Innerrhoden. Gais is in Appenzell Ausserrhoden, and the
+   * Terms name its courts as the exclusive forum. This said Innerrhoden until
+   * the company's originals were applied; it is wrong, not a variant.
+   */
+  region: 'Appenzell Ausserrhoden',
   country: 'CH',
   countryName: 'Switzerland',
   /** Year the company was entered in the commercial register. */

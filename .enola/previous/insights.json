@@ -35,7 +35,7 @@
   {
     "title": "Architecture pattern: nextjs",
     "source": "layers",
-    "description": "Recognised nextjs from directory names: 78 of 81 typescript modules classified. All 188 imports between ordered layers run inward; none run against the order.",
+    "description": "Recognised nextjs from directory names: 78 of 81 typescript modules classified. All 190 imports between ordered layers run inward; none run against the order.",
     "confidence": 0.95,
     "evidence": [
       {
@@ -439,8 +439,8 @@
         "typescript"
       ],
       "imports_against": 0,
-      "imports_inward": 188,
-      "imports_same_level": 174,
+      "imports_inward": 190,
+      "imports_same_level": 175,
       "layer_examples": {
         "components": "src/components/layout",
         "hooks": "src/hooks",
@@ -1719,6 +1719,26 @@
     ]
   },
   {
+    "title": "High cyclomatic complexity: src/components/ui.ContactForm (36)",
+    "source": "complexity-outliers",
+    "description": "\"src/components/ui.ContactForm\" has a cyclomatic complexity of 36 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "src/components/ui/ContactForm.tsx",
+        "symbol": "src/components/ui.ContactForm",
+        "detail": "cyclomatic complexity 36 at line 214",
+        "line": 214,
+        "fact_id": "b8f37bb4597eb733f49add8433266917"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
     "title": "High cyclomatic complexity: src/components/ui.MagneticButton (36)",
     "source": "complexity-outliers",
     "description": "\"src/components/ui.MagneticButton\" has a cyclomatic complexity of 36 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
@@ -1750,26 +1770,6 @@
         "detail": "cyclomatic complexity 35 at line 114",
         "line": 114,
         "fact_id": "b39f7c7264bf0817fd442ecade55e579"
-      }
-    ],
-    "suggested_actions": [
-      "Extract guard clauses and nested branches into helper functions",
-      "Replace deep conditionals with table/strategy dispatch where possible",
-      "Add tests covering the distinct branches before refactoring"
-    ]
-  },
-  {
-    "title": "High cyclomatic complexity: src/components/ui.ContactForm (34)",
-    "source": "complexity-outliers",
-    "description": "\"src/components/ui.ContactForm\" has a cyclomatic complexity of 34 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
-    "confidence": 0.7,
-    "evidence": [
-      {
-        "file": "src/components/ui/ContactForm.tsx",
-        "symbol": "src/components/ui.ContactForm",
-        "detail": "cyclomatic complexity 34 at line 206",
-        "line": 206,
-        "fact_id": "b8f37bb4597eb733f49add8433266917"
       }
     ],
     "suggested_actions": [
@@ -2713,12 +2713,12 @@
         "file": "src/components/ui/ContactForm.tsx",
         "symbol": "src/components/ui.ContactForm",
         "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
-        "line": 206,
+        "line": 214,
         "fact_id": "b8f37bb4597eb733f49add8433266917"
       },
       {
         "symbol": "src/components/ui.ContactForm",
-        "detail": "loop_depth=2, loop_count=3, cyclomatic=34",
+        "detail": "loop_depth=2, loop_count=4, cyclomatic=36",
         "fact_id": "b8f37bb4597eb733f49add8433266917"
       }
     ],

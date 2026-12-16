@@ -2,11 +2,11 @@
 
 ## Repository Map
 
-81 modules, 790 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
+81 modules, 789 symbols, grouped by area. Every module is in `facts.jsonl`, or query_facts(kind="module").
 
 | Area | Modules | Symbols | Languages |
 |------|---------|---------|-----------|
-| `src` | 80 | 785 | typescript |
+| `src` | 80 | 784 | typescript |
 | `.` | 1 | 5 | typescript |
 
 Largest modules:
@@ -21,7 +21,7 @@ Largest modules:
 - `src/app` — 25 symbols (typescript)
 - `src/types` — 23 symbols (typescript)
 - `src/app/pricing/_components` — 15 symbols (typescript)
-- `src/app/legal/_data` — 13 symbols (typescript)
+- `src/app/legal/_data` — 12 symbols (typescript)
 - `src/components/providers` — 12 symbols (typescript)
 - `src/app/platform` — 9 symbols (typescript)
 - `src/app/resources/case-studies/_data` — 9 symbols (typescript)
@@ -172,4 +172,4 @@ This code is laid out as **nextjs**. A dependency runs from an outer layer to an
 
 ---
 
-*Generated at 2026-12-13T19:37:49Z in 2.0915089s. 1814 facts, 78 insights.*
+*Generated at 2026-12-16T15:39:10Z in 2.0129642s. 1813 facts, 78 insights.*

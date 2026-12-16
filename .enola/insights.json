@@ -489,7 +489,7 @@
         "file": "src/lib/structured-data.ts",
         "symbol": "src/lib.jsonLd",
         "detail": "16 symbols depend on this",
-        "line": 385,
+        "line": 387,
         "fact_id": "913112e7becda0e8159caa1519ae84fe"
       },
       {
@@ -549,7 +549,7 @@
         "file": "src/lib/structured-data.ts",
         "symbol": "src/lib.breadcrumbStructuredData",
         "detail": "14 symbols depend on this",
-        "line": 215,
+        "line": 217,
         "fact_id": "2dd6004bbe5d0e64a00457f434f336c4"
       },
       {
@@ -669,7 +669,7 @@
         "file": "src/lib/structured-data.ts",
         "symbol": "src/lib.webPageStructuredData",
         "detail": "11 symbols depend on this",
-        "line": 283,
+        "line": 285,
         "fact_id": "8b05dd5e0f26c9da9195cc7c85df4cf3"
       },
       {

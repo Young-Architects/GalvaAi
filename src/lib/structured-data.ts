@@ -92,6 +92,8 @@ export function siteStructuredData(): Record<string, unknown> {
         telephone: CONTACT_PHONE,
         address: {
           '@type': 'PostalAddress',
+          streetAddress: LEGAL_ENTITY.streetAddress,
+          postalCode: LEGAL_ENTITY.postalCode,
           addressLocality: LEGAL_ENTITY.locality,
           addressRegion: LEGAL_ENTITY.region,
           addressCountry: LEGAL_ENTITY.country,

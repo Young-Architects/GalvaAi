@@ -14,15 +14,23 @@
  *
  * Both problems are solved the same way — declare it once here.
  *
- * ── IMPORTANT: these documents are drafts ──
+ * ── These are the company's own texts ──
  *
- * They were written to be clear, honest and structurally complete for a Swiss
- * SaaS company serving business customers, and they are NOT legal advice. The
- * registered address below is a placeholder: the Swiss commercial register
- * lists GALVA.AI GmbH in Gais, but the street address is not published on the
- * product site, so it must be filled in before launch. Every document renders
- * a visible notice to that effect — see `REVIEW_NOTICE`. Have a Swiss lawyer
- * review all six, then delete that notice from each document's `intro`.
+ * The six documents were supplied by GALVA.AI as the official originals
+ * ("GALVA_AI_Website_Originaltexte"), and the wording here matches them. They
+ * previously shipped as drafts behind a "pending legal review" callout; that
+ * notice described text written for this build, so it was removed when the
+ * company's own version replaced it. Nothing here is legal advice, and a
+ * change to any of these documents should come from the company, not from a
+ * copy edit.
+ *
+ * ── On the canton ──
+ *
+ * This file used to say Appenzell INNERRHODEN, in the address and in the
+ * forum clause. Gais is in Appenzell AUSSERRHODEN, and the supplied Terms
+ * name "the competent courts of Appenzell Ausserrhoden" as the exclusive
+ * place of jurisdiction. A wrong canton in a forum clause is not cosmetic, so
+ * it is called out here: do not "correct" it back.
  */
 
 /** Canonical paths for the legal documents, so cross-references cannot rot. */
@@ -38,10 +46,9 @@ export const LEGAL_ROUTES = {
 /**
  * The contracting party.
  *
- * `addressLines` is DELIBERATELY INCOMPLETE and flagged. Publishing a street
- * address that has not been verified against the commercial register is worse
- * than publishing none: in a binding agreement, the registered office is the
- * address for formal notice.
+ * The registered office is the address for formal notice under these terms,
+ * so it is the company's own published address, taken from the supplied
+ * originals — not a guess, and not a trading address.
  */
 export const LEGAL_ENTITY = {
   name: 'GALVA.AI GmbH',
@@ -49,14 +56,14 @@ export const LEGAL_ENTITY = {
   attribution: 'GALVA.AI, a product of GALVA.AI GmbH',
   /** Registered office, one line per array entry for rendering. */
   addressLines: [
-    '[Street address — to be confirmed]',
+    'Obere Egg 428',
     '9056 Gais',
-    'Appenzell Innerrhoden',
+    'Appenzell Ausserrhoden',
     'Switzerland',
   ],
   /** The same address as a single sentence, for use inside running prose. */
   addressInline:
-    '[street address to be confirmed], 9056 Gais, Appenzell Innerrhoden, Switzerland',
+    'Obere Egg 428, 9056 Gais, Appenzell Ausserrhoden, Switzerland',
   email: 'patrick@galva.ai',
   phone: '+41 77 521 80 15',
   /** Marketing site, as named in the documents' definition of "Website". */
@@ -66,7 +73,7 @@ export const LEGAL_ENTITY = {
   founded: '2024',
   /** Governing law and forum used by the Terms. */
   governingLaw: 'Swiss law',
-  forum: 'the competent courts of Appenzell Innerrhoden, Switzerland',
+  forum: 'the competent courts of Appenzell Ausserrhoden, Switzerland',
 } as const;
 
 /** Who to write to about personal data. A named role, not a bare inbox. */
@@ -82,21 +89,7 @@ export const DATA_CONTACT = {
  * A legal document's "last updated" must track when its terms last changed,
  * not when the deployment happened — so change this only when the text does.
  */
-export const LEGAL_LAST_UPDATED = '2026-11-14';
-
-/**
- * The notice every document carries until a lawyer has reviewed it.
- *
- * Shipping unreviewed legal text with no indication that it is unreviewed is
- * the actual risk here — a reader is entitled to assume a published policy has
- * been checked. Delete this from each document's `intro` once it has been.
- */
-export const REVIEW_NOTICE = {
-  type: 'callout' as const,
-  tone: 'warning' as const,
-  title: 'Draft pending legal review',
-  body: 'This document was prepared as a clear, structurally complete starting point and has not yet been reviewed by a qualified lawyer. The registered street address is still to be confirmed. Please have all six policies reviewed under Swiss law before relying on them, and remove this notice once that is done.',
-};
+export const LEGAL_LAST_UPDATED = '2026-12-16';
 
 /**
  * The closing contact block, identical across all six documents apart from the

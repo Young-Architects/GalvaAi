@@ -1,7 +1,7 @@
 /**
  * Privacy Policy.
  *
- * DRAFT — see `../../_data/company.ts` for the standing note on legal review.
+ * Supplied by GALVA.AI as an official original — see `../../_data/company.ts`.
  *
  * Written for a Swiss controller under the revised Federal Act on Data
  * Protection (revFADP), with the GDPR sections included because the Service is
@@ -14,7 +14,6 @@ import {
   LEGAL_ENTITY,
   LEGAL_LAST_UPDATED,
   LEGAL_ROUTES,
-  REVIEW_NOTICE,
   legalContact,
 } from '../../_data/company';
 
@@ -24,7 +23,6 @@ export const privacyPolicy: LegalDocument = {
   lastUpdated: LEGAL_LAST_UPDATED,
 
   intro: [
-    REVIEW_NOTICE,
     {
       type: 'p',
       content: [

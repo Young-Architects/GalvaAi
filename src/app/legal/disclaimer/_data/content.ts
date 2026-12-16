@@ -1,7 +1,7 @@
 /**
  * Disclaimer.
  *
- * DRAFT — see `../../_data/company.ts` for the standing note on legal review.
+ * Supplied by GALVA.AI as an official original — see `../../_data/company.ts`.
  *
  * ── Why this document matters more than usual here ──
  *
@@ -20,7 +20,6 @@ import type { LegalDocument } from '../../_data/types';
 import {
   LEGAL_LAST_UPDATED,
   LEGAL_ROUTES,
-  REVIEW_NOTICE,
   legalContact,
 } from '../../_data/company';
 
@@ -30,7 +29,6 @@ export const disclaimer: LegalDocument = {
   lastUpdated: LEGAL_LAST_UPDATED,
 
   intro: [
-    REVIEW_NOTICE,
     {
       type: 'p',
       content: [
@@ -182,7 +180,7 @@ export const disclaimer: LegalDocument = {
           content: [
             'Our liability is limited as set out in section 10 of our ',
             { text: 'Terms and Conditions', href: LEGAL_ROUTES.terms },
-            '. In particular, and to the extent permitted by law, we are not liable for scrap, rework, lost production, lost profit or consequential loss arising from reliance on the Service.',
+            '. In particular, and to the extent permitted by law, we are not liable for scrap, rework, lost production, lost profit or consequential loss arising from reliance on the Service. Where permitted by law, the cap is one net monthly subscription fee for the affected plan, calculated as set out in that section.',
           ],
         },
         {
